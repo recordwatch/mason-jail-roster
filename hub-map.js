@@ -18,21 +18,21 @@ const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'wa-counties.json'),
 // monitor there. Everything else is a monitor of ours with its own repo.
 export const HUB_MONITORS = [
   { county: 'Mason',        label: 'Mason County',        url: '/api/history', internal: true },
-  { county: 'Kitsap',       label: 'Kitsap County',       url: 'https://recordwatch.github.io/ksco-scraper/' },
+  { county: 'Kitsap',       label: 'Kitsap County',       url: 'https://kitsap.wajaildata.org/' },
   { county: 'Pierce',       label: 'Pierce County',       url: 'https://pierce.wajaildata.org/' },
-  { county: 'Thurston',     label: 'Thurston County',     url: 'https://recordwatch.github.io/thurston-jail-roster/' },
-  { county: 'Whatcom',      label: 'Whatcom County',      url: 'https://recordwatch.github.io/whatcom-jail-monitor/' },
+  { county: 'Thurston',     label: 'Thurston County',     url: 'https://thurston.wajaildata.org/' },
+  { county: 'Whatcom',      label: 'Whatcom County',      url: 'https://whatcom.wajaildata.org/' },
   { county: 'Grays Harbor', label: 'Grays Harbor County', url: 'https://graysharbor.wajaildata.org/' },
   { county: 'Clallam',      label: 'Clallam County',      url: 'https://clallam.wajaildata.org/' },
-  { county: 'King',         label: 'King County',         url: 'https://recordwatch.github.io/king-county/' },
-  { county: 'Jefferson',    label: 'Jefferson County',    url: 'https://recordwatch.github.io/jefferson-jail-roster/' },
-  { county: 'Pacific',      label: 'Pacific County',      url: 'https://recordwatch.github.io/Pacific-county-monitor/' },
-  { county: 'Cowlitz',      label: 'Cowlitz County',      url: 'https://recordwatch.github.io/cowlitz-county-monitor/' },
-  { county: 'Wahkiakum',    label: 'Wahkiakum County',    url: 'https://recordwatch.github.io/wahkiakum-county-monitor/' },
-  { county: 'Lewis',        label: 'Lewis County',        url: 'https://recordwatch.github.io/lewis-county-monitor/' },
-  { county: 'Clark',        label: 'Clark County',        url: 'https://recordwatch.github.io/clark-county-monitor/' },
-  { county: 'Skagit',       label: 'Skagit County',       url: 'https://recordwatch.github.io/skagit-county-monitor/' },
-  { county: 'Kittitas',     label: 'Kittitas County',     url: 'https://recordwatch.github.io/kittitas-county-monitor/' },
+  { county: 'King',         label: 'King County',         url: 'https://king.wajaildata.org/' },
+  { county: 'Jefferson',    label: 'Jefferson County',    url: 'https://jefferson.wajaildata.org/' },
+  { county: 'Pacific',      label: 'Pacific County',      url: 'https://pacific.wajaildata.org/' },
+  { county: 'Cowlitz',      label: 'Cowlitz County',      url: 'https://cowlitz.wajaildata.org/' },
+  { county: 'Wahkiakum',    label: 'Wahkiakum County',    url: 'https://wahkiakum.wajaildata.org/' },
+  { county: 'Lewis',        label: 'Lewis County',        url: 'https://lewis.wajaildata.org/' },
+  { county: 'Clark',        label: 'Clark County',        url: 'https://clark.wajaildata.org/' },
+  { county: 'Skagit',       label: 'Skagit County',       url: 'https://skagit.wajaildata.org/' },
+  { county: 'Kittitas',     label: 'Kittitas County',     url: 'https://kittitas.wajaildata.org/' },
   { county: 'Ferry',        label: 'Ferry County',        url: 'https://www.ferry-county.com/law_and_justice/sheriff/jail/inmate_roster.php#outer-387', roster: true },
   { county: 'Stevens',      label: 'Stevens County',      url: 'https://stevenscountywa.municipalone.com/20972/Inmate-Roster', roster: true },
   { county: 'Lincoln',      label: 'Lincoln County',      url: 'https://omsweb.public-safety-cloud.com/jtclientweb/jailtracker/index/Lincoln_County_WA', roster: true },
@@ -48,7 +48,7 @@ export const HUB_MONITORS = [
   { county: 'Walla Walla',  label: 'Walla Walla County',  url: 'https://portal.ci.walla-walla.wa.us:9843/NewWorld.InmateInquiry/wallawalla?Page=1', roster: true },
   { county: 'Whitman',      label: 'Whitman County',      url: 'https://www.whitmancountyjail.org/', roster: true },
   { county: 'Yakima',       label: 'Yakima County',       url: 'https://www.yakimacounty.us/2240/Inmate-Lookup', roster: true },
-  { county: null,           label: 'Nisqually Tribe',     url: 'https://recordwatch.github.io/nisqually-jail-monitor/', marker: 'nisqually' }
+  { county: null,           label: 'Nisqually Tribe',     url: 'https://nisqually.wajaildata.org/', marker: 'nisqually' }
 ];
 
 // Counties we checked that have no online roster to monitor.

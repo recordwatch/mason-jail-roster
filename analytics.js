@@ -1,4 +1,4 @@
-// Single GA4 property for wajaildata.org and every recordwatch.github.io county
+// Single GA4 property for wajaildata.org and every <county>.wajaildata.org county
 // monitor. content_group splits traffic per site in GA reports.
 export const GA_MEASUREMENT_ID = 'G-LD86GBGC48';
 

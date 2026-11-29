@@ -29,7 +29,7 @@ test('each monitor appears once on the map and once in the list', () => {
 test('external monitors open in a new tab; Mason stays in this tab', () => {
   const mason = html.match(/<a href="\/api\/history"[^>]*>/g);
   assert.ok(mason && mason.every(a => !a.includes('target=')));
-  assert.ok(html.includes('href="https://recordwatch.github.io/clark-county-monitor/" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(html.includes('href="https://clark.wajaildata.org/" target="_blank" rel="noopener noreferrer"'));
 });
 
 test('unmonitored counties are kept out of the keyboard tab order', () => {

@@ -18,28 +18,28 @@ export const ADMIN_KEY = process.env.ADMIN_KEY;
 // Every monitor on the hub map must be here or in HUB_TOTALS_EXCLUDED —
 // test/hub-totals.test.js enforces it so the list can't silently drift.
 export const SIBLING_MONITORS = [
-  { name: 'kitsap',       base: 'https://recordwatch.github.io/ksco-scraper/data' },
+  { name: 'kitsap',       base: 'https://kitsap.wajaildata.org/data' },
   { name: 'pierce',       base: 'https://pierce.wajaildata.org/data' },
-  { name: 'thurston',     base: 'https://recordwatch.github.io/thurston-jail-roster/data' },
-  { name: 'whatcom',      base: 'https://recordwatch.github.io/whatcom-jail-monitor/data' },
+  { name: 'thurston',     base: 'https://thurston.wajaildata.org/data' },
+  { name: 'whatcom',      base: 'https://whatcom.wajaildata.org/data' },
   { name: 'clallam',      base: 'https://clallam.wajaildata.org/data' },
   { name: 'grays-harbor', base: 'https://graysharbor.wajaildata.org/data' },
-  { name: 'jefferson',    base: 'https://recordwatch.github.io/jefferson-jail-roster/data' },
+  { name: 'jefferson',    base: 'https://jefferson.wajaildata.org/data' },
   // Pacific and Wahkiakum publish status.json but no change_log.json, so
   // they add to Current Inmates only.
-  { name: 'pacific',      base: 'https://recordwatch.github.io/Pacific-county-monitor/data' },
-  { name: 'cowlitz',      base: 'https://recordwatch.github.io/cowlitz-county-monitor/data' },
-  { name: 'wahkiakum',    base: 'https://recordwatch.github.io/wahkiakum-county-monitor/data' },
-  { name: 'lewis',        base: 'https://recordwatch.github.io/lewis-county-monitor/data' },
-  { name: 'clark',        base: 'https://recordwatch.github.io/clark-county-monitor/data' },
-  { name: 'skagit',       base: 'https://recordwatch.github.io/skagit-county-monitor/data' },
-  { name: 'kittitas',     base: 'https://recordwatch.github.io/kittitas-county-monitor/data' },
-  { name: 'nisqually',    base: 'https://recordwatch.github.io/nisqually-jail-monitor/data' },
+  { name: 'pacific',      base: 'https://pacific.wajaildata.org/data' },
+  { name: 'cowlitz',      base: 'https://cowlitz.wajaildata.org/data' },
+  { name: 'wahkiakum',    base: 'https://wahkiakum.wajaildata.org/data' },
+  { name: 'lewis',        base: 'https://lewis.wajaildata.org/data' },
+  { name: 'clark',        base: 'https://clark.wajaildata.org/data' },
+  { name: 'skagit',       base: 'https://skagit.wajaildata.org/data' },
+  { name: 'kittitas',     base: 'https://kittitas.wajaildata.org/data' },
+  { name: 'nisqually',    base: 'https://nisqually.wajaildata.org/data' },
 ];
 
 // Hub-map monitors deliberately left out of the totals, with the reason.
 export const HUB_TOTALS_EXCLUDED = {
-  'https://recordwatch.github.io/king-county/': 'matches WA DOC records; publishes no in-custody count',
+  'https://king.wajaildata.org/': 'matches WA DOC records; publishes no in-custody count',
   // Links straight to a county's official roster — no monitor, no data.
   'https://www.ferry-county.com/law_and_justice/sheriff/jail/inmate_roster.php#outer-387': 'official county roster link; no monitor',
   'https://stevenscountywa.municipalone.com/20972/Inmate-Roster': 'official county roster link; no monitor',
