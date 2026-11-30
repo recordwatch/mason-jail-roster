@@ -58,3 +58,14 @@ test('every map link has a hover hint, so the caption never reads "null"', () =>
   const links = html.match(/<a [^>]*data-name="[^"]*"[^>]*>/g);
   assert.ok(links.every(a => /data-hint="open (monitor|county roster)"/.test(a)));
 });
+
+test('the monitor list shows live counts, standing notes, and "unavailable" distinctly', () => {
+  const out = renderHubMap({
+    'https://pierce.wajaildata.org/': 692,
+    'https://king.wajaildata.org/': 'no in-custody count',
+  });
+  assert.ok(out.includes('<b>692</b>&nbsp;in custody'), 'a number renders as a count');
+  assert.ok(out.includes('no in-custody count'), 'a string renders as its note');
+  assert.ok(out.includes('count unavailable'), 'a monitor with no count says unavailable, not zero');
+  assert.ok(!/<b>0<\/b>&nbsp;in custody/.test(out), 'a missing count is never shown as 0');
+});

@@ -25,3 +25,26 @@ export const PIE_CHART_COLORS = ['#DAAF60', '#556548', '#A49A69', '#2E6355', '#F
 const toVar = (k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 
 export const THEME_VARS = `:root { ${Object.entries(COLORS).map(([k, v]) => `${toVar(k)}: ${v};`).join(' ')} }`;
+
+// Light "front page" palette for the wajaildata.org hub (/api/status). Kept
+// separate from COLORS so the Mason roster and stats pages keep their look
+// until they're redesigned too. Every text color here passes 4.5:1 on paper
+// and card; the three map fills differ by at least 3:1 from each other.
+export const HUB_COLORS = {
+  paper: '#F7F4EC',       // page background
+  ink: '#092530',         // headings, masthead, rules
+  text: '#33474C',        // body text
+  muted: '#5F6B5C',       // datelines, notes, legend
+  rule: '#DDD6C4',        // thin row dividers
+  ruleStrong: '#CFC8B5',  // section dividers
+  rowHover: '#F1ECDF',
+  gold: '#8A5F16',        // headline number, arrows (text-safe gold)
+  goldLight: '#C99A3A',   // underlines, Nisqually marker, map hover (decor only)
+  live: '#2E7D4F',        // "running" dot
+  mapMonitored: '#163530',
+  mapRoster: '#768A62',
+  mapNone: '#F2EFE6',
+  mapNoneEdge: '#CFC8B5'
+};
+
+export const HUB_THEME_VARS = `:root { ${Object.entries(HUB_COLORS).map(([k, v]) => `${toVar(k)}: ${v};`).join(' ')} }`;

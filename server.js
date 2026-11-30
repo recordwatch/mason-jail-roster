@@ -7,8 +7,8 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import PDFParser from 'pdf-parse';
 import { extractBookings } from './parser.js';
-import { renderHubMap, HUB_MAP_CSS } from './hub-map.js';
-import { THEME_VARS, PIE_CHART_COLORS } from './theme.js';
+import { renderHubMap, HUB_MAP_CSS, HUB_MONITORS } from './hub-map.js';
+import { THEME_VARS, HUB_THEME_VARS, PIE_CHART_COLORS } from './theme.js';
 import {
   fetchReleaseStats,
   computeTimeServed,
@@ -41,6 +41,7 @@ import {
   PDF_URL,
   STORAGE_DIR,
   SIBLING_MONITORS,
+  HUB_TOTALS_EXCLUDED,
   RELEASE_TYPE_NAMES
 } from './config.js';
 import { requireAdminKey } from './middleware.js';
@@ -111,11 +112,12 @@ async function getSiblingTotals() {
   }
 
   let inCustody = 0, changes = 0;
+  const byBase = {}; // monitor data base url -> in-custody count, for the hub list
   for (const m of SIBLING_MONITORS) {
     const c = siblingCache[m.name];
-    if (c) { inCustody += c.inCustody; changes += c.changes; }
+    if (c) { inCustody += c.inCustody; changes += c.changes; byBase[m.base] = c.inCustody; }
   }
-  return { inCustody, changes };
+  return { inCustody, changes, byBase };
 }
 
 // Ensure storage directory exists
@@ -191,93 +193,98 @@ app.get('/api/status', async (req, res) => {
   } catch (e) {}
 
   const siblingTotals = await getSiblingTotals();
+  const masonCount = inmateCount;
   inmateCount += siblingTotals.inCustody;
   changeCount += siblingTotals.changes;
 
+  // Per-monitor counts for the hub list: Mason's own, plus each sibling's
+  // (a sibling monitor's data lives at `<its hub url>data`, as
+  // test/hub-totals.test.js enforces).
+  const countsByUrl = {};
+  for (const m of HUB_MONITORS) {
+    if (m.roster) continue;
+    if (m.internal) countsByUrl[m.url] = masonCount;
+    else if (m.url in HUB_TOTALS_EXCLUDED) countsByUrl[m.url] = 'no in-custody count';
+    else if (`${m.url}data` in siblingTotals.byBase) countsByUrl[m.url] = siblingTotals.byBase[`${m.url}data`];
+  }
+  const monitorCount = HUB_MONITORS.filter(m => m.county && !m.roster).length;
+  const checked = lastCheck !== "Never" ? new Date(lastCheck) : null;
+  const pst = { timeZone: 'America/Los_Angeles' };
+  const todayLine = new Date().toLocaleDateString('en-US', { ...pst, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const checkLine = checked
+    ? `Last check ${checked.toLocaleTimeString('en-US', { ...pst, hour: 'numeric', minute: '2-digit' })} · updates automatically`
+    : 'Not checked yet';
+
   const html = `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 ${gaHead()}
   <title>Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="${inmateCount.toLocaleString('en-US')} people are in jail in Washington right now. Live jail rosters from ${monitorCount} counties and the Nisqually tribal jail.">
   <style>
-    ${THEME_VARS}
+    ${HUB_THEME_VARS}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { overflow-x: hidden; width: 100%; }
-    body { font-family: 'Inter', Arial, sans-serif; font-size: 8pt; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 2rem 1rem; }
-    .wrapper { width: 100%; max-width: 520px; }
-    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-    .county-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
-    .public-records { font-size: 0.7rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.5rem; font-weight: 700; color: var(--head); letter-spacing: -1px; line-height: 1.1; margin-bottom: 1rem; }
-    .stats-bar { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1.25rem; display: flex; gap: 2rem; margin-bottom: 0.75rem; }
-    .stats-bar-value { font-size: 1.1rem; font-weight: 600; color: var(--accent); }
-    .stats-bar-label { font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 0.1rem; }
-    .nav-section { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .nav-btn { display: block; padding: 0.85rem 1.25rem; background: var(--card); color: var(--text); border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 9pt; border: 1px solid var(--border); transition: background 0.15s; }
-    .nav-btn:hover { background: var(--hover); color: var(--head); }
-    details.status { background: var(--card); border-radius: 6px; border: 1px solid var(--border); overflow: hidden; }
-    details.status > summary { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none; padding: 0.85rem 1.25rem; }
-    details.status > summary::-webkit-details-marker { display: none; }
-    .status-dot { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .status-title { font-weight: 600; color: var(--head); font-size: 9pt; flex: 1; }
-    .status-chevron { color: var(--muted); font-size: 0.7rem; transition: transform 0.2s; }
-    details.status[open] .status-chevron { transform: rotate(180deg); }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
-    .stat { padding: 0.7rem 1.25rem; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
-    .stat:nth-child(even) { border-right: none; }
-    .stat:nth-last-child(-n+2) { border-bottom: none; }
-    .stat-label { font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    .stat-value { font-weight: 600; color: var(--head); font-size: 9pt; margin-top: 0.1rem; }
-    .footer { margin-top: 0.75rem; }
-    a { color: var(--accent); text-decoration: none; }
-    @media (max-width: 600px) { h1 { font-size: 1.75rem; } .stats-bar { gap: 1rem; } .page-header { flex-direction: column; align-items: flex-start; gap: 0.2rem; } }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: var(--paper); color: var(--text); }
+    a { color: var(--ink); }
+    a:hover { color: var(--gold); }
+    .wrapper { max-width: 1120px; margin: 0 auto; padding: 0 20px 56px; }
+    .serif { font-family: 'Times New Roman', Times, serif; letter-spacing: -0.4px; }
+    .dateline { padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .live { display: inline-flex; align-items: center; gap: 8px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+    .masthead { margin-top: 10px; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); padding: 12px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+    .masthead .title { font-weight: 700; font-size: 38px; line-height: 1.1; color: var(--ink); text-decoration: none; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -10px; }
+    .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+    .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
+    .lede h1 { max-width: 900px; font-weight: 700; font-size: 56px; line-height: 1.05; color: var(--ink); }
+    .lede h1 .num { color: var(--gold); }
+    .lede p { margin-top: 16px; max-width: 680px; font-size: 19px; line-height: 1.55; }
+    .lede strong { color: var(--ink); }
+    .map-section { padding: 28px 0; border-bottom: 1px solid var(--rule-strong); }
+    .counties-section, .rosters-section { padding-top: 32px; }
+    .rosters-section > * + * { margin-top: 10px; }
+    .footer { margin-top: 32px; border-top: 4px double var(--ink); padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+    .contact-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: var(--ink); border-radius: 4px; font-size: 14px; font-weight: 700; color: var(--paper); text-decoration: none; }
+    .contact-btn:hover { color: var(--paper); background: #1D403A; }
+    @media (max-width: 600px) {
+      .masthead .title { font-size: 32px; }
+      .lede { padding-top: 28px; }
+      .lede h1 { font-size: 40px; }
+      .lede p { font-size: 17px; }
+    }
 ${HUB_MAP_CSS}
   </style>
 </head>
 <body>
   <div class="wrapper">
-    <h1>Washington Jail Data</h1>
-    <div class="stats-bar">
-      <div>
-        <div class="stats-bar-value">${lastCheck !== "Never" ? formatDatePST(new Date(lastCheck)) : "Never"}</div>
-        <div class="stats-bar-label">Last Updated</div>
+    <header>
+      <div class="dateline">
+        <span>${todayLine}</span>
+        <span class="live"><span class="live-dot" aria-hidden="true"></span>${checkLine}</span>
       </div>
-    </div>
-    ${renderHubMap()}
-    <details class="status">
-      <summary>
-        <div class="status-dot"></div>
-        <span class="status-title">System Active</span>
-        <span class="status-chevron">▾</span>
-      </summary>
-      <div class="stats-grid">
-        <div class="stat">
-          <div class="stat-label">Last Check</div>
-          <div class="stat-value">${lastCheck !== "Never" ? formatDatePST(new Date(lastCheck)) : "Never"}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Current Inmates</div>
-          <div class="stat-value">${inmateCount}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Changes Detected</div>
-          <div class="stat-value">${changeCount}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Page Views</div>
-          <div class="stat-value">${viewCount.toLocaleString()}</div>
-        </div>
+      <div class="masthead">
+        <a class="title serif" href="/api/status">Washington Jail Data</a>
+        <nav aria-label="Main">
+          <a href="#counties">Counties</a>
+          <a href="/contact">Contact</a>
+        </nav>
       </div>
-    </details>
-    <div class="footer">
-      <a href="/contact" style="display: inline-block; margin-top: 0.75rem; padding: 0.5rem 1rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; text-decoration: none; font-size: 0.75rem;">Contact</a>
-    </div>
+    </header>
+    <main>
+      <section class="lede" aria-labelledby="lede-title">
+        <h1 id="lede-title" class="serif"><span class="num">${inmateCount.toLocaleString('en-US')}</span> people are in jail in Washington right now.</h1>
+        <p>Counted live from ${monitorCount} county jails and the Nisqually tribal jail. Since monitoring began we have recorded <strong>${changeCount.toLocaleString('en-US')}</strong> bookings and releases, straight from public rosters.</p>
+      </section>
+      ${renderHubMap(countsByUrl)}
+    </main>
+    <footer class="footer">
+      <span>Built from public jail rosters, checked automatically. ${viewCount.toLocaleString('en-US')} page views.</span>
+      <a class="contact-btn" href="/contact">Contact</a>
+    </footer>
   </div>
 </body>
 </html>`;
