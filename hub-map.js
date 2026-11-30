@@ -72,31 +72,49 @@ function linkAttrs(m) {
 }
 
 export const HUB_MAP_CSS = `
-    .map-card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; margin-bottom: 0.75rem; }
-    .wa-map { display: block; width: 100%; height: auto; }
-    .wa-map .county { fill: var(--map-none); stroke: var(--map-none-edge); stroke-width: 0.6; }
-    .wa-map a .county { fill: var(--map-roster); stroke: var(--bg); stroke-width: 1; cursor: pointer; transition: fill 0.15s; }
+    .wa-map { display: block; width: 100%; max-width: 820px; height: auto; margin: 0 auto; }
+    .wa-map .county { fill: var(--map-none); stroke: #FFFFFF; stroke-width: 1; stroke-linejoin: round; }
+    .wa-map a .county { fill: var(--map-roster); cursor: pointer; transition: fill 0.15s; }
     .wa-map a.monitored .county { fill: var(--map-monitored); }
-    .wa-map a:hover .county, .wa-map a:focus-visible .county, .wa-map a.is-active .county { fill: var(--accent); }
+    .wa-map a:hover .county, .wa-map a:focus-visible .county, .wa-map a.is-active .county { fill: var(--gold-light); }
     .wa-map a:focus { outline: none; }
-    .wa-map a:focus-visible .county { stroke: var(--head); stroke-width: 2; }
-    .wa-map .marker { fill: var(--head); stroke: var(--bg); stroke-width: 2; cursor: pointer; }
-    .wa-map a:hover .marker, .wa-map a:focus-visible .marker { fill: var(--accent); }
-    .map-caption { min-height: 1.4em; margin-top: 0.5rem; font-size: 9pt; font-weight: 600; color: var(--head); }
+    .wa-map a:focus-visible .county { stroke: var(--ink); stroke-width: 2; }
+    .wa-map .marker { fill: var(--gold-light); stroke: #FFFFFF; stroke-width: 2; cursor: pointer; }
+    .wa-map a:hover .marker, .wa-map a:focus-visible .marker, .wa-map a.is-active .marker { fill: var(--ink); }
+    .map-caption { min-height: 1.5em; margin-top: 10px; text-align: center; font-size: 15px; font-weight: 700; color: var(--ink); }
     .map-caption .muted { font-weight: 400; color: var(--muted); }
-    .map-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.4rem; font-size: 0.65rem; color: var(--muted); }
-    .map-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-    .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-    .monitor-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.4rem; margin-bottom: 0.75rem; }
-    .monitor-list a { display: block; padding: 0.55rem 0.75rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; font-weight: 600; font-size: 8.5pt; }
-    .monitor-list a:hover, .monitor-list a.is-active { background: var(--hover); color: var(--head); }
-    .section-label { font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 0.25rem 0 0.4rem; }`;
+    .map-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 10px; font-size: 12px; color: var(--text); }
+    .map-legend li { display: inline-flex; align-items: center; gap: 8px; }
+    .swatch { width: 14px; height: 14px; display: inline-block; box-sizing: border-box; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+    .section-head h2 { font-family: 'Times New Roman', Times, serif; letter-spacing: -0.4px; font-weight: 700; font-size: 30px; color: var(--ink); }
+    .section-note { font-size: 14px; color: var(--muted); }
+    .monitor-list { list-style: none; margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 40px; border-top: 2px solid var(--ink); }
+    .monitor-list li { border-bottom: 1px solid var(--rule); }
+    .monitor-list a { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 6px; text-decoration: none; }
+    .monitor-list a:hover, .monitor-list a.is-active, .monitor-list a:focus-visible { background: var(--row-hover); }
+    .monitor-name { font-family: 'Times New Roman', Times, serif; letter-spacing: -0.4px; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .monitor-list a:hover .monitor-name, .monitor-list a.is-active .monitor-name { text-decoration-color: var(--gold-light); }
+    .monitor-count { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .monitor-count b { color: var(--ink); font-weight: 700; }
+    .roster-links { font-size: 16px; line-height: 2.1; }
+    .roster-links a { display: inline-block; padding: 4px 2px; margin-right: 14px; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold-light); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .roster-links a:hover, .roster-links a.is-active { color: var(--gold); }`;
 
-// The map (each monitored county is a link), a caption that names whatever
-// is hovered/focused, a legend, and a plain list of every monitor — the
-// list is the accessible/readable alternative and the fallback on small
-// screens where Puget Sound counties are tight to tap.
-export function renderHubMap() {
+const ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+
+const shortName = m => m.label.replace(/ County$/, '');
+
+// The map (each monitored county is a link), a caption naming whatever is
+// hovered/focused, a legend, then the same monitors as a ruled list with
+// their live in-custody counts, then the county roster links and the
+// counties with no online roster. The list is the accessible/readable
+// alternative to the map and the easy target on phones.
+//
+// `counts` maps a monitor's url to its in-custody number, or to a short
+// note string for a monitor that publishes no count (King). Missing means
+// the count couldn't be fetched.
+export function renderHubMap(counts = {}) {
   const byCounty = new Map(HUB_MONITORS.filter(m => m.county).map(m => [m.county, m]));
   const nisqually = HUB_MONITORS.find(m => m.marker === 'nisqually');
   const monitoredCounties = HUB_MONITORS.filter(m => m.county && !m.roster).length;
@@ -117,34 +135,60 @@ export function renderHubMap() {
     ? `<a ${linkAttrs(nisqually)} aria-label="${escapeHtml(nisqually.label)} jail monitor" data-name="${escapeHtml(nisqually.label)}" data-hint="${hint(nisqually)}"><circle class="marker" cx="${MAP.nisqually.x}" cy="${MAP.nisqually.y}" r="5"><title>${escapeHtml(nisqually.label)} — open monitor</title></circle></a>`
     : '';
 
-  const list = [...HUB_MONITORS]
-    .sort((a, b) => a.label.localeCompare(b.label))
-    .map(m => `<a ${linkAttrs(m)} data-name="${escapeHtml(m.label)}" data-hint="${hint(m)}">${escapeHtml(m.label)}</a>`)
-    .join('');
+  const byLabel = (a, b) => a.label.localeCompare(b.label);
+
+  const monitorRows = HUB_MONITORS.filter(m => !m.roster).sort(byLabel).map(m => {
+    const n = counts[m.url];
+    // A number is a live count; a string is a standing note (King publishes
+    // no in-custody count); missing means the fetch hasn't worked yet.
+    const count = typeof n === 'number'
+      ? `<b>${n.toLocaleString('en-US')}</b>&nbsp;in custody`
+      : `<span>${escapeHtml(typeof n === 'string' ? n : 'count unavailable')}</span>`;
+    return `<li><a ${linkAttrs(m)} data-name="${escapeHtml(m.label)}" data-hint="${hint(m)}"><span class="monitor-name">${escapeHtml(shortName(m))}</span><span class="monitor-count">${count}${ARROW}</span></a></li>`;
+  }).join('');
+
+  const rosterLinks = HUB_MONITORS.filter(m => m.roster).sort(byLabel)
+    .map(m => `<a ${linkAttrs(m)} data-name="${escapeHtml(m.label)}" data-hint="${hint(m)}">${escapeHtml(shortName(m))}</a>`)
+    .join(' ');
+
+  const noRoster = Object.keys(NO_ONLINE_ROSTER).sort()
+    .map(n => `<span title="${escapeHtml(NO_ONLINE_ROSTER[n])}">${escapeHtml(n)}</span>`)
+    .join(', ');
 
   return `
-    <div class="map-card">
+    <section class="map-section" aria-label="Map of coverage">
       <svg class="wa-map" viewBox="0 0 ${MAP.width} ${MAP.height}" role="img" aria-labelledby="wa-map-title">
         <title id="wa-map-title">Map of Washington counties with jail monitors</title>
         ${shapes}${marker}
       </svg>
-      <div class="map-caption" id="map-caption"><span class="muted">Select a county to open its jail monitor</span></div>
-      <div class="map-legend">
-        <span><i class="swatch" style="background:var(--map-monitored)"></i>Actively monitored (${monitoredCounties} counties)</span>
-        <span><i class="swatch" style="background:var(--map-roster);border:1px solid var(--map-roster-edge)"></i>County roster link (${rosterCounties} counties)</span>
-        <span><i class="swatch" style="background:var(--map-none);border:1px solid var(--map-none-edge)"></i>No online roster</span>
-        <span><i class="swatch" style="background:var(--head);border-radius:50%"></i>Nisqually tribal jail (monitored)</span>
+      <div class="map-caption" id="map-caption"><span class="muted">Tap a county to open its jail monitor</span></div>
+      <ul class="map-legend" aria-label="Map legend">
+        <li><i class="swatch" style="background:var(--map-monitored)"></i>Actively monitored (${monitoredCounties} counties)</li>
+        <li><i class="swatch" style="background:var(--map-roster)"></i>County roster link (${rosterCounties} counties)</li>
+        <li><i class="swatch" style="background:var(--map-none);border:1px solid var(--map-none-edge)"></i>No online roster</li>
+        <li><i class="swatch" style="background:var(--gold-light);border-radius:50%"></i>Nisqually tribal jail (monitored)</li>
+      </ul>
+    </section>
+    <section class="counties-section" id="counties" aria-labelledby="counties-title">
+      <div class="section-head">
+        <h2 id="counties-title">Monitored jails</h2>
+        <span class="section-note">People in custody at last check</span>
       </div>
-    </div>
-    <div class="section-label">All monitors</div>
-    <nav class="monitor-list" aria-label="All jail monitors">${list}</nav>
+      <ul class="monitor-list">${monitorRows}</ul>
+    </section>
+    <section class="rosters-section" aria-labelledby="rosters-title">
+      <div class="section-head"><h2 id="rosters-title" style="font-size:22px">Other county rosters</h2></div>
+      <p class="section-note">We don't monitor these yet. Each opens the county's own roster in a new tab.</p>
+      <p class="roster-links">${rosterLinks}</p>
+      <p class="section-note">No online roster: ${noRoster}.</p>
+    </section>
     <script>
       // Name whatever county or list item is hovered/focused, and highlight
-      // its twin (map shape <-> list button) so the two read as one.
+      // its twin (map shape <-> list row) so the two read as one.
       (function () {
         var caption = document.getElementById('map-caption');
         var idle = caption.innerHTML;
-        var all = document.querySelectorAll('.wa-map [data-name], .monitor-list [data-name]');
+        var all = document.querySelectorAll('.wa-map [data-name], .monitor-list [data-name], .roster-links [data-name]');
         function show(el) {
           var name = el.getAttribute('data-name'), note = el.getAttribute('data-note');
           caption.innerHTML = '';
