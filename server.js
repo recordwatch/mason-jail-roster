@@ -291,7 +291,7 @@ ${gaHead()}
     .masthead nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -10px; }
     .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
-    .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; color: var(--ink); }
+    .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; letter-spacing: -0.6px; color: var(--ink); }
     .ledger { margin-top: 28px; width: 100%; max-width: 720px; border-collapse: collapse; border-top: 2px solid var(--ink); }
     .ledger th, .ledger td { padding: 14px 4px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
     .ledger th { text-align: left; font-size: 17px; font-weight: 700; color: var(--ink); }
