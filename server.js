@@ -42,6 +42,7 @@ import {
   STORAGE_DIR,
   SIBLING_MONITORS,
   HUB_TOTALS_EXCLUDED,
+  DOC_STATUS_URL,
   RELEASE_TYPE_NAMES
 } from './config.js';
 import { requireAdminKey } from './middleware.js';
@@ -121,6 +122,21 @@ async function fetchSiblingMonitor(monitor) {
     : (prev?.changes ?? 0);
 
   siblingCache[monitor.name] = { inCustody, changes, fetchedAt: Date.now() };
+}
+
+// State prison population for the hub's stats table (cached like siblings).
+const docCache = { total: null, fetchedAt: 0 };
+async function getDocTotal() {
+  if (Date.now() - docCache.fetchedAt > SIBLING_CACHE_TTL_MS) {
+    try {
+      const d = await fetchJson(DOC_STATUS_URL, 4000);
+      if (typeof d?.totalInmates === 'number') docCache.total = d.totalInmates;
+      docCache.fetchedAt = Date.now();
+    } catch (e) {
+      console.error('Failed to fetch WA DOC total:', e.message);
+    }
+  }
+  return docCache.total;
 }
 
 async function getSiblingTotals() {
@@ -229,22 +245,16 @@ app.get('/api/status', async (req, res) => {
     else if (`${m.url}data` in siblingTotals.byBase) countsByUrl[m.url] = siblingTotals.byBase[`${m.url}data`];
   }
   const monitorCount = HUB_MONITORS.filter(m => m.county && !m.roster).length;
-  // The headline total covers only jails that returned a count, so say how
-  // many that is, and name the big counties that aren't in it. Both are
-  // derived, so the copy stays true as monitors are added or go down.
+  // The in-custody row says how many jails its total covers. Derived, so it
+  // stays true as monitors are added or go down.
   // A monitor can cover several jails (King lists its sources), so count
   // jails, not monitors.
   const jailsPerUrl = url => SIBLING_MONITORS.find(s => s.base === `${url}data`)?.sources?.length || 1;
   const countedJails = Object.entries(countsByUrl)
     .filter(([, n]) => typeof n === 'number')
     .reduce((sum, [url]) => sum + jailsPerUrl(url), 0);
-  const countedCounties = new Set(HUB_MONITORS.filter(m => m.county && typeof countsByUrl[m.url] === 'number').map(m => m.county));
-  const bigUncounted = ['King', 'Snohomish', 'Spokane', 'Pierce', 'Clark', 'Thurston', 'Kitsap', 'Yakima']
-    .filter(c => !countedCounties.has(c));
-  const listJoin = a => a.length <= 2 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
-  const gapLine = bigUncounted.length
-    ? `This isn't the statewide total: ${listJoin(bigUncounted)} ${bigUncounted.length === 1 ? "isn't" : "aren't"} counted yet, and neither are state prisons.`
-    : "This isn't the statewide total: state prisons and some smaller county jails aren't counted.";
+  const docTotal = await getDocTotal();
+  const fmt = n => n.toLocaleString('en-US');
   const checked = lastCheck !== "Never" ? new Date(lastCheck) : null;
   const pst = { timeZone: 'America/Los_Angeles' };
   const todayLine = new Date().toLocaleDateString('en-US', { ...pst, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -259,7 +269,7 @@ ${gaHead()}
   <title>Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${inmateCount.toLocaleString('en-US')} people are in custody in the ${countedJails} Washington ${countedJails === 1 ? 'jail' : 'jails'} we track. Live jail rosters from ${monitorCount} counties and the Nisqually tribal jail.">
+  <meta name="description" content="Scraping public jail rosters from ${monitorCount} Washington counties plus the Nisqually tribal jail: ${inmateCount.toLocaleString('en-US')} people in custody across the ${countedJails} jails we track.">
   <style>
     ${HUB_THEME_VARS}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -277,10 +287,14 @@ ${gaHead()}
     .masthead nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -10px; }
     .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
-    .lede h1 { max-width: 900px; font-weight: 700; font-size: 56px; line-height: 1.05; color: var(--ink); }
-    .lede h1 .num { color: var(--gold); }
-    .lede p { margin-top: 16px; max-width: 680px; font-size: 19px; line-height: 1.55; }
-    .lede strong { color: var(--ink); }
+    .lede h1 { max-width: 860px; font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--ink); }
+    .ledger { margin-top: 28px; width: 100%; max-width: 720px; border-collapse: collapse; border-top: 2px solid var(--ink); }
+    .ledger th, .ledger td { padding: 14px 4px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+    .ledger th { text-align: left; font-size: 17px; font-weight: 700; color: var(--ink); }
+    .ledger th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+    .ledger td { text-align: right; font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ledger td.gold { color: var(--gold); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .map-section { padding: 28px 0; border-bottom: 1px solid var(--rule-strong); }
     .counties-section, .rosters-section { padding-top: 32px; }
     .rosters-section > * + * { margin-top: 10px; }
@@ -290,8 +304,9 @@ ${gaHead()}
     @media (max-width: 600px) {
       .masthead .title { font-size: 32px; }
       .lede { padding-top: 28px; }
-      .lede h1 { font-size: 40px; }
-      .lede p { font-size: 17px; }
+      .lede h1 { font-size: 32px; }
+      .ledger th { font-size: 16px; }
+      .ledger td { font-size: 28px; }
     }
 ${HUB_MAP_CSS}
   </style>
@@ -313,8 +328,24 @@ ${HUB_MAP_CSS}
     </header>
     <main>
       <section class="lede" aria-labelledby="lede-title">
-        <h1 id="lede-title" class="serif"><span class="num">${inmateCount.toLocaleString('en-US')}</span> people are in custody in the ${countedJails} Washington ${countedJails === 1 ? 'jail' : 'jails'} we track.</h1>
-        <p>${gapLine} Since monitoring began we have recorded <strong>${changeCount.toLocaleString('en-US')}</strong> bookings and releases, straight from public rosters.</p>
+        <h1 id="lede-title" class="serif">Scraping public jail rosters from ${monitorCount} counties plus one tribal jail in Washington State.</h1>
+        <table class="ledger">
+          <caption class="sr-only">Washington Jail Data at a glance</caption>
+          <tbody>
+            <tr>
+              <th scope="row">In custody right now<span>${countedJails} ${countedJails === 1 ? 'jail' : 'jails'}</span></th>
+              <td class="serif gold">${fmt(inmateCount)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Bookings and releases logged</th>
+              <td class="serif">${fmt(changeCount)}</td>
+            </tr>${typeof docTotal === 'number' ? `
+            <tr>
+              <th scope="row">State prisons<span>WA DOC</span></th>
+              <td class="serif">${fmt(docTotal)}</td>
+            </tr>` : ''}
+          </tbody>
+        </table>
       </section>
       ${renderHubMap(countsByUrl)}
     </main>

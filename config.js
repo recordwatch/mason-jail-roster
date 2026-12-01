@@ -41,6 +41,11 @@ export const SIBLING_MONITORS = [
     sources: ['kc_dajd', 'score', 'kent', 'issaquah', 'kirkland'] },
 ];
 
+// WA Department of Corrections (state prison) population, which the King
+// monitor already collects. Shown on the hub as its own row, never added to
+// the jail total. Shape: { totalInmates, lastUpdated }.
+export const DOC_STATUS_URL = 'https://king.wajaildata.org/data/wadoc/status.json';
+
 // Hub-map monitors deliberately left out of the totals, with the reason.
 export const HUB_TOTALS_EXCLUDED = {
   // Links straight to a county's official roster — no monitor, no data.
