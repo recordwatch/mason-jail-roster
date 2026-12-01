@@ -244,7 +244,6 @@ app.get('/api/status', async (req, res) => {
     else if (m.url in HUB_TOTALS_EXCLUDED) countsByUrl[m.url] = 'no in-custody count';
     else if (`${m.url}data` in siblingTotals.byBase) countsByUrl[m.url] = siblingTotals.byBase[`${m.url}data`];
   }
-  const monitorCount = HUB_MONITORS.filter(m => m.county && !m.roster).length;
   // The in-custody row says how many jails its total covers. Derived, so it
   // stays true as monitors are added or go down.
   // A monitor can cover several jails (King lists its sources), so count
@@ -253,6 +252,9 @@ app.get('/api/status', async (req, res) => {
   const countedJails = Object.entries(countsByUrl)
     .filter(([, n]) => typeof n === 'number')
     .reduce((sum, [url]) => sum + jailsPerUrl(url), 0);
+  // Every jail facility we monitor, whether or not its count came back.
+  const totalJails = HUB_MONITORS.filter(m => !m.roster && !(m.url in HUB_TOTALS_EXCLUDED))
+    .reduce((sum, m) => sum + (m.internal ? 1 : jailsPerUrl(m.url)), 0);
   const docTotal = await getDocTotal();
   const fmt = n => n.toLocaleString('en-US');
   const checked = lastCheck !== "Never" ? new Date(lastCheck) : null;
@@ -269,7 +271,11 @@ ${gaHead()}
   <title>Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Live jail data from ${monitorCount} Washington counties plus the Nisqually tribal jail: ${inmateCount.toLocaleString('en-US')} people in custody across the ${countedJails} jails we track.">
+  <script>
+    // Apply a saved theme before the page paints, so it never flashes light.
+    try { var t = localStorage.getItem('hub-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <meta name="description" content="Live jail data from ${totalJails} jail facilities in Washington State: ${inmateCount.toLocaleString('en-US')} people in custody right now.">
   <style>
     ${HUB_THEME_VARS}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -283,11 +289,11 @@ ${gaHead()}
     .live { display: inline-flex; align-items: center; gap: 8px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
     .masthead { margin-top: 10px; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); padding: 12px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
-    .masthead .title { font-weight: 700; font-size: 38px; line-height: 1.1; color: var(--ink); text-decoration: none; }
+    .masthead .title { font-weight: 700; font-size: 50px; line-height: 1.1; color: var(--ink); text-decoration: none; }
     .masthead nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -10px; }
     .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
-    .lede h1 { max-width: 860px; font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--ink); }
+    .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; letter-spacing: -0.6px; color: var(--ink); }
     .ledger { margin-top: 28px; width: 100%; max-width: 720px; border-collapse: collapse; border-top: 2px solid var(--ink); }
     .ledger th, .ledger td { padding: 14px 4px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
     .ledger th { text-align: left; font-size: 17px; font-weight: 700; color: var(--ink); }
@@ -300,11 +306,22 @@ ${gaHead()}
     .rosters-section > * + * { margin-top: 10px; }
     .footer { margin-top: 32px; border-top: 4px double var(--ink); padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
     .contact-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: var(--ink); border-radius: 4px; font-size: 14px; font-weight: 700; color: var(--paper); text-decoration: none; }
-    .contact-btn:hover { color: var(--paper); background: #1D403A; }
+    .contact-btn:hover { color: var(--paper); background: var(--button-hover); }
+    .theme-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--rule-strong); border-radius: 50%; color: var(--ink); cursor: pointer; margin-left: 6px; }
+    .theme-toggle:hover { border-color: var(--ink); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .theme-toggle .sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+    }
+    .masthead nav { align-items: center; }
     @media (max-width: 600px) {
-      .masthead .title { font-size: 32px; }
+      .masthead .title { font-size: 38px; }
       .lede { padding-top: 28px; }
-      .lede h1 { font-size: 32px; }
+      .lede h1 { font-size: 22px; }
       .ledger th { font-size: 16px; }
       .ledger td { font-size: 28px; }
     }
@@ -323,17 +340,21 @@ ${HUB_MAP_CSS}
         <nav aria-label="Main">
           <a href="#counties">Counties</a>
           <a href="/contact">Contact</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
         </nav>
       </div>
     </header>
     <main>
       <section class="lede" aria-labelledby="lede-title">
-        <h1 id="lede-title" class="serif">Live jail data from ${monitorCount} counties plus one tribal jail in Washington State.</h1>
+        <h1 id="lede-title" class="serif">Live jail data from ${totalJails} jail facilities in Washington State.</h1>
         <table class="ledger">
           <caption class="sr-only">Washington Jail Data at a glance</caption>
           <tbody>
             <tr>
-              <th scope="row">In custody right now<span>${countedJails} ${countedJails === 1 ? 'jail' : 'jails'}</span></th>
+              <th scope="row">In custody right now${countedJails < totalJails ? `<span>${countedJails} of ${totalJails} jails reporting</span>` : ''}</th>
               <td class="serif gold">${fmt(inmateCount)}</td>
             </tr>
             <tr>
@@ -341,7 +362,7 @@ ${HUB_MAP_CSS}
               <td class="serif">${fmt(changeCount)}</td>
             </tr>${typeof docTotal === 'number' ? `
             <tr>
-              <th scope="row">State prisons<span>WA DOC</span></th>
+              <th scope="row">In Washington Department of Corrections custody</th>
               <td class="serif">${fmt(docTotal)}</td>
             </tr>` : ''}
           </tbody>
@@ -349,6 +370,27 @@ ${HUB_MAP_CSS}
       </section>
       ${renderHubMap(countsByUrl)}
     </main>
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches; }
+        function sync() {
+          var dark = isDark();
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.setAttribute('aria-pressed', String(dark));
+        }
+        btn.addEventListener('click', function () {
+          var next = isDark() ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem('hub-theme', next); } catch (e) {}
+          sync();
+        });
+        mq.addEventListener('change', sync);
+        sync();
+      })();
+    </script>
     <footer class="footer">
       <span>Built from public jail rosters, checked automatically. ${viewCount.toLocaleString('en-US')} page views.</span>
       <a class="contact-btn" href="/contact">Contact</a>

@@ -44,7 +44,37 @@ export const HUB_COLORS = {
   mapMonitored: '#163530',
   mapRoster: '#768A62',
   mapNone: '#F2EFE6',
-  mapNoneEdge: '#CFC8B5'
+  mapNoneEdge: '#CFC8B5',
+  mapStroke: '#FFFFFF',   // county borders
+  buttonHover: '#1D403A'  // Contact button hover background
 };
 
-export const HUB_THEME_VARS = `:root { ${Object.entries(HUB_COLORS).map(([k, v]) => `${toVar(k)}: ${v};`).join(' ')} }`;
+// Dark version of the same hub palette (same keys). Text colors pass 4.5:1
+// on paper; map fills again differ by at least 3:1 from each other, with
+// monitored counties the most prominent.
+export const HUB_DARK_COLORS = {
+  paper: '#0B2530',
+  ink: '#F2EBD3',
+  text: '#D6D0B4',
+  muted: '#A9A27A',
+  rule: '#1E3F45',
+  ruleStrong: '#2A4F55',
+  rowHover: '#10303A',
+  gold: '#DAAF60',
+  goldLight: '#DAAF60',
+  live: '#4CAF7A',
+  mapMonitored: '#F0E6C2',
+  mapRoster: '#668A77',
+  mapNone: '#12323B',
+  mapNoneEdge: '#2A4F55',
+  mapStroke: '#0B2530',
+  buttonHover: '#DAAF60'
+};
+
+const varsOf = colors => Object.entries(colors).map(([k, v]) => `${toVar(k)}: ${v};`).join(' ');
+
+// Light by default; dark when the visitor's device prefers it, unless they
+// picked a theme with the toggle (stored as data-theme on <html>).
+export const HUB_THEME_VARS = `:root { ${varsOf(HUB_COLORS)} color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${varsOf(HUB_DARK_COLORS)} color-scheme: dark; } }
+    :root[data-theme="dark"] { ${varsOf(HUB_DARK_COLORS)} color-scheme: dark; }`;

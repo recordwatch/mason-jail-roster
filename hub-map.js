@@ -73,13 +73,13 @@ function linkAttrs(m) {
 
 export const HUB_MAP_CSS = `
     .wa-map { display: block; width: 100%; max-width: 820px; height: auto; margin: 0 auto; }
-    .wa-map .county { fill: var(--map-none); stroke: #FFFFFF; stroke-width: 1; stroke-linejoin: round; }
+    .wa-map .county { fill: var(--map-none); stroke: var(--map-stroke); stroke-width: 1; stroke-linejoin: round; }
     .wa-map a .county { fill: var(--map-roster); cursor: pointer; transition: fill 0.15s; }
     .wa-map a.monitored .county { fill: var(--map-monitored); }
     .wa-map a:hover .county, .wa-map a:focus-visible .county, .wa-map a.is-active .county { fill: var(--gold-light); }
     .wa-map a:focus { outline: none; }
     .wa-map a:focus-visible .county { stroke: var(--ink); stroke-width: 2; }
-    .wa-map .marker { fill: var(--gold-light); stroke: #FFFFFF; stroke-width: 2; cursor: pointer; }
+    .wa-map .marker { fill: var(--gold-light); stroke: var(--map-stroke); stroke-width: 2; cursor: pointer; }
     .wa-map a:hover .marker, .wa-map a:focus-visible .marker, .wa-map a.is-active .marker { fill: var(--ink); }
     .map-caption { min-height: 1.5em; margin-top: 10px; text-align: center; font-size: 15px; font-weight: 700; color: var(--ink); }
     .map-caption .muted { font-weight: 400; color: var(--muted); }
@@ -177,8 +177,7 @@ export function renderHubMap(counts = {}) {
       <ul class="monitor-list">${monitorRows}</ul>
     </section>
     <section class="rosters-section" aria-labelledby="rosters-title">
-      <div class="section-head"><h2 id="rosters-title" style="font-size:22px">Other county rosters</h2></div>
-      <p class="section-note">We don't monitor these yet. Each opens the county's own roster in a new tab.</p>
+      <div class="section-head"><h2 id="rosters-title" style="font-size:22px">Links to unmonitored county jail rosters</h2></div>
       <p class="roster-links">${rosterLinks}</p>
       <p class="section-note">No online roster: ${noRoster}.</p>
     </section>
