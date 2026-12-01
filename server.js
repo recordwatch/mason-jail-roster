@@ -269,7 +269,7 @@ ${gaHead()}
   <title>Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Live jail rosters from ${monitorCount} Washington counties plus the Nisqually tribal jail: ${inmateCount.toLocaleString('en-US')} people in custody across the ${countedJails} jails we track.">
+  <meta name="description" content="Live jail data from ${monitorCount} Washington counties plus the Nisqually tribal jail: ${inmateCount.toLocaleString('en-US')} people in custody across the ${countedJails} jails we track.">
   <style>
     ${HUB_THEME_VARS}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -328,7 +328,7 @@ ${HUB_MAP_CSS}
     </header>
     <main>
       <section class="lede" aria-labelledby="lede-title">
-        <h1 id="lede-title" class="serif">Live jail rosters from ${monitorCount} counties plus one tribal jail in Washington State.</h1>
+        <h1 id="lede-title" class="serif">Live jail data from ${monitorCount} counties plus one tribal jail in Washington State.</h1>
         <table class="ledger">
           <caption class="sr-only">Washington Jail Data at a glance</caption>
           <tbody>
