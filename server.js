@@ -208,6 +208,17 @@ app.get('/api/status', async (req, res) => {
     else if (`${m.url}data` in siblingTotals.byBase) countsByUrl[m.url] = siblingTotals.byBase[`${m.url}data`];
   }
   const monitorCount = HUB_MONITORS.filter(m => m.county && !m.roster).length;
+  // The headline total covers only jails that returned a count, so say how
+  // many that is, and name the big counties that aren't in it. Both are
+  // derived, so the copy stays true as monitors are added or go down.
+  const countedJails = Object.values(countsByUrl).filter(n => typeof n === 'number').length;
+  const countedCounties = new Set(HUB_MONITORS.filter(m => m.county && typeof countsByUrl[m.url] === 'number').map(m => m.county));
+  const bigUncounted = ['King', 'Snohomish', 'Spokane', 'Pierce', 'Clark', 'Thurston', 'Kitsap', 'Yakima']
+    .filter(c => !countedCounties.has(c));
+  const listJoin = a => a.length <= 2 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+  const gapLine = bigUncounted.length
+    ? `This isn't the statewide total: ${listJoin(bigUncounted)} ${bigUncounted.length === 1 ? "isn't" : "aren't"} counted yet, and neither are state prisons.`
+    : "This isn't the statewide total: state prisons and some smaller county jails aren't counted.";
   const checked = lastCheck !== "Never" ? new Date(lastCheck) : null;
   const pst = { timeZone: 'America/Los_Angeles' };
   const todayLine = new Date().toLocaleDateString('en-US', { ...pst, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -222,7 +233,7 @@ ${gaHead()}
   <title>Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${inmateCount.toLocaleString('en-US')} people are in jail in Washington right now. Live jail rosters from ${monitorCount} counties and the Nisqually tribal jail.">
+  <meta name="description" content="${inmateCount.toLocaleString('en-US')} people are in custody in the ${countedJails} Washington ${countedJails === 1 ? 'jail' : 'jails'} we track. Live jail rosters from ${monitorCount} counties and the Nisqually tribal jail.">
   <style>
     ${HUB_THEME_VARS}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -276,8 +287,8 @@ ${HUB_MAP_CSS}
     </header>
     <main>
       <section class="lede" aria-labelledby="lede-title">
-        <h1 id="lede-title" class="serif"><span class="num">${inmateCount.toLocaleString('en-US')}</span> people are in jail in Washington right now.</h1>
-        <p>Counted live from ${monitorCount} county jails and the Nisqually tribal jail. Since monitoring began we have recorded <strong>${changeCount.toLocaleString('en-US')}</strong> bookings and releases, straight from public rosters.</p>
+        <h1 id="lede-title" class="serif"><span class="num">${inmateCount.toLocaleString('en-US')}</span> people are in custody in the ${countedJails} Washington ${countedJails === 1 ? 'jail' : 'jails'} we track.</h1>
+        <p>${gapLine} Since monitoring began we have recorded <strong>${changeCount.toLocaleString('en-US')}</strong> bookings and releases, straight from public rosters.</p>
       </section>
       ${renderHubMap(countsByUrl)}
     </main>
