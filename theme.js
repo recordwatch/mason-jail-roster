@@ -47,11 +47,11 @@ export const HUB_COLORS = {
   mapNoneEdge: '#CFC8B5',
   mapStroke: '#FFFFFF',   // county borders
   buttonHover: '#1D403A', // Contact button hover background
-  // Stats table: ruled on paper in light; a raised panel in dark.
-  ledgerBg: 'transparent',
-  ledgerEdge: 'transparent',
-  ledgerTop: '#092530',
-  ledgerLast: '#DDD6C4'
+  // Stats table sits on a raised panel in both themes.
+  ledgerBg: '#FFFFFF',
+  ledgerEdge: '#E3DDCC',
+  ledgerTop: 'transparent',
+  ledgerLast: 'transparent'
 };
 
 // Dark version of the same hub palette (same keys). Text colors pass 4.5:1
