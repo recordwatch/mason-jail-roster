@@ -142,7 +142,7 @@ export function renderHubMap(counts = {}) {
     // A number is a live count; a string is a standing note (King publishes
     // no in-custody count); missing means the fetch hasn't worked yet.
     const count = typeof n === 'number'
-      ? `<b>${n.toLocaleString('en-US')}</b>&nbsp;in custody`
+      ? `<b>${n.toLocaleString('en-US')}</b>`
       : `<span>${escapeHtml(typeof n === 'string' ? n : 'count unavailable')}</span>`;
     return `<li><a ${linkAttrs(m)} data-name="${escapeHtml(m.label)}" data-hint="${hint(m)}"><span class="monitor-name">${escapeHtml(shortName(m))}</span><span class="monitor-count">${count}${ARROW}</span></a></li>`;
   }).join('');
