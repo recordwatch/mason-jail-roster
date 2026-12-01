@@ -35,11 +35,19 @@ export const SIBLING_MONITORS = [
   { name: 'skagit',       base: 'https://skagit.wajaildata.org/data' },
   { name: 'kittitas',     base: 'https://kittitas.wajaildata.org/data' },
   { name: 'nisqually',    base: 'https://nisqually.wajaildata.org/data' },
+  // King's monitor covers several jails and publishes data/<source>/status.json
+  // and change_log.json for each; the hub adds them up (see fetchSiblingMonitor).
+  { name: 'king',         base: 'https://king.wajaildata.org/data',
+    sources: ['kc_dajd', 'score', 'kent', 'issaquah', 'kirkland'] },
 ];
+
+// WA Department of Corrections (state prison) population, which the King
+// monitor already collects. Shown on the hub as its own row, never added to
+// the jail total. Shape: { totalInmates, lastUpdated }.
+export const DOC_STATUS_URL = 'https://king.wajaildata.org/data/wadoc/status.json';
 
 // Hub-map monitors deliberately left out of the totals, with the reason.
 export const HUB_TOTALS_EXCLUDED = {
-  'https://king.wajaildata.org/': 'matches WA DOC records; publishes no in-custody count',
   // Links straight to a county's official roster — no monitor, no data.
   'https://www.ferry-county.com/law_and_justice/sheriff/jail/inmate_roster.php#outer-387': 'official county roster link; no monitor',
   'https://stevenscountywa.municipalone.com/20972/Inmate-Roster': 'official county roster link; no monitor',

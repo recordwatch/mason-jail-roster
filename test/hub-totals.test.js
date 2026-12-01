@@ -31,3 +31,12 @@ test('no monitor is both counted and excluded', () => {
     assert.ok(!siblingBases.has(`${url}data`), `${url} is in both lists`);
   }
 });
+
+test('a multi-jail monitor lists its sources', () => {
+  // fetchSiblingMonitor reads data/<source>/status.json for each one, so an
+  // empty or misspelled list silently drops that monitor's count.
+  for (const s of SIBLING_MONITORS.filter(m => 'sources' in m)) {
+    assert.ok(Array.isArray(s.sources) && s.sources.length > 0, `${s.name} has an empty sources list`);
+    assert.ok(s.sources.every(id => /^[a-z0-9_]+$/.test(id)), `${s.name} has a source id that isn't a plain folder name`);
+  }
+});
