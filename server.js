@@ -8,7 +8,8 @@ import { dirname } from 'path';
 import PDFParser from 'pdf-parse';
 import { extractBookings } from './parser.js';
 import { renderHubMap, HUB_MAP_CSS, HUB_MONITORS } from './hub-map.js';
-import { THEME_VARS, HUB_THEME_VARS, PIE_CHART_COLORS } from './theme.js';
+import { THEME_VARS, PIE_CHART_COLORS } from './theme.js';
+import { BASE_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
 import {
   fetchReleaseStats,
   computeTimeServed,
@@ -259,7 +260,7 @@ app.get('/api/status', async (req, res) => {
   const fmt = n => n.toLocaleString('en-US');
   const checked = lastCheck !== "Never" ? new Date(lastCheck) : null;
   const pst = { timeZone: 'America/Los_Angeles' };
-  const todayLine = new Date().toLocaleDateString('en-US', { ...pst, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const todayLine = todayLinePST();
   const checkLine = checked
     ? `Last check ${checked.toLocaleTimeString('en-US', { ...pst, hour: 'numeric', minute: '2-digit' })} · updates automatically`
     : 'Not checked yet';
@@ -271,27 +272,10 @@ ${gaHead()}
   <title>Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    // Apply a saved theme before the page paints, so it never flashes light.
-    try { var t = localStorage.getItem('hub-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  ${THEME_HEAD_SCRIPT}
   <meta name="description" content="Live jail data from ${totalJails} jail facilities in Washington State: ${inmateCount.toLocaleString('en-US')} people in custody right now.">
   <style>
-    ${HUB_THEME_VARS}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: hidden; width: 100%; }
-    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: var(--paper); color: var(--text); }
-    a { color: var(--ink); }
-    a:hover { color: var(--gold); }
-    .wrapper { max-width: 1120px; margin: 0 auto; padding: 0 20px 56px; }
-    .serif { font-family: 'Times New Roman', Times, serif; letter-spacing: -0.4px; }
-    .dateline { padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-    .live { display: inline-flex; align-items: center; gap: 8px; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
-    .masthead { margin-top: 10px; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); padding: 12px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
-    .masthead .title { font-weight: 700; font-size: 50px; line-height: 1.1; color: var(--ink); text-decoration: none; }
-    .masthead nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -10px; }
-    .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+    ${BASE_CSS}
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
     .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; letter-spacing: -0.6px; color: var(--ink); }
     .ledger-card { margin-top: 28px; max-width: 720px; padding: 6px 20px; background: var(--ledger-bg); border: 1px solid var(--ledger-edge); border-radius: 10px; }
@@ -302,26 +286,13 @@ ${gaHead()}
     .ledger th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
     .ledger td { text-align: right; font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .ledger td.gold { color: var(--gold); }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .map-section { padding: 28px 0; border-bottom: 1px solid var(--rule-strong); }
     .counties-section, .rosters-section { padding-top: 32px; }
     .rosters-section > * + * { margin-top: 10px; }
     .footer { margin-top: 32px; border-top: 4px double var(--ink); padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
     .contact-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: var(--ink); border-radius: 4px; font-size: 14px; font-weight: 700; color: var(--paper); text-decoration: none; }
     .contact-btn:hover { color: var(--paper); background: var(--button-hover); }
-    .theme-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--rule-strong); border-radius: 50%; color: var(--ink); cursor: pointer; margin-left: 6px; }
-    .theme-toggle:hover { border-color: var(--ink); }
-    .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .theme-toggle .sun { display: none; }
-    :root[data-theme="dark"] .theme-toggle .sun { display: block; }
-    :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
-      :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
-    }
-    .masthead nav { align-items: center; }
     @media (max-width: 600px) {
-      .masthead .title { font-size: 38px; }
       .lede { padding-top: 28px; }
       .lede h1 { font-size: 22px; }
       .ledger th { font-size: 16px; }
@@ -332,23 +303,13 @@ ${HUB_MAP_CSS}
 </head>
 <body>
   <div class="wrapper">
-    <header>
-      <div class="dateline">
-        <span>${todayLine}</span>
-        <span class="live"><span class="live-dot" aria-hidden="true"></span>${checkLine}</span>
-      </div>
-      <div class="masthead">
-        <a class="title serif" href="/api/status">Washington Jail Data</a>
-        <nav aria-label="Main">
-          <a href="#counties">Counties</a>
-          <a href="/contact">Contact</a>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-            <svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            <svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          </button>
-        </nav>
-      </div>
-    </header>
+    ${renderMasthead({
+      dateLeft: todayLine,
+      dateRight: `<span class="live"><span class="live-dot" aria-hidden="true"></span>${checkLine}</span>`,
+      title: 'Washington Jail Data',
+      titleHref: '/api/status',
+      nav: [{ href: '#counties', label: 'Counties' }, { href: '/contact', label: 'Contact' }],
+    })}
     <main>
       <section class="lede" aria-labelledby="lede-title">
         <h1 id="lede-title" class="serif">Live jail data from ${totalJails} jail facilities in Washington State.</h1>
@@ -372,27 +333,6 @@ ${HUB_MAP_CSS}
       </section>
       ${renderHubMap(countsByUrl)}
     </main>
-    <script>
-      (function () {
-        var btn = document.getElementById('theme-toggle');
-        var root = document.documentElement;
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches; }
-        function sync() {
-          var dark = isDark();
-          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-          btn.setAttribute('aria-pressed', String(dark));
-        }
-        btn.addEventListener('click', function () {
-          var next = isDark() ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try { localStorage.setItem('hub-theme', next); } catch (e) {}
-          sync();
-        });
-        mq.addEventListener('change', sync);
-        sync();
-      })();
-    </script>
     <footer class="footer">
       <span>Built from public jail rosters, checked automatically. ${viewCount.toLocaleString('en-US')} page views.</span>
       <a class="contact-btn" href="/contact">Contact</a>
@@ -747,127 +687,114 @@ app.get('/api/history', (req, res) => {
     const releaseRaw = releaseParenMatch ? releaseParenMatch[1].trim() : '';
     const releaseLabel = releaseRaw ? (RELEASE_TYPE_NAMES[releaseRaw] || releaseRaw) : '';
     const warrant = /WARRANT/i.test(charges);
-    const badgeClass = type === 'released' ? 'badge-released' : 'badge-booked';
-    const badgeText = type === 'released' ? 'RELEASED' : 'BOOKED';
-    const rowClass = type === 'released' ? 'row-released' : 'row-booked';
-    const heldText = type === 'released' && timeServed ? formatHeldDuration(timeServed) : '';
-    let detailRows = '';
-    if (charges) detailRows += '<div class="detail-row"><span class="detail-label">Charges</span><span class="detail-value">' + charges + '</span></div>';
-    if (timeServed) detailRows += '<div class="detail-row"><span class="detail-label">Served</span><span class="detail-value">' + timeServed + '</span></div>';
-    if (bail) detailRows += '<div class="detail-row"><span class="detail-label">Bail</span><span class="detail-value">' + bail + '</span></div>';
-    if (releaseLabel) detailRows += '<div class="detail-row"><span class="detail-label">Release</span><span class="detail-value">' + releaseLabel + '</span></div>';
-    return '<details class="inmate-row ' + rowClass + '">' +
-      '<summary>' +
-      '<span class="inmate-name">' + namePart + '</span>' +
-      (heldText ? '<span class="inmate-held">Held: ' + heldText + '</span>' : '') +
-      (time ? '<span class="inmate-time">' + time + '</span>' : '') +
-      (warrant ? '<span class="status-badge badge-warrant">WARRANT</span>' : '') +
-      '<span class="status-badge ' + badgeClass + '">' + badgeText + '</span>' +
-      '<span class="chevron">▾</span>' +
-      '</summary>' +
-      (detailRows ? '<div class="inmate-details">' + detailRows + '</div>' : '') +
-      '</details>';
+    const released = type === 'released';
+    const heldText = released && timeServed ? formatHeldDuration(timeServed) : '';
+    const detail = (label, value) => value
+      ? `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-value">${escapeHtml(value)}</span></div>` : '';
+    // 'Served' only when the row doesn't already show it as 'Held ...'.
+    const details = detail('Charges', charges) + (heldText ? '' : detail('Served', timeServed)) + detail('Bail', bail) + detail('Release', releaseLabel);
+    return `<details class="inmate-row"><summary>` +
+      `<span class="inmate-name serif">${escapeHtml(namePart)}</span>` +
+      `<span class="inmate-meta">` +
+      (heldText ? `<span class="inmate-held">Held ${escapeHtml(heldText)}</span>` : '') +
+      (time ? `<span class="inmate-time">${escapeHtml(time)}</span>` : '') +
+      // Booked/Released is the group heading; only a warrant gets a tag.
+      (warrant ? '<span class="tag tag-warrant">Warrant</span>' : '') +
+      `<svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>` +
+      `</span></summary>` +
+      (details ? `<div class="inmate-details">${details}</div>` : '') +
+      `</details>`;
+  }
+
+  // "2026-12-01" -> "Tuesday, December 1" (year added when it isn't this year).
+  const thisYear = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' });
+  function displayDate(iso) {
+    const d = new Date(`${iso}T12:00:00Z`);
+    const opts = { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' };
+    if (iso.slice(0, 4) !== thisYear) opts.year = 'numeric';
+    return d.toLocaleDateString('en-US', opts);
   }
 
   const entriesHtml = entries.length > 0 ? entries.map(entry => {
-    // entry.date is "YYYY-MM-DD"; reformat to "MM/DD/YYYY" for display.
-    const [year, month, day] = entry.date.split('-');
-    const displayDate = `${month}/${day}/${year}`;
-    const bookedHtml = entry.booked.length > 0 ?
-      '<div class="section-label booked">Booked (' + entry.booked.length + ')</div>' +
-      entry.booked.map(b => buildInmateRow(b, 'booked')).join('') : '';
-    const releasedHtml = entry.released.length > 0 ?
-      '<div class="section-label released">Released (' + entry.released.length + ')</div>' +
-      entry.released.map(r => buildInmateRow(r, 'released')).join('') : '';
-    return '<div class="date-group"><div class="date-label">' + displayDate + '</div>' +
-           bookedHtml + releasedHtml + '</div>';
+    const bookedHtml = entry.booked.length > 0
+      ? `<h3 class="section-label booked">Booked · ${entry.booked.length}</h3>` + entry.booked.map(b => buildInmateRow(b, 'booked')).join('') : '';
+    const releasedHtml = entry.released.length > 0
+      ? `<h3 class="section-label released">Released · ${entry.released.length}</h3>` + entry.released.map(r => buildInmateRow(r, 'released')).join('') : '';
+    return `<section class="date-group"><h2 class="date-label serif">${displayDate(entry.date)}</h2>${bookedHtml}${releasedHtml}</section>`;
   }).join('') :
-  '<p class="no-data">No changes recorded yet. Run the workflow to start monitoring.</p>';
+  '<p class="no-data">No changes recorded yet.</p>';
 
   const html = `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 ${gaHead()}
-  <title>Booked and Released Log - Washington Jail Data</title>
+  <title>Mason County Jail Roster - Washington Jail Data</title>
   <meta name="robots" content="noindex, noarchive">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  ${THEME_HEAD_SCRIPT}
   <style>
-    ${THEME_VARS}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: hidden; width: 100%; }
-    body { font-family: 'Inter', Arial, sans-serif; font-size: 8pt; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .page-header { display: flex; justify-content: space-between; align-items: center; }
-    .county-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
-    .public-records { font-size: 0.7rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.5rem; font-weight: 700; color: var(--head); letter-spacing: -0.5px; margin: 0.75rem 0 1rem; }
-    .nav-bar { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
-    .nav-btn { padding: 0.5rem 1rem; background: var(--card); color: var(--text); border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 8pt; border: 1px solid var(--border); transition: background 0.15s; }
-    .nav-btn:hover { background: var(--hover); color: var(--head); }
-    .container { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
-    .date-group { margin-bottom: 2rem; }
-    .date-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); margin-bottom: 0.75rem; }
-    .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0.75rem 0 0.4rem; }
-    .section-label.booked { color: var(--accent); }
-    .section-label.released { color: var(--released); }
-    details.inmate-row { background: var(--card); border-radius: 6px; margin-bottom: 0.35rem; border: 1px solid var(--border); border-left-width: 4px; overflow: hidden; }
-    details.inmate-row.row-booked { border-left-color: var(--border); }
-    details.inmate-row.row-released { border-left-color: var(--released); }
-    details.inmate-row > summary { list-style: none; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1rem; cursor: pointer; user-select: none; }
-    details.inmate-row > summary::-webkit-details-marker { display: none; }
-    .inmate-name { font-family: 'Fake Receipt', 'Courier New', monospace; font-size: 9.5pt; font-weight: 700; color: var(--head); text-transform: uppercase; letter-spacing: 0.5px; flex: 1; }
-    .inmate-time { color: var(--muted); font-size: 7pt; white-space: nowrap; }
-    .inmate-held { color: var(--released); font-size: 7pt; font-weight: 600; white-space: nowrap; }
-    .status-badge { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.18rem 0.45rem; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
-    /* Booked = dark solid, Released = light solid, so the two are
-       distinguishable at a glance without reading the text. */
-    .badge-booked { background: var(--border); color: var(--head); border: 1px solid var(--hover); }
-    .badge-released { background: var(--released); color: var(--bg); border: 1px solid var(--accent); }
-    .badge-warrant { background: #5C3A1A; color: var(--head); border: 1px solid #7C4A24; }
-    .chevron { color: var(--muted); font-size: 0.65rem; flex-shrink: 0; transition: transform 0.15s; }
-    details.inmate-row[open] .chevron { transform: rotate(180deg); }
-    .inmate-details { border-top: 1px solid var(--border); padding: 0.5rem 1rem 0.65rem; }
-    .detail-row { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
-    .detail-row:last-child { border-bottom: none; }
-    .detail-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); min-width: 55px; flex-shrink: 0; }
-    .detail-value { color: var(--accent); font-size: 7.5pt; line-height: 1.5; }
-    .no-data { color: var(--muted); text-align: center; padding: 3rem; }
-    .search-input { width: 100%; padding: 0.7rem 1rem; background: var(--card); color: var(--head); border: 1px solid var(--border); border-radius: 6px; font-size: 9pt; font-family: 'Inter', Arial, sans-serif; outline: none; margin-bottom: 1.25rem; }
+    ${BASE_CSS}
+    .wrapper { max-width: 900px; }
+    .lede { padding: 32px 0 8px; display: flex; flex-direction: column; gap: 18px; }
+    .lede p { font-size: 24px; line-height: 1.3; letter-spacing: -0.6px; color: var(--ink); }
+    .search-input { width: 100%; max-width: 520px; min-height: 48px; padding: 0 16px; background: var(--ledger-bg); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 8px; font: 16px Arial, Helvetica, sans-serif; }
     .search-input::placeholder { color: var(--muted); }
-    .search-input:focus { border-color: var(--accent); }
-    a { color: var(--accent); text-decoration: none; }
-    @media (max-width: 600px) { .page-header { flex-direction: column; align-items: flex-start; gap: 0.2rem; } h1 { font-size: 1.75rem; } .container { padding: 0 1rem 3rem; } }
-    /* On phones the one-line row (name, held, time, badges) is wider than the
-       screen and the card's overflow:hidden clips the badge. Stack it instead:
-       name + chevron, then "Held: ...", then time with the badges on the right. */
+    .search-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .date-group { margin-top: 36px; }
+    .date-label { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+    .section-label { margin: 18px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .section-label.released { color: var(--gold); }
+    details.inmate-row { border-bottom: 1px solid var(--rule); }
+    details.inmate-row > summary { list-style: none; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 10px 6px; cursor: pointer; }
+    details.inmate-row > summary::-webkit-details-marker { display: none; }
+    details.inmate-row > summary:hover, details.inmate-row[open] > summary { background: var(--row-hover); }
+    details.inmate-row > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .inmate-name { font-size: 19px; font-weight: 700; color: var(--ink); }
+    .inmate-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-left: auto; }
+    .inmate-held { font-size: 14px; color: var(--gold); white-space: nowrap; }
+    .inmate-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; border-radius: 3px; white-space: nowrap; }
+    .tag-warrant { color: var(--warn); border-color: var(--warn); }
+    .chevron { color: var(--muted); transition: transform 0.15s; }
+    details.inmate-row[open] .chevron { transform: rotate(180deg); }
+    .inmate-details { padding: 4px 6px 14px; }
+    .detail-row { display: flex; align-items: baseline; gap: 16px; padding: 6px 0; border-top: 1px solid var(--rule); }
+    .detail-row:first-child { border-top: none; }
+    .detail-label { min-width: 72px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .detail-value { font-size: 15px; line-height: 1.5; color: var(--text); }
+    .no-data { padding: 48px 0; text-align: center; color: var(--muted); }
     @media (max-width: 600px) {
-      details.inmate-row > summary { flex-wrap: wrap; row-gap: 0.3rem; }
-      .inmate-name { order: 0; flex: 1 1 calc(100% - 1.5rem); }
-      .chevron { order: 1; }
-      .inmate-held { order: 2; flex-basis: 100%; }
-      .inmate-time { order: 3; }
-      .status-badge { order: 4; }
-      .inmate-time + .status-badge, .inmate-held + .status-badge, .inmate-name + .status-badge { margin-left: auto; }
+      .lede p { font-size: 20px; }
+      .date-label { font-size: 24px; }
+      details.inmate-row > summary { position: relative; }
+      .inmate-name { flex-basis: 100%; padding-right: 28px; }
+      .inmate-meta { margin-left: 0; }
+      .chevron { position: absolute; top: 18px; right: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="page-header">
-      <span class="county-label">Mason County</span>
-      <span class="public-records">Public Records — Sheriff's Office</span>
-    </div>
-    <h1>Jail Roster Monitor</h1>
-    <div class="nav-bar">
-      <a href="/api/status" class="nav-btn">← Washington Jail Data</a>
-      <a href="/api/stats" class="nav-btn">Statistics →</a>
-    </div>
-    <p class="subtitle">Showing changes from the last ${HISTORY_WINDOW_DAYS} days, plus people currently in custody.</p>
-    <input type="text" class="search-input" placeholder="Search by name..." oninput="filterNames(this.value)">
-    ${entriesHtml}
+  <div class="wrapper">
+    ${renderMasthead({
+      dateLeft: '<a href="/api/status">Washington Jail Data</a>',
+      dateRight: todayLinePST(),
+      title: 'Mason County',
+      titleHref: '/api/history',
+      nav: [
+        { href: '/api/history', label: 'Roster', current: true },
+        { href: '/api/stats', label: 'Statistics' },
+        { href: '/contact', label: 'Contact' },
+      ],
+    })}
+    <main>
+      <section class="lede" aria-label="Roster">
+        <p class="serif">The last ${HISTORY_WINDOW_DAYS} days, plus everyone in custody now.</p>
+        <label class="sr-only" for="name-search">Search by name</label>
+        <input id="name-search" type="search" class="search-input" placeholder="Search by name" autocomplete="off" oninput="filterNames(this.value)">
+      </section>
+      ${entriesHtml}
+    </main>
   </div>
   <script>
     function filterNames(q) {
@@ -875,6 +802,12 @@ ${gaHead()}
       document.querySelectorAll('details.inmate-row').forEach(el => {
         const name = el.querySelector('.inmate-name').textContent.toLowerCase();
         el.style.display = (!q || name.includes(q)) ? '' : 'none';
+      });
+      // Hide a Booked/Released heading, and a whole day, once nothing under it matches.
+      document.querySelectorAll('.section-label').forEach(label => {
+        let el = label.nextElementSibling, any = false;
+        while (el && el.matches('details.inmate-row')) { if (el.style.display !== 'none') any = true; el = el.nextElementSibling; }
+        label.style.display = any ? '' : 'none';
       });
       document.querySelectorAll('.date-group').forEach(group => {
         const hasVisible = [...group.querySelectorAll('details.inmate-row')].some(r => r.style.display !== 'none');
