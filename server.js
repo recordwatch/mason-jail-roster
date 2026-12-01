@@ -77,29 +77,50 @@ app.use(createContactRouter());
 const SIBLING_CACHE_TTL_MS = 5 * 60 * 1000;
 const siblingCache = {}; // name -> { inCustody, changes, fetchedAt }
 
+async function fetchJson(url, ms) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(ms) });
+  return res.ok ? res.json() : null;
+}
+
+// Each change-log entry is one booking; a released entry represents both a
+// booked and a released change, matching how Mason's own change log counts
+// BOOKED + RELEASED lines for the same person.
+const countChanges = log => log.reduce((sum, e) => sum + (e.status === 'released' ? 2 : 1), 0);
+
 async function fetchSiblingMonitor(monitor) {
-  try {
-    const [statusRes, logRes] = await Promise.all([
-      fetch(`${monitor.base}/status.json`, { signal: AbortSignal.timeout(4000) }),
-      fetch(`${monitor.base}/change_log.json`, { signal: AbortSignal.timeout(4000) }),
+  // Most monitors publish data/status.json and data/change_log.json. A
+  // monitor covering several jails (King) lists them in `sources` and
+  // publishes one pair per jail under data/<source>/.
+  const bases = monitor.sources ? monitor.sources.map(id => `${monitor.base}/${id}`) : [monitor.base];
+  const results = await Promise.all(bases.map(async b => {
+    // Settled separately: a slow multi-MB change log must not lose the count.
+    const [status, log] = await Promise.allSettled([
+      fetchJson(`${b}/status.json`, 4000),
+      fetchJson(`${b}/change_log.json`, 10000),
     ]);
-    const status = statusRes.ok ? await statusRes.json() : null;
-    const log = logRes.ok ? await logRes.json() : null;
+    return {
+      inCustody: status.status === 'fulfilled' ? status.value?.inCustody : undefined,
+      log: log.status === 'fulfilled' ? log.value : null,
+    };
+  }));
 
-    const prev = siblingCache[monitor.name];
-    const inCustody = status?.inCustody ?? prev?.inCustody ?? 0;
-    // Each entry is one booking; a released entry represents both a booked
-    // and a released change, matching how Mason's own change log counts
-    // BOOKED + RELEASED lines for the same person.
-    const changes = Array.isArray(log)
-      ? log.reduce((sum, e) => sum + (e.status === 'released' ? 2 : 1), 0)
-      : (prev?.changes ?? 0);
-
-    siblingCache[monitor.name] = { inCustody, changes, fetchedAt: Date.now() };
-  } catch (e) {
-    console.error(`Failed to fetch ${monitor.name} monitor stats:`, e.message);
-    // Keep whatever was last cached (if anything) rather than zeroing out.
+  const prev = siblingCache[monitor.name];
+  const counts = results.map(r => r.inCustody);
+  // Only trust a total when every source answered: a partial sum would
+  // quietly undercount. Otherwise keep the last good total, and with none
+  // cached leave the monitor out so the hub says "count unavailable", not 0.
+  if (!counts.every(n => typeof n === 'number')) {
+    console.error(`Failed to fetch ${monitor.name} monitor stats: ${counts.filter(n => typeof n !== 'number').length} of ${counts.length} source(s) gave no count`);
+    return;
   }
+  const inCustody = counts.reduce((a, b) => a + b, 0);
+  const logs = results.map(r => r.log);
+  // Pacific and Wahkiakum publish no change log; keep any earlier figure.
+  const changes = logs.every(Array.isArray)
+    ? logs.reduce((sum, log) => sum + countChanges(log), 0)
+    : (prev?.changes ?? 0);
+
+  siblingCache[monitor.name] = { inCustody, changes, fetchedAt: Date.now() };
 }
 
 async function getSiblingTotals() {
@@ -211,7 +232,12 @@ app.get('/api/status', async (req, res) => {
   // The headline total covers only jails that returned a count, so say how
   // many that is, and name the big counties that aren't in it. Both are
   // derived, so the copy stays true as monitors are added or go down.
-  const countedJails = Object.values(countsByUrl).filter(n => typeof n === 'number').length;
+  // A monitor can cover several jails (King lists its sources), so count
+  // jails, not monitors.
+  const jailsPerUrl = url => SIBLING_MONITORS.find(s => s.base === `${url}data`)?.sources?.length || 1;
+  const countedJails = Object.entries(countsByUrl)
+    .filter(([, n]) => typeof n === 'number')
+    .reduce((sum, [url]) => sum + jailsPerUrl(url), 0);
   const countedCounties = new Set(HUB_MONITORS.filter(m => m.county && typeof countsByUrl[m.url] === 'number').map(m => m.county));
   const bigUncounted = ['King', 'Snohomish', 'Spokane', 'Pierce', 'Clark', 'Thurston', 'Kitsap', 'Yakima']
     .filter(c => !countedCounties.has(c));
