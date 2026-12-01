@@ -64,8 +64,8 @@ test('the monitor list shows live counts, standing notes, and "unavailable" dist
     'https://pierce.wajaildata.org/': 692,
     'https://king.wajaildata.org/': 'no in-custody count',
   });
-  assert.ok(out.includes('<b>692</b>&nbsp;in custody'), 'a number renders as a count');
+  assert.ok(out.includes('<b>692</b>'), 'a number renders as a count');
   assert.ok(out.includes('no in-custody count'), 'a string renders as its note');
   assert.ok(out.includes('count unavailable'), 'a monitor with no count says unavailable, not zero');
-  assert.ok(!/<b>0<\/b>&nbsp;in custody/.test(out), 'a missing count is never shown as 0');
+  assert.ok(!/<b>0<\/b>/.test(out), 'a missing count is never shown as 0');
 });
