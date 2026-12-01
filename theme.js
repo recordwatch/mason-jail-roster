@@ -46,7 +46,12 @@ export const HUB_COLORS = {
   mapNone: '#F2EFE6',
   mapNoneEdge: '#CFC8B5',
   mapStroke: '#FFFFFF',   // county borders
-  buttonHover: '#1D403A'  // Contact button hover background
+  buttonHover: '#1D403A', // Contact button hover background
+  // Stats table sits on a raised panel in both themes.
+  ledgerBg: '#FFFFFF',
+  ledgerEdge: '#E3DDCC',
+  ledgerTop: 'transparent',
+  ledgerLast: 'transparent'
 };
 
 // Dark version of the same hub palette (same keys). Text colors pass 4.5:1
@@ -68,7 +73,11 @@ export const HUB_DARK_COLORS = {
   mapNone: '#12323B',
   mapNoneEdge: '#2A4F55',
   mapStroke: '#0B2530',
-  buttonHover: '#DAAF60'
+  buttonHover: '#DAAF60',
+  ledgerBg: '#12343F',
+  ledgerEdge: '#2A4F55',
+  ledgerTop: 'transparent',
+  ledgerLast: 'transparent'
 };
 
 const varsOf = colors => Object.entries(colors).map(([k, v]) => `${toVar(k)}: ${v};`).join(' ');

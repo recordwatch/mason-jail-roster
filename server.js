@@ -294,9 +294,11 @@ ${gaHead()}
     .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
     .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; letter-spacing: -0.6px; color: var(--ink); }
-    .ledger { margin-top: 28px; width: 100%; max-width: 720px; border-collapse: collapse; border-top: 2px solid var(--ink); }
+    .ledger-card { margin-top: 28px; max-width: 720px; padding: 6px 20px; background: var(--ledger-bg); border: 1px solid var(--ledger-edge); border-radius: 10px; }
+    .ledger { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ledger-top); }
     .ledger th, .ledger td { padding: 14px 4px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-    .ledger th { text-align: left; font-size: 17px; font-weight: 700; color: var(--ink); }
+    .ledger tr:last-child th, .ledger tr:last-child td { border-bottom-color: var(--ledger-last); }
+    .ledger th { text-align: left; font-size: 17px; font-weight: 400; color: var(--ink); }
     .ledger th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
     .ledger td { text-align: right; font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .ledger td.gold { color: var(--gold); }
@@ -350,7 +352,7 @@ ${HUB_MAP_CSS}
     <main>
       <section class="lede" aria-labelledby="lede-title">
         <h1 id="lede-title" class="serif">Live jail data from ${totalJails} jail facilities in Washington State.</h1>
-        <table class="ledger">
+        <div class="ledger-card"><table class="ledger">
           <caption class="sr-only">Washington Jail Data at a glance</caption>
           <tbody>
             <tr>
@@ -366,7 +368,7 @@ ${HUB_MAP_CSS}
               <td class="serif">${fmt(docTotal)}</td>
             </tr>` : ''}
           </tbody>
-        </table>
+        </table></div>
       </section>
       ${renderHubMap(countsByUrl)}
     </main>
