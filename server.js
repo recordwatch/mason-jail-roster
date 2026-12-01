@@ -244,7 +244,6 @@ app.get('/api/status', async (req, res) => {
     else if (m.url in HUB_TOTALS_EXCLUDED) countsByUrl[m.url] = 'no in-custody count';
     else if (`${m.url}data` in siblingTotals.byBase) countsByUrl[m.url] = siblingTotals.byBase[`${m.url}data`];
   }
-  const monitorCount = HUB_MONITORS.filter(m => m.county && !m.roster).length;
   // The in-custody row says how many jails its total covers. Derived, so it
   // stays true as monitors are added or go down.
   // A monitor can cover several jails (King lists its sources), so count
@@ -253,6 +252,9 @@ app.get('/api/status', async (req, res) => {
   const countedJails = Object.entries(countsByUrl)
     .filter(([, n]) => typeof n === 'number')
     .reduce((sum, [url]) => sum + jailsPerUrl(url), 0);
+  // Every jail facility we monitor, whether or not its count came back.
+  const totalJails = HUB_MONITORS.filter(m => !m.roster && !(m.url in HUB_TOTALS_EXCLUDED))
+    .reduce((sum, m) => sum + (m.internal ? 1 : jailsPerUrl(m.url)), 0);
   const docTotal = await getDocTotal();
   const fmt = n => n.toLocaleString('en-US');
   const checked = lastCheck !== "Never" ? new Date(lastCheck) : null;
@@ -273,7 +275,7 @@ ${gaHead()}
     // Apply a saved theme before the page paints, so it never flashes light.
     try { var t = localStorage.getItem('hub-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <meta name="description" content="Live jail data from ${monitorCount} Washington counties plus the Nisqually tribal jail: ${inmateCount.toLocaleString('en-US')} people in custody across the ${countedJails} jails we track.">
+  <meta name="description" content="Live jail data from ${totalJails} jail facilities in Washington State: ${inmateCount.toLocaleString('en-US')} people in custody right now.">
   <style>
     ${HUB_THEME_VARS}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -347,12 +349,12 @@ ${HUB_MAP_CSS}
     </header>
     <main>
       <section class="lede" aria-labelledby="lede-title">
-        <h1 id="lede-title" class="serif">Live jail data from ${monitorCount} counties plus one tribal jail in Washington State.</h1>
+        <h1 id="lede-title" class="serif">Live jail data from ${totalJails} jail facilities in Washington State.</h1>
         <table class="ledger">
           <caption class="sr-only">Washington Jail Data at a glance</caption>
           <tbody>
             <tr>
-              <th scope="row">In custody right now<span>${countedJails} ${countedJails === 1 ? 'jail' : 'jails'}</span></th>
+              <th scope="row">In custody right now${countedJails < totalJails ? `<span>${countedJails} of ${totalJails} jails reporting</span>` : ''}</th>
               <td class="serif gold">${fmt(inmateCount)}</td>
             </tr>
             <tr>
@@ -360,7 +362,7 @@ ${HUB_MAP_CSS}
               <td class="serif">${fmt(changeCount)}</td>
             </tr>${typeof docTotal === 'number' ? `
             <tr>
-              <th scope="row">State prisons<span>WA DOC</span></th>
+              <th scope="row">In Washington Department of Corrections custody</th>
               <td class="serif">${fmt(docTotal)}</td>
             </tr>` : ''}
           </tbody>
