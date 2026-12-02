@@ -8,7 +8,7 @@ import { dirname } from 'path';
 import PDFParser from 'pdf-parse';
 import { extractBookings } from './parser.js';
 import { renderHubMap, HUB_MAP_CSS, HUB_MONITORS } from './hub-map.js';
-import { THEME_VARS, PIE_CHART_COLORS } from './theme.js';
+import { THEME_VARS } from './theme.js';
 import { BASE_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
 import {
   fetchReleaseStats,
@@ -278,14 +278,6 @@ ${gaHead()}
     ${BASE_CSS}
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
     .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; letter-spacing: -0.6px; color: var(--ink); }
-    .ledger-card { margin-top: 28px; max-width: 720px; padding: 6px 20px; background: var(--ledger-bg); border: 1px solid var(--ledger-edge); border-radius: 10px; }
-    .ledger { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ledger-top); }
-    .ledger th, .ledger td { padding: 14px 4px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-    .ledger tr:last-child th, .ledger tr:last-child td { border-bottom-color: var(--ledger-last); }
-    .ledger th { text-align: left; font-size: 17px; font-weight: 400; color: var(--ink); }
-    .ledger th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
-    .ledger td { text-align: right; font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .ledger td.gold { color: var(--gold); }
     .map-section { padding: 28px 0; border-bottom: 1px solid var(--rule-strong); }
     .counties-section, .rosters-section { padding-top: 32px; }
     .rosters-section > * + * { margin-top: 10px; }
@@ -295,8 +287,6 @@ ${gaHead()}
     @media (max-width: 600px) {
       .lede { padding-top: 28px; }
       .lede h1 { font-size: 22px; }
-      .ledger th { font-size: 16px; }
-      .ledger td { font-size: 28px; }
     }
 ${HUB_MAP_CSS}
   </style>
@@ -1223,378 +1213,154 @@ const avgStayDays = stayCount > 0 ? Math.round((totalStayHours / stayCount) / 24
 });
 
 
-function polarToCartesian(cx, cy, r, angleDeg) {
-  const angleRad = (angleDeg - 90) * Math.PI / 180;
-  return { x: cx + r * Math.cos(angleRad), y: cy + r * Math.sin(angleRad) };
-}
-
-// Renders a simple SVG pie chart + legend for a list of {label, value} slices.
-function renderPieChart(slices, size = 220) {
-  const total = slices.reduce((sum, s) => sum + s.value, 0);
-  if (total <= 0) return '';
-  const r = size / 2;
-  const cx = r, cy = r;
-
-  let paths;
-  if (slices.length === 1) {
-    paths = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${slices[0].color}" />`;
-  } else {
-    let angle = 0;
-    paths = slices.map(s => {
-      const sweep = (s.value / total) * 360;
-      const startAngle = angle;
-      const endAngle = angle + sweep;
-      angle = endAngle;
-      const start = polarToCartesian(cx, cy, r, endAngle);
-      const end = polarToCartesian(cx, cy, r, startAngle);
-      const largeArcFlag = sweep > 180 ? 1 : 0;
-      return `<path d="M ${cx} ${cy} L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArcFlag} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z" fill="${s.color}"><title>${s.label}: ${s.value} (${((s.value / total) * 100).toFixed(1)}%)</title></path>`;
-    }).join('');
-  }
-
-  const legend = slices.map(s => `
-    <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--text);">
-      <span style="display:inline-block; width:12px; height:12px; border-radius:3px; background:${s.color}; flex-shrink:0;"></span>
-      <span>${s.label} — ${((s.value / total) * 100).toFixed(1)}%</span>
-    </div>
-  `).join('');
-
-  return `
-    <div style="display:flex; flex-wrap:wrap; gap:2rem; align-items:center; margin-top:1.5rem;">
-      <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}</svg>
-      <div style="display:flex; flex-direction:column; gap:0.5rem;">${legend}</div>
-    </div>
-  `;
+// Horizontal ranked bars: label, bar, count. Used for charges and release types.
+function renderBarList(items) {
+  const max = Math.max(...items.map(i => i.value), 1);
+  return `<ul class="hbars">${items.map(i => `
+    <li class="hbar">
+      <span class="hbar-label">${escapeHtml(i.label)}</span>
+      <span class="hbar-track" aria-hidden="true"><span class="hbar-fill" style="width:${Math.max((i.value / max) * 100, 1.5).toFixed(1)}%"></span></span>
+      <span class="hbar-value serif">${i.value.toLocaleString('en-US')}${i.note ? `<span>${escapeHtml(i.note)}</span>` : ''}</span>
+    </li>`).join('')}
+  </ul>`;
 }
 
 function getStatsHTML(stats) {
-  const maxCharge = Math.max(...stats.commonCharges.map(c => c.count), 1);
-  const maxDay = Math.max(...Object.values(stats.bookingsByDay), 1);
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const series = stats.timeSeriesData || [];
+  const maxSeries = Math.max(...series.map(d => d.count), 1);
+  const seriesTotal = series.reduce((sum, d) => sum + d.count, 0);
+  const days = Object.entries(stats.bookingsByDay || {});
+  const maxDay = Math.max(...days.map(([, c]) => c), 1);
+  const releaseEntries = Object.entries(stats.releaseTypes || {})
+    .filter(([code]) => Object.prototype.hasOwnProperty.call(RELEASE_TYPE_NAMES, code))
+    .sort((a, b) => b[1] - a[1]);
+  const releaseTotal = releaseEntries.reduce((sum, [, c]) => sum + c, 0);
+  const shortDate = d => { const [y, m, day] = String(d).split('-'); return y && m && day ? `${Number(m)}/${Number(day)}` : String(d); };
 
   return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 ${gaHead()}
-  <title>Statistics Dashboard - Washington Jail Data</title>
+  <title>Mason County Statistics - Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  ${THEME_HEAD_SCRIPT}
   <style>
-    ${THEME_VARS}
-    @font-face { font-family: 'Fake Receipt'; src: url('/fonts/FakeReceipt.otf') format('opentype'); font-weight: normal; font-style: normal; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', Arial, sans-serif;
-      font-size: 9pt;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 2rem;
-    }
-    .container { max-width: 1200px; margin: 0 auto; }
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--head);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-    .subtitle { color: var(--muted); margin-bottom: 2rem; }
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .back-link:hover { text-decoration: underline; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .stat-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 1.5rem;
-      border-left: 4px solid var(--hover);
-    }
-    .stat-card.purple { border-left-color: var(--accent); }
-    .stat-card.blue { border-left-color: var(--hover); }
-    .stat-card.orange { border-left-color: var(--text); }
-
-    .stat-value {
-      font-size: 2.5rem;
-      font-weight: bold;
-      color: var(--text);
-      margin-bottom: 0.25rem;
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .chart-container {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .chart-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      color: var(--head);
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .bar-chart { margin-top: 1rem; }
-    .bar-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-    .bar-label {
-      min-width: 200px;
-      color: var(--text);
-      font-size: 0.8rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .bar-fill {
-      background: linear-gradient(90deg, var(--hover), var(--accent));
-      height: 24px;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      padding: 0 0.5rem;
-      color: var(--head);
-      font-weight: bold;
-      font-size: 0.75rem;
-      min-width: 30px;
-    }
-
-    .day-chart {
-      display: flex;
-      gap: 0.5rem;
-      align-items: flex-end;
-      height: 200px;
-      margin-top: 1rem;
-    }
-    .day-bar {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-    .day-bar-fill {
-      width: 100%;
-      background: linear-gradient(180deg, var(--hover), var(--accent));
-      border-radius: 4px 4px 0 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      color: var(--head);
-      font-size: 0.7rem;
-      font-weight: bold;
-      padding-bottom: 0.25rem;
-    }
-    .day-label {
-      color: var(--muted);
-      font-size: 0.75rem;
-      margin-top: 0.5rem;
-    }
-
-    .release-types {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .release-type {
-      background: var(--card-deep);
-      padding: 1rem;
-      border-radius: 8px;
-      text-align: center;
-    }
-    .release-type-count {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--text);
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-    .release-type-label {
-      color: var(--muted);
-      font-size: 0.75rem;
-      margin-top: 0.25rem;
-    }
-
-    .time-series {
-      display: flex;
-      gap: 2px;
-      align-items: flex-end;
-      height: 150px;
-      margin-top: 1rem;
-    }
-    .time-bar {
-      flex: 1;
-      background: linear-gradient(180deg, var(--hover), var(--accent));
-      border-radius: 2px 2px 0 0;
-      position: relative;
-      min-width: 8px;
-    }
-    .time-bar:hover {
-      background: linear-gradient(180deg, var(--accent), var(--text));
+    ${BASE_CSS}
+    .wrapper { max-width: 900px; }
+    .lede { padding: 32px 0 0; }
+    .lede p { font-size: 24px; line-height: 1.3; letter-spacing: -0.6px; color: var(--ink); }
+    .chart { margin-top: 44px; }
+    .chart h2 { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+    .chart-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .columns { margin-top: 18px; height: 170px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid var(--rule-strong); }
+    .col { flex: 1; min-width: 4px; background: var(--bar); border-radius: 2px 2px 0 0; }
+    .col:hover { background: var(--gold); }
+    .axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .days { margin-top: 18px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: end; height: 200px; border-bottom: 1px solid var(--rule-strong); }
+    .day { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; }
+    .day-count { font-family: 'Times New Roman', Times, serif; font-size: 18px; font-weight: 700; color: var(--ink); }
+    .day-fill { width: 100%; max-width: 56px; background: var(--bar); border-radius: 2px 2px 0 0; }
+    .day-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+    .hbars { list-style: none; margin-top: 6px; }
+    .hbar { display: grid; grid-template-columns: minmax(0, 240px) 1fr auto; align-items: center; gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .hbar-label { font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+    .hbar-track { height: 14px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+    .hbar-fill { display: block; height: 100%; background: var(--bar); }
+    .hbar-value { min-width: 56px; text-align: right; font-size: 20px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .hbar-value span { display: block; font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; font-size: 12px; font-weight: 400; color: var(--muted); }
+    .empty { margin-top: 14px; color: var(--muted); }
+    @media (max-width: 600px) {
+      .lede p { font-size: 20px; }
+      .chart h2 { font-size: 24px; }
+      .hbar { grid-template-columns: 1fr auto; }
+      .hbar-track { grid-column: 1 / -1; grid-row: 2; }
+      .days, .day-labels { gap: 4px; }
+      .day-count { font-size: 15px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="/api/status" class="back-link">← Back to Status</a>
-    <h1>Statistics Dashboard</h1>
-    <p class="subtitle">Data from the Mason County Jail Roster${stats.dataCollectionStart ? ` since ${stats.dataCollectionStart}` : ''}</p>
+  <div class="wrapper">
+    ${renderMasthead({
+      dateLeft: '<a href="/api/status">Washington Jail Data</a>',
+      dateRight: todayLinePST(),
+      title: 'Mason County',
+      titleHref: '/api/history',
+      nav: [
+        { href: '/api/history', label: 'Roster' },
+        { href: '/api/stats', label: 'Statistics', current: true },
+        { href: '/contact', label: 'Contact' },
+      ],
+    })}
+    <main>
+      <section class="lede" aria-labelledby="stats-title">
+        <h1 id="stats-title" class="sr-only">Mason County jail statistics</h1>
+        ${stats.dataCollectionStart ? `<p class="serif">Tracked since ${escapeHtml(stats.dataCollectionStart)}.</p>` : ''}
+        <div class="ledger-card"><table class="ledger">
+          <caption class="sr-only">Mason County jail at a glance</caption>
+          <tbody>
+            <tr><th scope="row">In custody now</th><td class="serif gold">${fmt(stats.currentPopulation)}</td></tr>
+            <tr><th scope="row">Average daily population</th><td class="serif">${fmt(stats.avgPopulation)}</td></tr>
+            <tr><th scope="row">Bookings tracked</th><td class="serif">${fmt(stats.totalBookings)}</td></tr>
+            <tr><th scope="row">Releases tracked</th><td class="serif">${fmt(stats.totalReleases)}</td></tr>
+            <tr><th scope="row">Booked more than once<span>${fmt(stats.peopleBookedMoreThanOnce)} of ${fmt(stats.distinctPeopleBooked)} people</span></th><td class="serif">${stats.recidivismRate}%</td></tr>
+          </tbody>
+        </table></div>
+      </section>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value">${stats.totalBookings.toLocaleString()}</div>
-        <div class="stat-label">Total Bookings Tracked</div>
-      </div>
-      <div class="stat-card purple">
-        <div class="stat-value">${stats.totalReleases.toLocaleString()}</div>
-        <div class="stat-label">Total Releases Tracked</div>
-      </div>
-      <div class="stat-card blue">
-        <div class="stat-value">${stats.currentPopulation}</div>
-        <div class="stat-label">Current Population</div>
-      </div>
-      <div class="stat-card blue">
-        <div class="stat-value">${stats.avgPopulation}</div>
-        <div class="stat-label">Avg Daily Population</div>
-      </div>
-      <div class="stat-card purple">
-        <div class="stat-value">${stats.recidivismRate}%</div>
-        <div class="stat-label">Recidivism Rate (${stats.peopleBookedMoreThanOnce.toLocaleString()} of ${stats.distinctPeopleBooked.toLocaleString()} people booked more than once)</div>
-      </div>
-    </div>
-
-    <div class="chart-container">
-      <div class="chart-title">Bookings Over Last 30 Days</div>
-      <div class="time-series">
-        ${stats.timeSeriesData.map(d => {
-          const maxCount = Math.max(...stats.timeSeriesData.map(x => x.count), 1);
-          const height = (d.count / maxCount) * 100;
-          return `<div class="time-bar" style="height: ${height}%" title="${d.date}: ${d.count} booking${d.count !== 1 ? 's' : ''}"></div>`;
-        }).join('')}
-      </div>
-    </div>
-    
-    <div class="chart-container">
-      <div class="chart-title">Most Common Charges</div>
-      <div class="bar-chart">
-        ${stats.commonCharges.map(item => `
-          <div class="bar-item">
-            <div class="bar-label">${item.charge}</div>
-            <div class="bar-fill" style="width: ${(item.count / maxCharge) * 300}px;">
-              ${item.count}
-            </div>
-          </div>
-        `).join('')}
-        ${stats.commonCharges.length === 0 ? '<p style="color: var(--muted);">No charge data available yet</p>' : ''}
-      </div>
-    </div>
-    
-    <div class="chart-container">
-      <div class="chart-title">Bookings by Day of Week</div>
-      <div class="day-chart">
-        ${Object.entries(stats.bookingsByDay).map(([day, count]) => `
-          <div class="day-bar">
-            <div class="day-bar-fill" style="height: ${(count / maxDay) * 180}px;">
-              ${count > 0 ? count : ''}
-            </div>
-            <div class="day-label">${day}</div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-
-    ${(() => {
-      const releaseTypeEntries = Object.entries(stats.releaseTypes)
-        .filter(([code]) => Object.prototype.hasOwnProperty.call(RELEASE_TYPE_NAMES, code))
-        .sort((a, b) => b[1] - a[1]);
-      if (releaseTypeEntries.length === 0) return '';
-      const pieSlices = releaseTypeEntries.map(([code, count], i) => ({
-        label: `${code} — ${RELEASE_TYPE_NAMES[code] || code}`,
-        value: count,
-        color: PIE_CHART_COLORS[i % PIE_CHART_COLORS.length]
-      }));
-      return `
-<div class="chart-container">
-  <div class="chart-title">Release Type Breakdown</div>
-  <div class="release-types">
-    ${releaseTypeEntries.map(([code, count]) => `
-      <div class="release-type">
-        <div class="release-type-count">${count}</div>
-        <div style="font-size: 1rem; font-weight: bold; color: var(--released); margin: 0.25rem 0;">${code}</div>
-        <div class="release-type-label">${RELEASE_TYPE_NAMES[code] || code}</div>
-      </div>
-    `).join('')}
-  </div>
-  ${renderPieChart(pieSlices)}
-</div>`;
-    })()}
-
-    ${stats.avgTimeServedMins > 0 ? `
-    <div class="chart-container">
-      <div class="chart-title">Time Served Statistics (from PDF Data)</div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem;">
-        <div style="background: var(--card-deep); padding: 1rem; border-radius: 8px; text-align: center;">
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--text); font-family: 'Playfair Display', Georgia, serif;">${formatMinutes(stats.avgTimeServedMins)}</div>
-          <div style="color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem;">Mean Time Served</div>
+      <section class="chart" aria-labelledby="c-series">
+        <h2 id="c-series" class="serif">Bookings, last 30 days</h2>
+        ${series.length ? `
+        <div class="columns" role="img" aria-label="${fmt(seriesTotal)} bookings in the last ${series.length} days, at most ${fmt(maxSeries)} in one day">
+          ${series.map(d => `<div class="col" style="height:${Math.max((d.count / maxSeries) * 100, d.count ? 2 : 0).toFixed(1)}%" title="${escapeHtml(d.date)}: ${d.count} booking${d.count !== 1 ? 's' : ''}"></div>`).join('')}
         </div>
-        <div style="background: var(--card-deep); padding: 1rem; border-radius: 8px; text-align: center;">
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--text); font-family: 'Playfair Display', Georgia, serif;">${formatMinutes(stats.medianTimeServedMins)}</div>
-          <div style="color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem;">Median Time Served</div>
-        </div>
-        <div style="background: var(--card-deep); padding: 1rem; border-radius: 8px; text-align: center;">
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--text); font-family: 'Playfair Display', Georgia, serif;">${formatMinutes(stats.minTimeServedMins)}</div>
-          <div style="color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem;">Shortest Stay</div>
-        </div>
-        <div style="background: var(--card-deep); padding: 1rem; border-radius: 8px; text-align: center;">
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--text); font-family: 'Playfair Display', Georgia, serif;">${stats.longestCurrentMins > 0 ? formatMinutes(stats.longestCurrentMins) : 'N/A'}</div>
-          <div style="color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem;">Longest Current Stay</div>
-        </div>
-      </div>
-    </div>` : ''}
+        <div class="axis"><span>${escapeHtml(shortDate(series[0].date))}</span><span>Busiest day: ${fmt(maxSeries)}</span><span>${escapeHtml(shortDate(series[series.length - 1].date))}</span></div>` : '<p class="empty">No bookings yet.</p>'}
+      </section>
 
-    ${ /* TODO: re-enable Average Bail by Charge Type in a few weeks (data still being collected via avgBailByCharge)
-    stats.avgBailByCharge.length > 0 ? `
-    <div class="chart-container">
-      <div class="chart-title">Average Bail by Charge Type</div>
-      <div class="bar-chart">
-        ${(() => {
-          const maxBail = Math.max(...stats.avgBailByCharge.map(x => x.avgBail), 1);
-          return stats.avgBailByCharge.map(item => `
-            <div class="bar-item">
-              <div class="bar-label">${item.charge}</div>
-              <div class="bar-fill" style="width: ${(item.avgBail / maxBail) * 300}px; background: linear-gradient(90deg, var(--muted), var(--released));">
-                $${item.avgBail.toLocaleString()}
-              </div>
-            </div>
-          `).join('');
-        })()}
-      </div>
-    </div>` : ''
-    */ ''}
+      <section class="chart" aria-labelledby="c-charges">
+        <h2 id="c-charges" class="serif">Most common charges</h2>
+        ${stats.commonCharges.length
+          ? renderBarList(stats.commonCharges.map(c => ({ label: c.charge, value: c.count })))
+          : '<p class="empty">No charge data yet.</p>'}
+      </section>
 
+      <section class="chart" aria-labelledby="c-days">
+        <h2 id="c-days" class="serif">Bookings by day of week</h2>
+        <div class="days">
+          ${days.map(([day, count]) => `<div class="day"><span class="day-count">${count > 0 ? fmt(count) : ''}</span><span class="day-fill" style="height:${((count / maxDay) * 150).toFixed(0)}px"></span></div>`).join('')}
+        </div>
+        <div class="day-labels" aria-hidden="true">${days.map(([day]) => `<span>${escapeHtml(day)}</span>`).join('')}</div>
+      </section>
+
+      ${releaseEntries.length ? `
+      <section class="chart" aria-labelledby="c-release">
+        <h2 id="c-release" class="serif">How people were released</h2>
+        ${renderBarList(releaseEntries.map(([code, count]) => ({
+          label: `${RELEASE_TYPE_NAMES[code] || code} (${code})`,
+          value: count,
+          note: `${((count / releaseTotal) * 100).toFixed(1)}%`,
+        })))}
+      </section>` : ''}
+
+      ${stats.avgTimeServedMins > 0 ? `
+      <section class="chart" aria-labelledby="c-time">
+        <h2 id="c-time" class="serif">Time in custody</h2>
+        <div class="ledger-card"><table class="ledger">
+          <tbody>
+            <tr><th scope="row">Median</th><td class="serif">${formatMinutes(stats.medianTimeServedMins)}</td></tr>
+            <tr><th scope="row">Average</th><td class="serif">${formatMinutes(stats.avgTimeServedMins)}</td></tr>
+            <tr><th scope="row">Shortest stay</th><td class="serif">${formatMinutes(stats.minTimeServedMins)}</td></tr>
+            <tr><th scope="row">Longest current stay</th><td class="serif">${stats.longestCurrentMins > 0 ? formatMinutes(stats.longestCurrentMins) : 'N/A'}</td></tr>
+          </tbody>
+        </table></div>
+      </section>` : ''}
+
+      ${ /* TODO: re-enable Average Bail by Charge Type in a few weeks (data still
+            being collected via stats.avgBailByCharge); render it with
+            renderBarList(stats.avgBailByCharge.map(x => ({ label: x.charge, value: x.avgBail }))). */ ''}
+    </main>
   </div>
 </body>
 </html>`;

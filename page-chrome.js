@@ -40,8 +40,19 @@ export const BASE_CSS = `
       :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
       :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
     }
+    /* Stats table on a raised panel (hub, statistics). */
+    .ledger-card { margin-top: 28px; max-width: 720px; padding: 6px 20px; background: var(--ledger-bg); border: 1px solid var(--ledger-edge); border-radius: 10px; }
+    .ledger { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ledger-top); }
+    .ledger th, .ledger td { padding: 14px 4px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+    .ledger tr:last-child th, .ledger tr:last-child td { border-bottom-color: var(--ledger-last); }
+    .ledger th { text-align: left; font-size: 17px; font-weight: 400; color: var(--ink); }
+    .ledger th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+    .ledger td { text-align: right; font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ledger td.gold { color: var(--gold); }
     @media (max-width: 600px) {
       .masthead .title { font-size: 38px; }
+      .ledger th { font-size: 16px; }
+      .ledger td { font-size: 28px; }
     }`;
 
 const TOGGLE_BUTTON = `<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
