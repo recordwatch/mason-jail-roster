@@ -2,7 +2,7 @@ import express from 'express';
 import fs from 'fs';
 import { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM, CONTACT_LOG_FILE } from '../config.js';
 import { gaHead } from '../analytics.js';
-import { THEME_VARS } from '../theme.js';
+import { BASE_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST } from '../page-chrome.js';
 
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -94,8 +94,7 @@ export function renderContactPage({ error = '', sent = false, values = {} } = {}
       </div>
       <button type="submit">Send message</button>
     </form>
-    <p class="alt">Or email <a href="mailto:${escapeHtml(CONTACT_TO)}">${escapeHtml(CONTACT_TO)}</a> directly.</p>
-    <a class="back" href="/api/status">← Back to Washington Jail Data</a>`;
+    <p class="alt">Or email <a href="mailto:${escapeHtml(CONTACT_TO)}">${escapeHtml(CONTACT_TO)}</a> directly.</p>`;
 
   return renderShell({
     title: 'Contact',
@@ -134,57 +133,62 @@ export function renderContactMessages(messages) {
 
 function renderShell({ title, intro, body, wide = false }) {
   return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 ${gaHead()}
   <title>${title} — Washington Jail Data</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  ${THEME_HEAD_SCRIPT}
   <style>
-    ${THEME_VARS}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', Arial, sans-serif; font-size: 9pt; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 2rem 1rem; }
-    .wrapper { width: 100%; max-width: ${wide ? 720 : 520}px; }
-    .county-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.5rem; font-weight: 700; color: var(--head); letter-spacing: -1px; line-height: 1.1; margin-bottom: 0.5rem; }
-    .intro { color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
-    form { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
-    label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
-    .opt { margin-left: 0.35rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
-    input, textarea { font: inherit; font-size: 10pt; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--head); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.55rem 0.7rem; width: 100%; }
-    input:focus, textarea:focus { outline: none; border-color: var(--hover); }
-    textarea { resize: vertical; min-height: 8rem; }
-    button { font: inherit; font-weight: 600; font-size: 9pt; padding: 0.75rem 1.25rem; background: var(--hover); color: var(--head); border: 0; border-radius: 6px; cursor: pointer; align-self: flex-start; }
-    button:hover { background: var(--hover-light); }
+    ${BASE_CSS}
+    .wrapper { max-width: ${wide ? 900 : 720}px; }
+    .page { padding-top: 32px; max-width: ${wide ? 720 : 560}px; }
+    h1 { font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+    .intro { margin: 8px 0 20px; font-size: 17px; color: var(--text); }
+    form { background: var(--ledger-bg); border: 1px solid var(--ledger-edge); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .opt { margin-left: 6px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    input, textarea { font: 16px Arial, Helvetica, sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 10px 12px; width: 100%; min-height: 44px; }
+    input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    textarea { resize: vertical; min-height: 9rem; }
+    form button { font: 700 14px Arial, Helvetica, sans-serif; letter-spacing: 0.04em; min-height: 44px; padding: 0 20px; background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; cursor: pointer; align-self: flex-start; }
+    form button:hover { background: var(--button-hover); }
+    form button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .notice { border-radius: 6px; padding: 0.85rem 1.25rem; margin-bottom: 0.75rem; border: 1px solid; }
-    .notice.ok { background: var(--card); border-color: var(--hover); color: var(--head); }
-    .notice.err { background: #2A1B1B; border-color: #6B3434; color: #F0C9C9; }
-    .alt { margin-top: 0.75rem; color: var(--muted); }
-    a { color: var(--accent); text-decoration: none; }
-    .back { display: inline-block; margin-top: 1rem; font-size: 0.75rem; }
-    .msg { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
-    .msg.failed { border-color: #6B3434; }
-    .msg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-    .who { font-size: 10.5pt; font-weight: 600; color: var(--head); }
-    .when { color: var(--muted); white-space: nowrap; }
-    .from { margin-top: 0.2rem; }
+    .notice { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; border: 1px solid; }
+    .notice.ok { background: var(--ledger-bg); border-color: var(--ledger-edge); color: var(--ink); }
+    .notice.err { background: var(--err-bg); border-color: var(--err-edge); color: var(--err-text); }
+    .alt { margin-top: 14px; color: var(--muted); font-size: 15px; }
+    .alt a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 3px; }
+    .back { display: inline-block; margin-top: 8px; font-size: 14px; }
+    .msg { background: var(--ledger-bg); border: 1px solid var(--ledger-edge); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+    .msg.failed { border-color: var(--err-edge); }
+    .msg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .who { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .when { color: var(--muted); white-space: nowrap; font-size: 13px; }
+    .from { margin-top: 2px; font-size: 14px; }
     .anon { color: var(--muted); font-style: italic; font-weight: 400; }
-    .fail-note { margin-top: 0.6rem; padding: 0.45rem 0.7rem; border-radius: 4px; background: #2A1B1B; color: #F0C9C9; }
-    .fail-count { color: #F0C9C9; }
-    .text { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 10pt; line-height: 1.55; color: var(--head); white-space: pre-wrap; overflow-wrap: anywhere; }
-    @media (max-width: 600px) { h1 { font-size: 1.75rem; } }
+    .fail-note { margin-top: 10px; padding: 8px 12px; border-radius: 6px; background: var(--err-bg); color: var(--err-text); font-size: 14px; }
+    .fail-count { color: var(--err-text); }
+    .text { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { h1 { font-size: 28px; } }
   </style>
 </head>
 <body>
   <div class="wrapper">
-    <div class="county-label">Washington Jail Data</div>
-    <h1>${title}</h1>
-    <p class="intro">${intro}</p>
-    ${body}
+    ${renderMasthead({
+      dateLeft: todayLinePST(),
+      dateRight: '',
+      title: 'Washington Jail Data',
+      titleHref: '/api/status',
+      nav: [{ href: '/api/status#counties', label: 'Counties' }, { href: '/contact', label: 'Contact', current: title === 'Contact' }],
+    })}
+    <main class="page">
+      <h1 class="serif">${title}</h1>
+      <p class="intro">${intro}</p>
+      ${body}
+    </main>
   </div>
 </body>
 </html>`;

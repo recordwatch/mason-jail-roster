@@ -42,6 +42,10 @@ export const HUB_COLORS = {
   goldLight: '#C99A3A',   // underlines, Nisqually marker, map hover (decor only)
   live: '#2E7D4F',        // "running" dot
   warn: '#9A3412',        // warrant tag (6.6:1 on paper)
+  bar: '#556548',         // chart bars (5.7:1 on paper)
+  errBg: '#FBEAE5',       // form error notice
+  errEdge: '#C9826C',
+  errText: '#7A2E1A',
   mapMonitored: '#163530',
   mapRoster: '#768A62',
   mapNone: '#F2EFE6',
@@ -70,6 +74,10 @@ export const HUB_DARK_COLORS = {
   goldLight: '#DAAF60',
   live: '#4CAF7A',
   warn: '#E8865A',
+  bar: '#C9B77A',
+  errBg: '#2A1B1B',
+  errEdge: '#6B3434',
+  errText: '#F0C9C9',
   mapMonitored: '#F0E6C2',
   mapRoster: '#668A77',
   mapNone: '#12323B',
