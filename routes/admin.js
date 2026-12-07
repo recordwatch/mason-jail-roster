@@ -8,7 +8,7 @@ import { toIsoDateTime } from '../utils.js';
 import { STORAGE_DIR, RELEASE_STATS_HISTORY_FILE, PDF_URL, RELEASE_STATS_URL } from '../config.js';
 import { insertEventsFromLine, insertRelease, clearAllData, recordBookingCharges } from '../events.js';
 import db, { DB_PATH } from '../db.js';
-import { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf } from '../pdf-archive.js';
+import { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf, dedupeArchivedPdfs } from '../pdf-archive.js';
 import { listWaybackSnapshots, fetchWaybackSnapshot } from '../wayback.js';
 
 // Auth (requireAdminKey) is applied at the app level in server.js via
@@ -56,6 +56,16 @@ async function backfillChargeBatch(req, items, fetchBytes, sourceFor) {
   const end = start + batch.length;
   return { batch, processed: { start, end }, bookingsSeen, chargesInserted, errors, next: end < items.length ? end : null };
 }
+
+// Deletes byte-identical duplicate PDFs from the storage bucket, keeping the
+// earliest copy of each. Dry run unless ?confirm=yes is passed.
+router.get('/api/admin/dedupe-archive', async (req, res) => {
+  try {
+    res.json(await dedupeArchivedPdfs({ dryRun: req.query.confirm !== 'yes' }));
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 
 // Recovers court + offense class for past bookings by re-parsing the roster
 // PDFs archived to the storage bucket (only bookings that appear in some

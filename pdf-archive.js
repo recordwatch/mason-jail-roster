@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command, DeleteObjectsCommand } from '@aws-sdk/client-s3';
 
 // Railway's "AWS SDK preset" injects these into the environment when a
 // Storage Bucket is connected to this service. AWS_S3_URL_STYLE is
@@ -152,13 +152,116 @@ async function archiveRawPdfNow(buffer, sourceUrl, response) {
 async function listArchivedPdfs(filename) {
   if (!s3) throw new Error('No storage bucket connected');
   const entries = [];
+  const seen = new Set(); // dedupeArchivedPdfs can leave several manifest lines pointing at one kept key
   for (const line of await readManifestLines()) {
     try {
       const entry = JSON.parse(line);
-      if (entry.file === filename && entry.key) entries.push({ key: entry.key, fetchedAt: entry.fetchedAt });
+      if (entry.file === filename && entry.key && !seen.has(entry.key)) {
+        seen.add(entry.key);
+        entries.push({ key: entry.key, fetchedAt: entry.fetchedAt });
+      }
     } catch (_) { /* skip a malformed manifest line */ }
   }
   return entries;
+}
+
+// Archived keys look like mason/<base>/<timestamp>_<sha256 first 12>.pdf.
+const ARCHIVE_KEY_RE = /^mason\/([^/]+)\/(\d{8}T\d{6}Z)_([0-9a-f]{12})\.pdf$/;
+
+async function listAllArchiveObjects() {
+  const objects = [];
+  let token;
+  do {
+    const res = await s3.send(new ListObjectsV2Command({ Bucket: BUCKET, Prefix: 'mason/', ContinuationToken: token }));
+    for (const o of res.Contents || []) objects.push({ key: o.Key, size: o.Size });
+    token = res.IsTruncated ? res.NextContinuationToken : undefined;
+  } while (token);
+  return objects;
+}
+
+/**
+ * Deletes byte-identical duplicate PDFs from the archive, keeping the
+ * earliest copy of each (same source file + same SHA-256 prefix + same size).
+ * Only keys matching the archive naming pattern are ever considered, so the
+ * manifest and anything else in the bucket are never deleted.
+ *
+ * The manifest is rewritten BEFORE anything is deleted: each line pointing at
+ * a doomed duplicate is repointed to the kept copy (history and the
+ * last-hash check stay intact). If the delete step then fails, the worst
+ * case is orphaned duplicates, never a manifest entry pointing at nothing.
+ *
+ * Runs through the same queue as archiveRawPdf so it can't interleave with
+ * an archive write. dryRun (default) only reports.
+ */
+function dedupeArchivedPdfs({ dryRun = true } = {}) {
+  const run = archiveQueue.then(() => dedupeNow(dryRun));
+  archiveQueue = run.catch(() => {});
+  return run;
+}
+
+async function dedupeNow(dryRun) {
+  if (!s3) throw new Error('No storage bucket connected');
+  const objects = await listAllArchiveObjects();
+
+  const groups = new Map(); // base|sha12|size -> [{key, size}] sorted oldest first
+  let unrecognized = 0;
+  for (const o of objects) {
+    const m = o.key.match(ARCHIVE_KEY_RE);
+    if (!m) { if (o.key !== MANIFEST_KEY) unrecognized++; continue; }
+    const gk = `${m[1]}|${m[3]}|${o.size}`;
+    if (!groups.has(gk)) groups.set(gk, []);
+    groups.get(gk).push(o);
+  }
+
+  const keepFor = new Map(); // doomed key -> kept key
+  let bytesFreed = 0;
+  for (const list of groups.values()) {
+    list.sort((a, b) => (a.key < b.key ? -1 : 1)); // timestamp is in the key, so this is oldest first
+    for (const dup of list.slice(1)) {
+      keepFor.set(dup.key, list[0].key);
+      bytesFreed += dup.size;
+    }
+  }
+
+  const summary = {
+    dryRun,
+    totalPdfs: objects.length - unrecognized - (objects.some(o => o.key === MANIFEST_KEY) ? 1 : 0),
+    uniquePdfs: groups.size,
+    duplicatesToDelete: keepFor.size,
+    bytesFreed,
+    mbFreed: Math.round(bytesFreed / 1048576 * 10) / 10,
+    unrecognizedObjectsLeftAlone: unrecognized,
+  };
+  if (dryRun || keepFor.size === 0) return summary;
+
+  const lines = await readManifestLines();
+  const rewritten = lines.map(line => {
+    try {
+      const entry = JSON.parse(line);
+      if (keepFor.has(entry.key)) return JSON.stringify({ ...entry, key: keepFor.get(entry.key) });
+    } catch (_) { /* leave a malformed line untouched */ }
+    return line;
+  });
+  await s3.send(new PutObjectCommand({
+    Bucket: BUCKET,
+    Key: MANIFEST_KEY,
+    Body: rewritten.join('\n') + '\n',
+    ContentType: 'application/x-ndjson',
+  }));
+
+  const doomed = [...keepFor.keys()];
+  let deleted = 0;
+  const errors = [];
+  for (let i = 0; i < doomed.length; i += 1000) {
+    const chunk = doomed.slice(i, i + 1000);
+    const res = await s3.send(new DeleteObjectsCommand({
+      Bucket: BUCKET,
+      Delete: { Objects: chunk.map(Key => ({ Key })), Quiet: true },
+    }));
+    errors.push(...(res.Errors || []).map(e => `${e.Key}: ${e.Message}`));
+    deleted += chunk.length - (res.Errors || []).length;
+  }
+  return { ...summary, deleted, errors };
 }
 
 /** Fetches one archived PDF's raw bytes by its bucket key. */
@@ -174,4 +277,4 @@ function _setS3ForTest(client) {
   lastHashByFile.clear();
 }
 
-export { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf, _setS3ForTest };
+export { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf, dedupeArchivedPdfs, _setS3ForTest };
