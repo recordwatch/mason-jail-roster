@@ -246,8 +246,19 @@ async function dedupeNow(dryRun) {
     }
   }
 
+  const perSource = {};
+  for (const gk of groups.keys()) {
+    const [base, day] = gk.split('|');
+    const e = perSource[base] ||= { days: 0, firstDay: day, lastDay: day, monthsSeen: {} };
+    e.days++;
+    if (day < e.firstDay) e.firstDay = day;
+    if (day > e.lastDay) e.lastDay = day;
+    e.monthsSeen[day.slice(0, 7)] = (e.monthsSeen[day.slice(0, 7)] || 0) + 1;
+  }
+
   const mb = n => Math.round(n / 1048576 * 10) / 10;
   const summary = {
+    perSource,
     dryRun,
     totalPdfs,
     totalMb: mb(totalBytes),
