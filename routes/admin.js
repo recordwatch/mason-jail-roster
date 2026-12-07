@@ -57,8 +57,8 @@ async function backfillChargeBatch(req, items, fetchBytes, sourceFor) {
   return { batch, processed: { start, end }, bookingsSeen, chargesInserted, errors, next: end < items.length ? end : null };
 }
 
-// Deletes byte-identical duplicate PDFs from the storage bucket, keeping the
-// earliest copy of each. Dry run unless ?confirm=yes is passed.
+// Trims the storage bucket to one PDF per source file per Pacific day,
+// keeping the earliest of each day. Dry run unless ?confirm=yes is passed.
 router.get('/api/admin/dedupe-archive', async (req, res) => {
   try {
     res.json(await dedupeArchivedPdfs({ dryRun: req.query.confirm !== 'yes' }));

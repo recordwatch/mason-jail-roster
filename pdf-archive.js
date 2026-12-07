@@ -48,6 +48,16 @@ let archiveQueue = Promise.resolve();
 // Last hash archived (or seen already archived) per source file. Lets the
 // common unchanged case return without any bucket round trip.
 const lastHashByFile = new Map();
+// Last Pacific calendar day each source file was archived on (see below).
+const lastDayByFile = new Map();
+
+// The county regenerates these PDFs constantly and embeds a few bytes that
+// change every time (5 of 115,366 in the roster), so a byte-hash check alone
+// archives a "new" copy on every scrape. The archive keeps ONE copy per
+// source file per Pacific calendar day instead; the hash check only
+// remains as a cheap guard against re-archiving an unchanged file.
+const pacificDay = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
+const keyTimestampToDate = ts => new Date(`${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}T${ts.slice(9, 11)}:${ts.slice(11, 13)}:${ts.slice(13, 15)}Z`);
 
 async function streamToBuffer(stream) {
   const chunks = [];
@@ -95,15 +105,22 @@ async function archiveRawPdfNow(buffer, sourceUrl, response) {
     const base = filename.replace(/\.pdf$/i, '');
     const sha256 = crypto.createHash('sha256').update(buffer).digest('hex');
 
+    const today = pacificDay(new Date());
+    if (lastDayByFile.get(filename) === today) return; // already archived today, no bucket call needed
     if (lastHashByFile.get(filename) === sha256) return; // unchanged, no bucket call needed
 
     const lines = await readManifestLines();
     let lastHashForFile = null;
+    let lastFetchedAt = null;
     for (const line of lines) {
       try {
         const entry = JSON.parse(line);
-        if (entry.file === filename) lastHashForFile = entry.sha256;
+        if (entry.file === filename) { lastHashForFile = entry.sha256; lastFetchedAt = entry.fetchedAt; }
       } catch (_) { /* skip a malformed manifest line rather than fail archiving */ }
+    }
+    if (lastFetchedAt && pacificDay(new Date(lastFetchedAt)) === today) {
+      lastDayByFile.set(filename, today);
+      return; // one copy per day: today's is already in the bucket
     }
     if (lastHashForFile === sha256) {
       lastHashByFile.set(filename, sha256);
@@ -135,6 +152,7 @@ async function archiveRawPdfNow(buffer, sourceUrl, response) {
       ContentType: 'application/x-ndjson',
     }));
     lastHashByFile.set(filename, sha256);
+    lastDayByFile.set(filename, today);
     console.log(`PDF archived: ${key} (${buffer.length} bytes)`);
   } catch (e) {
     console.error('PDF archive error (non-fatal, scrape continues):', e.message);
@@ -180,15 +198,16 @@ async function listAllArchiveObjects() {
 }
 
 /**
- * Deletes byte-identical duplicate PDFs from the archive, keeping the
- * earliest copy of each (same source file + same SHA-256 prefix + same size).
- * Only keys matching the archive naming pattern are ever considered, so the
- * manifest and anything else in the bucket are never deleted.
+ * Trims the archive to one PDF per source file per Pacific calendar day,
+ * keeping the earliest copy of each day. Only keys matching the archive
+ * naming pattern are ever considered, so the manifest and anything else in
+ * the bucket are never deleted.
  *
- * The manifest is rewritten BEFORE anything is deleted: each line pointing at
- * a doomed duplicate is repointed to the kept copy (history and the
- * last-hash check stay intact). If the delete step then fails, the worst
- * case is orphaned duplicates, never a manifest entry pointing at nothing.
+ * The manifest is rewritten BEFORE anything is deleted: lines pointing at a
+ * doomed copy are dropped, except each file's last line, which is repointed
+ * to that day's kept copy so the "already archived today" check keeps working.
+ * If the delete step then fails, the worst case is orphaned copies, never a
+ * manifest entry pointing at nothing.
  *
  * Runs through the same queue as archiveRawPdf so it can't interleave with
  * an archive write. dryRun (default) only reports.
@@ -203,19 +222,23 @@ async function dedupeNow(dryRun) {
   if (!s3) throw new Error('No storage bucket connected');
   const objects = await listAllArchiveObjects();
 
-  const groups = new Map(); // base|sha12|size -> [{key, size}] sorted oldest first
+  const groups = new Map(); // base|pacific day -> [{key, size}]
   let unrecognized = 0;
+  let totalBytes = 0;
   for (const o of objects) {
     const m = o.key.match(ARCHIVE_KEY_RE);
     if (!m) { if (o.key !== MANIFEST_KEY) unrecognized++; continue; }
-    const gk = `${m[1]}|${m[3]}|${o.size}`;
+    totalBytes += o.size;
+    const gk = `${m[1]}|${pacificDay(keyTimestampToDate(m[2]))}`;
     if (!groups.has(gk)) groups.set(gk, []);
     groups.get(gk).push(o);
   }
 
   const keepFor = new Map(); // doomed key -> kept key
   let bytesFreed = 0;
+  let totalPdfs = 0;
   for (const list of groups.values()) {
+    totalPdfs += list.length;
     list.sort((a, b) => (a.key < b.key ? -1 : 1)); // timestamp is in the key, so this is oldest first
     for (const dup of list.slice(1)) {
       keepFor.set(dup.key, list[0].key);
@@ -223,24 +246,28 @@ async function dedupeNow(dryRun) {
     }
   }
 
+  const mb = n => Math.round(n / 1048576 * 10) / 10;
   const summary = {
     dryRun,
-    totalPdfs: objects.length - unrecognized - (objects.some(o => o.key === MANIFEST_KEY) ? 1 : 0),
-    uniquePdfs: groups.size,
+    totalPdfs,
+    totalMb: mb(totalBytes),
+    keptPdfs: groups.size,
     duplicatesToDelete: keepFor.size,
-    bytesFreed,
-    mbFreed: Math.round(bytesFreed / 1048576 * 10) / 10,
+    mbFreed: mb(bytesFreed),
     unrecognizedObjectsLeftAlone: unrecognized,
   };
   if (dryRun || keepFor.size === 0) return summary;
 
-  const lines = await readManifestLines();
-  const rewritten = lines.map(line => {
-    try {
-      const entry = JSON.parse(line);
-      if (keepFor.has(entry.key)) return JSON.stringify({ ...entry, key: keepFor.get(entry.key) });
-    } catch (_) { /* leave a malformed line untouched */ }
-    return line;
+  const parsed = (await readManifestLines()).map(line => {
+    try { return { line, entry: JSON.parse(line) }; } catch (_) { return { line, entry: null }; }
+  });
+  const lastIndexForFile = new Map();
+  parsed.forEach((p, i) => { if (p.entry?.file) lastIndexForFile.set(p.entry.file, i); });
+  const rewritten = [];
+  parsed.forEach((p, i) => {
+    const doomed = p.entry && keepFor.has(p.entry.key);
+    if (!doomed) return rewritten.push(p.line);
+    if (lastIndexForFile.get(p.entry.file) === i) rewritten.push(JSON.stringify({ ...p.entry, key: keepFor.get(p.entry.key) }));
   });
   await s3.send(new PutObjectCommand({
     Bucket: BUCKET,
@@ -275,6 +302,7 @@ async function fetchArchivedPdf(key) {
 function _setS3ForTest(client) {
   s3 = client;
   lastHashByFile.clear();
+  lastDayByFile.clear();
 }
 
 export { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf, dedupeArchivedPdfs, _setS3ForTest };

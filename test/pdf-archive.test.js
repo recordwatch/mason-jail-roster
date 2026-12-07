@@ -43,23 +43,26 @@ test('overlapping archives of identical bytes upload exactly once', async () => 
   assert.equal(manifest.length, 1);
 });
 
-test('a changed PDF is archived again, an unchanged repeat is not', async () => {
+test('slightly different bytes on the same day are not archived again (one per day)', async () => {
   const s3 = fakeS3();
   _setS3ForTest(s3);
   await archiveRawPdf(Buffer.from('v1'), URL_);
-  await archiveRawPdf(Buffer.from('v1'), URL_);
   await archiveRawPdf(Buffer.from('v2'), URL_);
-  await archiveRawPdf(Buffer.from('v2'), URL_);
-  assert.equal(pdfPuts(s3).length, 2);
+  await archiveRawPdf(Buffer.from('v3'), URL_);
+  assert.equal(pdfPuts(s3).length, 1);
 });
 
-test('after a restart (empty in-memory cache) the manifest still prevents a duplicate', async () => {
+test('the next day archives again, even after a restart', async () => {
   const s3 = fakeS3();
   _setS3ForTest(s3);
   await archiveRawPdf(Buffer.from('v1'), URL_);
-  _setS3ForTest(s3); // simulate process restart: cache cleared, bucket kept
-  await archiveRawPdf(Buffer.from('v1'), URL_);
-  assert.equal(pdfPuts(s3).length, 1);
+  // Age the manifest entry to yesterday and simulate a restart.
+  const yesterday = new Date(Date.now() - 26 * 3600 * 1000).toISOString();
+  const aged = s3.objects.get('mason/manifest.ndjson').toString().replace(/"fetchedAt":"[^"]+"/, `"fetchedAt":"${yesterday}"`);
+  s3.objects.set('mason/manifest.ndjson', Buffer.from(aged));
+  _setS3ForTest(s3);
+  await archiveRawPdf(Buffer.from('v2'), URL_);
+  assert.equal(pdfPuts(s3).length, 2);
 });
 
 // ── dedupeArchivedPdfs ───────────────────────────────────────────────────────
@@ -85,49 +88,50 @@ function fakeS3WithList() {
 }
 
 function seedDuplicates(s3) {
-  const a = Buffer.from('pdf A');
-  const b = Buffer.from('pdf B!');
   const keys = [
-    ['mason/incustdy/20260101T000000Z_aaaaaaaaaaaa.pdf', a],
-    ['mason/incustdy/20260102T000000Z_aaaaaaaaaaaa.pdf', a], // dup of the first
-    ['mason/incustdy/20260103T000000Z_bbbbbbbbbbbb.pdf', b],
-    ['mason/incustdy/20260104T000000Z_aaaaaaaaaaaa.pdf', a], // dup again (A,B,A pattern)
-    ['mason/release_stats48hrs/20260101T000000Z_aaaaaaaaaaaa.pdf', a], // same hash, different source: NOT a dup
+    // Dec 1 (Pacific): three copies, different bytes -> keep the earliest
+    ['mason/incustdy/20261201T080000Z_aaaaaaaaaaaa.pdf', Buffer.from('a1')],
+    ['mason/incustdy/20261201T140000Z_bbbbbbbbbbbb.pdf', Buffer.from('a2')],
+    ['mason/incustdy/20261201T200000Z_cccccccccccc.pdf', Buffer.from('a3')],
+    // Dec 2: one copy
+    ['mason/incustdy/20261202T200000Z_dddddddddddd.pdf', Buffer.from('b1')],
+    // Different source file, same day as the first -> its own group
+    ['mason/release_stats48hrs/20261201T080500Z_eeeeeeeeeeee.pdf', Buffer.from('c1')],
   ];
   for (const [k, v] of keys) s3.objects.set(k, v);
   const lines = keys.slice(0, 4).map(([key], i) =>
-    JSON.stringify({ file: 'incustdy.pdf', fetchedAt: `2026-01-0${i + 1}`, sha256: 'x', key }));
+    JSON.stringify({ file: 'incustdy.pdf', fetchedAt: ['2026-12-01T08:00:00Z', '2026-12-01T14:00:00Z', '2026-12-01T20:00:00Z', '2026-12-02T20:00:00Z'][i], sha256: 'x', key }));
   s3.objects.set('mason/manifest.ndjson', Buffer.from(lines.join('\n') + '\n'));
 }
 
-test('dedupe dry run reports duplicates and deletes nothing', async () => {
+test('dedupe dry run reports extras and deletes nothing', async () => {
   const s3 = fakeS3WithList();
   _setS3ForTest(s3);
   seedDuplicates(s3);
   const r = await dedupeArchivedPdfs();
   assert.equal(r.dryRun, true);
   assert.equal(r.duplicatesToDelete, 2);
-  assert.equal(r.uniquePdfs, 3);
+  assert.equal(r.keptPdfs, 3);
   assert.equal(s3.deleted.length, 0);
 });
 
-test('dedupe keeps earliest copy, repoints manifest, never touches other sources or the manifest', async () => {
+test('dedupe keeps the earliest per day per source, fixes the manifest, leaves everything else', async () => {
   const s3 = fakeS3WithList();
   _setS3ForTest(s3);
   seedDuplicates(s3);
   const r = await dedupeArchivedPdfs({ dryRun: false });
   assert.equal(r.deleted, 2);
   assert.deepEqual(s3.deleted.sort(), [
-    'mason/incustdy/20260102T000000Z_aaaaaaaaaaaa.pdf',
-    'mason/incustdy/20260104T000000Z_aaaaaaaaaaaa.pdf',
+    'mason/incustdy/20261201T140000Z_bbbbbbbbbbbb.pdf',
+    'mason/incustdy/20261201T200000Z_cccccccccccc.pdf',
   ]);
-  assert.ok(s3.objects.has('mason/incustdy/20260101T000000Z_aaaaaaaaaaaa.pdf'));
-  assert.ok(s3.objects.has('mason/release_stats48hrs/20260101T000000Z_aaaaaaaaaaaa.pdf'));
-  assert.ok(s3.objects.has('mason/manifest.ndjson'));
-  // Every manifest line still points at an object that exists, and the list has no repeats.
-  for (const line of s3.objects.get('mason/manifest.ndjson').toString().trim().split('\n')) {
-    assert.ok(s3.objects.has(JSON.parse(line).key));
-  }
+  assert.ok(s3.objects.has('mason/incustdy/20261201T080000Z_aaaaaaaaaaaa.pdf'));
+  assert.ok(s3.objects.has('mason/incustdy/20261202T200000Z_dddddddddddd.pdf'));
+  assert.ok(s3.objects.has('mason/release_stats48hrs/20261201T080500Z_eeeeeeeeeeee.pdf'));
+  // Every manifest line points at an object that still exists, and the newest line survives.
+  const lines = s3.objects.get('mason/manifest.ndjson').toString().trim().split('\n').map(l => JSON.parse(l));
+  for (const e of lines) assert.ok(s3.objects.has(e.key));
+  assert.equal(lines.at(-1).fetchedAt, '2026-12-02T20:00:00Z');
   const listed = await listArchivedPdfs('incustdy.pdf');
   assert.equal(listed.length, 2);
 });
