@@ -10,7 +10,7 @@ import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3
 const BUCKET = process.env.AWS_S3_BUCKET_NAME;
 const FORCE_PATH_STYLE = (process.env.AWS_S3_URL_STYLE || '').toLowerCase() === 'path';
 
-const s3 = (BUCKET && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY)
+let s3 = (BUCKET && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY)
   ? new S3Client({
       region: process.env.AWS_DEFAULT_REGION || process.env.AWS_REGION,
       endpoint: process.env.AWS_ENDPOINT_URL,
@@ -31,6 +31,23 @@ const s3 = (BUCKET && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_AC
 // next run, never data loss of an already-archived PDF - not worth the
 // added complexity of conditional/optimistic-concurrency writes here.
 const MANIFEST_KEY = 'mason/manifest.ndjson';
+
+if (!s3) {
+  console.warn('PDF archive disabled: bucket env vars (AWS_S3_BUCKET_NAME, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) are not all set');
+}
+
+// archiveRawPdf is called from the scrape loop AND from page-view handlers
+// (/api/deepstats, /api/roster.csv), so several calls routinely overlap.
+// Without serialization two overlapping calls both read the same manifest,
+// both see "changed", and both upload - and the second manifest write
+// clobbers the first's line, so the next call re-archives yet again. Chaining
+// every call onto one promise makes the read-check-write sequence atomic
+// within this (single) instance.
+let archiveQueue = Promise.resolve();
+
+// Last hash archived (or seen already archived) per source file. Lets the
+// common unchanged case return without any bucket round trip.
+const lastHashByFile = new Map();
 
 async function streamToBuffer(stream) {
   const chunks = [];
@@ -65,12 +82,20 @@ function utcTimestamp() {
  * @param {string} sourceUrl - the URL the bytes were fetched from
  * @param {Response} [response] - the fetch Response, for its Last-Modified header
  */
-async function archiveRawPdf(buffer, sourceUrl, response) {
-  if (!s3) return; // no bucket connected - silently a no-op
+function archiveRawPdf(buffer, sourceUrl, response) {
+  const run = archiveQueue.then(() => archiveRawPdfNow(buffer, sourceUrl, response));
+  archiveQueue = run; // archiveRawPdfNow never rejects
+  return run;
+}
+
+async function archiveRawPdfNow(buffer, sourceUrl, response) {
+  if (!s3) return; // no bucket connected - see startup warning above
   try {
     const filename = sourceUrl.split('/').pop();
     const base = filename.replace(/\.pdf$/i, '');
     const sha256 = crypto.createHash('sha256').update(buffer).digest('hex');
+
+    if (lastHashByFile.get(filename) === sha256) return; // unchanged, no bucket call needed
 
     const lines = await readManifestLines();
     let lastHashForFile = null;
@@ -80,7 +105,10 @@ async function archiveRawPdf(buffer, sourceUrl, response) {
         if (entry.file === filename) lastHashForFile = entry.sha256;
       } catch (_) { /* skip a malformed manifest line rather than fail archiving */ }
     }
-    if (lastHashForFile === sha256) return; // unchanged since last archive
+    if (lastHashForFile === sha256) {
+      lastHashByFile.set(filename, sha256);
+      return; // unchanged since last archive
+    }
 
     const key = `mason/${base}/${utcTimestamp()}_${sha256.slice(0, 12)}.pdf`;
 
@@ -106,6 +134,8 @@ async function archiveRawPdf(buffer, sourceUrl, response) {
       Body: [...lines, manifestLine].join('\n') + '\n',
       ContentType: 'application/x-ndjson',
     }));
+    lastHashByFile.set(filename, sha256);
+    console.log(`PDF archived: ${key} (${buffer.length} bytes)`);
   } catch (e) {
     console.error('PDF archive error (non-fatal, scrape continues):', e.message);
   }
@@ -138,4 +168,10 @@ async function fetchArchivedPdf(key) {
   return streamToBuffer(res.Body);
 }
 
-export { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf };
+// Test hook: swap in a fake S3 client and reset the in-memory hash cache.
+function _setS3ForTest(client) {
+  s3 = client;
+  lastHashByFile.clear();
+}
+
+export { archiveRawPdf, listArchivedPdfs, fetchArchivedPdf, _setS3ForTest };
