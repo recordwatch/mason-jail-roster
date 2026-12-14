@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import PDFParser from 'pdf-parse';
 import { extractBookings } from './parser.js';
+import { rosterDropCheck } from './roster-guard.js';
 import { renderHubMap, HUB_MAP_CSS, HUB_MONITORS } from './hub-map.js';
 import { THEME_VARS } from './theme.js';
 import { BASE_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
@@ -387,6 +388,28 @@ app.get('/api/run', async (req, res) => {
     const result = await PDFParser(buffer);
     const text = result.text;
 
+    // Stop before anything is recorded if the roster came back short or
+    // unreadable (see roster-guard.js). Nothing below this runs on a trip, so
+    // the previous roster stays the baseline for the next run.
+    {
+      const guardRosterFile = path.join(STORAGE_DIR, "prev_roster.txt");
+      const previous = fs.existsSync(guardRosterFile)
+        ? extractBookings(fs.readFileSync(guardRosterFile, "utf-8"))
+        : null;
+      const check = rosterDropCheck(previous, extractBookings(text));
+      const allowed = check.reason === 'drop' && process.env.ALLOW_LARGE_DROP === '1';
+      if (!check.ok && !allowed) {
+        const why = check.reason === 'empty'
+          ? "The roster PDF lists nobody"
+          : check.missing + " of the " + check.was + " people on the last roster are missing (" + check.listed + " listed)";
+        console.error("Roster check failed: " + why + ". Skipping this run so nobody is falsely released. If this is a real large drop, set ALLOW_LARGE_DROP=1 for one run.");
+        res.status(503).send('<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:sans-serif;background:#092530;color:#C9BD8A;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;}.container{text-align:center;padding:2rem;}.error{color:#ef4444;font-size:3rem;margin-bottom:1rem;}h1{color:#ef4444;margin-bottom:1rem;}p{color:#FFFFFF;}a{color:#C9BD8A;}</style></head><body><div class="container"><div class="error">✗</div><h1>Roster check failed</h1><p>' +
+          escapeHtml(why) + '. Nothing was recorded; the previous roster is kept.</p><p><a href="/api/status">Back to Status</a></p></div></body></html>');
+        return;
+      }
+      if (allowed) console.log("ALLOW_LARGE_DROP: accepting " + check.missing + " of " + check.was + " missing (" + check.listed + " listed).");
+    }
+
     // Court + offense class for everyone currently on the roster. Side
     // channel only — must never break the scrape it's attached to.
     try {
@@ -466,9 +489,8 @@ app.get('/api/run', async (req, res) => {
         
         // Update pending releases list
         pendingReleases = [...pendingReleases, ...newPendingReleases];
-        
-        addedLines = addedLines.slice(0, 30);
-        removedLines = removedLines.slice(0, 30);
+        // No cap on the number of lines: every booking and release found is
+        // logged (a 30-line cap here used to drop the rest without a trace).
       }
     } else {
       isFirstRun = true;
