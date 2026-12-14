@@ -185,3 +185,54 @@ test('categorizeChargeType falls back to Other for unrecognized charges', () => 
   assert.equal(categorizeChargeType('OTHER'), 'Other');
   assert.equal(categorizeChargeType('Some Unrecognized Charge'), 'Other');
 });
+
+// ── Release PDF text: the last release must not be lost to the closing total line ──
+
+let parseReleaseStatsText;
+before(async () => {
+  ({ parseReleaseStatsText } = await import('../roster-data.js'));
+});
+
+const HEADER = [
+  'Report Includes:',
+  'All release dates between `46367.9` and `46369.9`, All release dispositions, All name numbers, All',
+  'location types, All level 1 locations',
+  'rpjlbri.x112/13/26',
+  'Mason County Emergency Communications',
+  'Bail and Release Information',
+  'Date/Time OutInmate NameRelease TypeCredit ServedBail Payment',
+].join('\n');
+
+test('release PDF: a single release followed by the total line is parsed', () => {
+  const text = `${HEADER}\n12/12/26 16:09:46DOE, JANE A.Adult, Released to\nOwn Custody\n7 d 6 h 44 m$500.00\nTotal Bail Payment:  $500.00`;
+  const m = parseReleaseStatsText(text);
+  assert.equal(m.size, 1);
+  assert.deepEqual(m.get('DOE, JANE A'), {
+    releaseDateTime: '2026-12-12T16:09:46', releaseType: 'Adult, Released to Own Custody', timeServed: '7d6h44m', bail: '$500.00',
+  });
+});
+
+test('release PDF: several releases, page header between them, all parsed', () => {
+  const text = `${HEADER}
+12/12/26 08:00:00ROE, RICHARD B.Adult, Released to
+Own Custody
+1 d 2 h 3 m$0.00
+Mason County Emergency Communications
+Bail and Release Information
+Date/Time OutInmate NameRelease TypeCredit ServedBail Payment
+12/13/26 09:30:00POE, SAM C.BM2 d 0 h 0 m$1,000.00
+12/13/26 22:15:00LOE, PAT D.Adult, Released to
+Other Agency
+0 d 5 h 10 m$0.00
+Total Bail Payment:  $1,000.00`;
+  const m = parseReleaseStatsText(text);
+  assert.deepEqual([...m.keys()], ['ROE, RICHARD B', 'POE, SAM C', 'LOE, PAT D']);
+  assert.equal(m.get('POE, SAM C').releaseType, 'BM');
+  assert.equal(m.get('LOE, PAT D').releaseDateTime, '2026-12-13T22:15:00');
+});
+
+test('release PDF: no releases, blank text, or a garbled record gives an empty map', () => {
+  assert.equal(parseReleaseStatsText(`${HEADER}\nTotal Bail Payment:  $0.00`).size, 0);
+  assert.equal(parseReleaseStatsText('').size, 0);
+  assert.equal(parseReleaseStatsText(`${HEADER}\n12/12/26 16:09:46DOE, JANE A. no time or bail here\nTotal Bail Payment:  $0.00`).size, 0);
+});

@@ -5,6 +5,90 @@ import { RELEASE_STATS_URL, RELEASE_STATS_HISTORY_FILE, RELEASE_TYPE_NAMES } fro
 import { insertRelease } from './events.js';
 import { archiveRawPdf } from './pdf-archive.js';
 
+// Lines in the release PDF that belong to the report, not to a release.
+const RELEASE_PDF_BOILERPLATE = /^(Total Bail Payment|Report Includes|Mason County Emergency Communications|Bail and Release Information|Date\/Time Out)/i;
+
+// Turns the release PDF's text into a Map of name -> release details.
+// Kept separate from the fetch so it can be tested on plain text.
+function parseReleaseStatsText(text) {
+  const releaseMap = new Map();
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    // Look for lines starting with date/time
+    const dateMatch = line.match(/^(\d{2}\/\d{2}\/\d{2})\s+(\d{2}:\d{2}:\d{2})(.*)$/);
+    if (!dateMatch) continue;
+
+    const date = dateMatch[1];
+    const time = dateMatch[2];
+    let rest = dateMatch[3].trim();
+
+    // Accumulate subsequent lines that are part of this record
+    let fullText = rest;
+    let j = i + 1;
+
+    // Keep adding lines until we hit another date, the report's own text
+    // (the closing "Total Bail Payment" line, or a page or report header),
+    // or run out. Without the boilerplate stop, "Total Bail Payment: $x"
+    // was glued onto the last release, which then failed to parse and was
+    // dropped: a PDF with one release read as zero.
+    while (j < lines.length && !/^\d{2}\/\d{2}\/\d{2}/.test(lines[j]) && !RELEASE_PDF_BOILERPLATE.test(lines[j])) {
+      fullText += ' ' + lines[j];
+      j++;
+    }
+
+    // Parse the complete record. Two formats exist:
+    //
+    // Old (pre-Oct 2026): NAME + 2-5 uppercase code + time + bail
+    //   "BARNACASCEL, LEON D.RNF3 d 3 h 27 m$0.00"
+    //
+    // New (Oct 2026+): NAME (all caps) + full English type (mixed case) + time + bail
+    //   "BENTLEY, JONATHAN T.Adult, Released to Own Custody 1 d 2 h 14 m$0.00"
+    //
+    // Detect by searching for the first capital→lowercase transition in the
+    // name+type portion: names are ALL CAPS, so the first Cap+lower pair
+    // marks the start of the new-style release type text.
+
+    // Strip time+bail from the end first.
+    const timeBailMatch = fullText.match(/^(.+?)\s*(\d+\s*d\s*\d+\s*h\s*\d+\s*m)\s*\$?([\d,]+\.\d{2})\s*$/);
+    if (!timeBailMatch) continue;
+
+    const nameAndType = timeBailMatch[1];
+    const timeServed  = timeBailMatch[2];
+    const bail        = timeBailMatch[3];
+
+    let cleanName, releaseType;
+    const releaseTypeStart = nameAndType.search(/[A-Z][a-z]/);
+    if (releaseTypeStart !== -1) {
+      // New format: split at the capital→lowercase transition.
+      cleanName   = nameAndType.slice(0, releaseTypeStart).replace(/[.\s]+$/, '').trim();
+      releaseType = nameAndType.slice(releaseTypeStart).trim();
+    } else {
+      // Old format: 2-5 uppercase code at the end of the name+type portion.
+      const oldCode = nameAndType.match(/^(.+?)\s*([A-Z]{2,5})$/);
+      if (!oldCode) continue;
+      cleanName   = oldCode[1].trim().replace(/\.\s*$/, '');
+      releaseType = oldCode[2];
+    }
+
+    if (!cleanName) continue;
+
+    releaseMap.set(cleanName, {
+      releaseDateTime: toIsoDateTime(date, time),
+      releaseType,
+      timeServed: timeServed.replace(/\s+/g, ''),
+      bail: `$${bail}`
+    });
+
+    // Skip the lines we consumed.
+    i = j - 1;
+  }
+
+  return releaseMap;
+}
+
 async function fetchReleaseStats() {
   try {
     const response = await fetch(RELEASE_STATS_URL);
@@ -15,76 +99,7 @@ async function fetchReleaseStats() {
     await archiveRawPdf(buffer, RELEASE_STATS_URL, response);
     const result = await PDFParser(buffer);
 
-    const releaseMap = new Map();
-    const lines = result.text.split('\n').map(l => l.trim()).filter(l => l);
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-
-      // Look for lines starting with date/time
-      const dateMatch = line.match(/^(\d{2}\/\d{2}\/\d{2})\s+(\d{2}:\d{2}:\d{2})(.*)$/);
-      if (!dateMatch) continue;
-
-      const date = dateMatch[1];
-      const time = dateMatch[2];
-      let rest = dateMatch[3].trim();
-
-      // Accumulate subsequent lines that are part of this record
-      let fullText = rest;
-      let j = i + 1;
-
-      // Keep adding lines until we hit another date or run out
-      while (j < lines.length && !/^\d{2}\/\d{2}\/\d{2}/.test(lines[j])) {
-        fullText += ' ' + lines[j];
-        j++;
-      }
-
-      // Parse the complete record. Two formats exist:
-      //
-      // Old (pre-Oct 2026): NAME + 2-5 uppercase code + time + bail
-      //   "BARNACASCEL, LEON D.RNF3 d 3 h 27 m$0.00"
-      //
-      // New (Oct 2026+): NAME (all caps) + full English type (mixed case) + time + bail
-      //   "BENTLEY, JONATHAN T.Adult, Released to Own Custody 1 d 2 h 14 m$0.00"
-      //
-      // Detect by searching for the first capital→lowercase transition in the
-      // name+type portion: names are ALL CAPS, so the first Cap+lower pair
-      // marks the start of the new-style release type text.
-
-      // Strip time+bail from the end first.
-      const timeBailMatch = fullText.match(/^(.+?)\s*(\d+\s*d\s*\d+\s*h\s*\d+\s*m)\s*\$?([\d,]+\.\d{2})\s*$/);
-      if (!timeBailMatch) continue;
-
-      const nameAndType = timeBailMatch[1];
-      const timeServed  = timeBailMatch[2];
-      const bail        = timeBailMatch[3];
-
-      let cleanName, releaseType;
-      const releaseTypeStart = nameAndType.search(/[A-Z][a-z]/);
-      if (releaseTypeStart !== -1) {
-        // New format: split at the capital→lowercase transition.
-        cleanName   = nameAndType.slice(0, releaseTypeStart).replace(/[.\s]+$/, '').trim();
-        releaseType = nameAndType.slice(releaseTypeStart).trim();
-      } else {
-        // Old format: 2-5 uppercase code at the end of the name+type portion.
-        const oldCode = nameAndType.match(/^(.+?)\s*([A-Z]{2,5})$/);
-        if (!oldCode) continue;
-        cleanName   = oldCode[1].trim().replace(/\.\s*$/, '');
-        releaseType = oldCode[2];
-      }
-
-      if (!cleanName) continue;
-
-      releaseMap.set(cleanName, {
-        releaseDateTime: toIsoDateTime(date, time),
-        releaseType,
-        timeServed: timeServed.replace(/\s+/g, ''),
-        bail: `$${bail}`
-      });
-
-      // Skip the lines we consumed.
-      i = j - 1;
-    }
+    const releaseMap = parseReleaseStatsText(result.text);
 
     console.log(`✓ Parsed ${releaseMap.size} releases from PDF`);
 
@@ -313,6 +328,7 @@ export {
   computeTimeServed,
   formatBooked,
   formatReleased,
+  parseReleaseStatsText,
   normalizeReleaseType,
   resolveReleaseTypeCode,
   normalizeCharge,
