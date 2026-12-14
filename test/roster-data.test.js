@@ -236,3 +236,40 @@ test('release PDF: no releases, blank text, or a garbled record gives an empty m
   assert.equal(parseReleaseStatsText('').size, 0);
   assert.equal(parseReleaseStatsText(`${HEADER}\n12/12/26 16:09:46DOE, JANE A. no time or bail here\nTotal Bail Payment:  $0.00`).size, 0);
 });
+
+// ── Release matching: a name-only match must have a real time, not before booking ──
+
+let formatReleased, usableReleaseInfo;
+before(async () => {
+  ({ formatReleased, usableReleaseInfo } = await import('../roster-data.js'));
+});
+
+const info = (releaseDateTime) => ({ releaseDateTime, releaseType: 'BM', timeServed: '1d0h0m', bail: '$0.00' });
+const booking = (bookDate) => ({ name: 'DOE, JANE', bookDate, charges: ['THEFT'] });
+
+test('release match: a parseable time after the booking is used', () => {
+  const stats = new Map([['DOE, JANE', info('2026-12-10T14:30:00')]]);
+  const r = formatReleased(booking('2026-12-09T08:00:00'), stats);
+  assert.match(r.text, /Released: 2026-12-10T14:30:00 \| Time served: 1d6h30m/);
+});
+
+test('release match: a time before the booking (an earlier stay) falls back to detected', () => {
+  const stats = new Map([['DOE, JANE', info('2026-12-08T10:00:00')]]);
+  const r = formatReleased(booking('2026-12-09T08:00:00'), stats);
+  assert.doesNotMatch(r.text, /2026-12-08T10:00:00/);
+  assert.doesNotMatch(r.text, /Bail Posted|\(/);
+  assert.match(r.text, /Released: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+});
+
+test('release match: unparseable, date-only, blank and impossible times fall back', () => {
+  for (const bad of ['Pending', '2026-12-10', '', '2026-13-45T10:00:00', '2026-12-10T25:00:00', undefined]) {
+    assert.equal(usableReleaseInfo(info(bad), '2026-12-09T08:00:00'), null, String(bad));
+  }
+});
+
+test('release match: same time as booking is allowed; unknown book date accepts a parseable time', () => {
+  assert.ok(usableReleaseInfo(info('2026-12-09T08:00:00'), '2026-12-09T08:00:00'));
+  assert.ok(usableReleaseInfo(info('2026-12-10T14:30:00'), 'Unknown'));
+  assert.ok(usableReleaseInfo(info('2026-12-10T14:30:00'), undefined));
+  assert.equal(usableReleaseInfo(undefined, '2026-12-09T08:00:00'), null);
+});
