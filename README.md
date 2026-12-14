@@ -25,6 +25,10 @@ A public records monitor for Washington State jail rosters, available at [wajail
 Mason County Sheriff's Office — public records PDF updated every 48 hours:
 `https://hub.masoncountywa.gov/sheriff/reports/incustdy.pdf`
 
+## Roster safety check
+
+`/api/run` finds releases by diffing the new roster PDF against the last one, so a short or unreadable PDF would release everyone it misses. `roster-guard.js` stops the run before anything is recorded when the PDF lists nobody, or when **more than half and more than 10** of the last roster's booking numbers are missing. The run then returns HTTP 503, logs `Roster check failed`, and keeps the previous roster as the baseline. Mason holds about 50 people and the largest real day in the week checked (2026-12-07) released 9. For a real large drop, set the Railway variable `ALLOW_LARGE_DROP=1` for one run, then remove it. Every booking and release a run finds is logged (there used to be a 30-line cap that dropped the rest).
+
 ## Related Monitors
 
 Every monitor the hub links to is listed in `HUB_MONITORS` in `hub-map.js`.
