@@ -151,6 +151,32 @@ function computeTimeServed(bookDateStr, releaseDateTimeStr) {
   }
 }
 
+// The release PDF is matched to a booking by name only, so a match is used
+// only when its release time is a real date and time (YYYY-MM-DDTHH:MM:SS
+// that survives a round trip, so "2026-13-45T..." doesn't roll over into a
+// different day) and is not before the booking. Anything else (a date with
+// no time, unparseable text, or a same-name release from an earlier stay)
+// returns null, and the caller falls back to the time we noticed the
+// release. With no usable book date there's nothing to compare against, so
+// a parseable time is accepted.
+const ISO_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
+
+function usableReleaseInfo(releaseInfo, bookDate) {
+  if (!releaseInfo || typeof releaseInfo.releaseDateTime !== 'string') return null;
+  const m = releaseInfo.releaseDateTime.match(ISO_DATE_TIME);
+  if (!m) return null;
+  const released = parseBookingDate(releaseInfo.releaseDateTime);
+  if (!released || isNaN(released)) return null;
+  const [, y, mo, d, h, mi, se] = m.map(Number);
+  if (released.getFullYear() !== y || released.getMonth() + 1 !== mo || released.getDate() !== d ||
+      released.getHours() !== h || released.getMinutes() !== mi || released.getSeconds() !== se) {
+    return null;
+  }
+  const booked = (bookDate && bookDate !== 'Unknown') ? parseBookingDate(bookDate) : null;
+  if (booked && !isNaN(booked) && released < booked) return null;
+  return releaseInfo;
+}
+
 // Format functions
 function formatBooked(b) {
   const chargeText = b.charges && b.charges.length > 0 ? b.charges.join(", ") : "None listed";
@@ -158,7 +184,7 @@ function formatBooked(b) {
 }
 function formatReleased(b, stats, isPending = false) {
   const chargeText = b.charges && b.charges.length > 0 ? b.charges.join(", ") : "None listed";
-  const releaseInfo = stats.get(b.name);
+  const releaseInfo = usableReleaseInfo(stats.get(b.name), b.bookDate);
   if (releaseInfo) {
     const bailAmount = parseFloat(releaseInfo.bail.replace(/[$,]/g, ''));
     const bailText = bailAmount > 0 ? " | Bail Posted: " + releaseInfo.bail : "";
@@ -313,6 +339,7 @@ export {
   computeTimeServed,
   formatBooked,
   formatReleased,
+  usableReleaseInfo,
   normalizeReleaseType,
   resolveReleaseTypeCode,
   normalizeCharge,

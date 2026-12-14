@@ -16,6 +16,7 @@ import {
   computeTimeServed,
   formatBooked,
   formatReleased,
+  usableReleaseInfo,
   normalizeReleaseType,
   resolveReleaseTypeCode,
   normalizeCharge,
@@ -501,7 +502,7 @@ app.get('/api/run', async (req, res) => {
     let stillPending = [];
     
     for (const pending of pendingReleases) {
-      const releaseInfo = releaseStats.get(pending.name);
+      const releaseInfo = usableReleaseInfo(releaseStats.get(pending.name), pending.bookingData?.bookDate);
       if (releaseInfo) {
         // Found updated info!
         updatedReleases.push({
