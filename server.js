@@ -52,6 +52,7 @@ import { requireAdminKey } from './middleware.js';
 import { gaHead } from './analytics.js';
 import adminRouter from './routes/admin.js';
 import { createContactRouter } from './routes/contact.js';
+import { createStaysRouter } from './routes/stays.js';
 import { insertEventsFromLine, getAllEventLines, getAllReleases, getReleasesWithBookingDate, recordBookingCharges, getBookingChargeCodes } from './events.js';
 import { archiveRawPdf } from './pdf-archive.js';
 
@@ -76,6 +77,7 @@ app.use('/api/debug', requireAdminKey);
 app.use('/api/deepstats', requireAdminKey);
 app.use(adminRouter);
 app.use(createContactRouter());
+app.use(createStaysRouter());
 
 // ── Sibling monitors (wajaildata.org hub totals) ──────────────────────────
 const SIBLING_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -300,7 +302,7 @@ ${HUB_MAP_CSS}
       dateRight: `<span class="live"><span class="live-dot" aria-hidden="true"></span>${checkLine}</span>`,
       title: 'Washington Jail Data',
       titleHref: '/api/status',
-      nav: [{ href: '#counties', label: 'Counties' }, { href: '/contact', label: 'Contact' }],
+      nav: [{ href: '#counties', label: 'Counties' }, { href: '/stays', label: 'Jail stays' }, { href: '/contact', label: 'Contact' }],
     })}
     <main>
       <section class="lede" aria-labelledby="lede-title">
