@@ -268,7 +268,7 @@
       g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
       g.append('text').attr('class', j === cur() ? 'n on' : 'n').attr('x', sm ? 0 : ml - 12).attr('y', sm ? 12 : rh / 2).attr('dy', sm ? 0 : '.35em').attr('text-anchor', sm ? 'start' : 'end').text(short(j));
       g.append('text').attr('class', miss ? 'miss' : null).attr('x', W).attr('y', sm ? 12 : rh / 2).attr('dy', sm ? 0 : '.35em').attr('text-anchor', 'end').text(c);
-      g.selectAll('.run').data(runs).join('rect').attr('x', (r) => x(T(r.from))).attr('width', (r) => Math.max(2, x(d3.timeDay.offset(T(r.to), 1)) - x(T(r.from)))).attr('y', dy).attr('height', h).style('fill', (r) => (r.k === 'gap' ? 'var(--bad)' : Q))
+      g.selectAll('.run').data(runs).join('rect').attr('x', (r) => x(T(r.from))).attr('width', (r) => Math.max(2, x(d3.timeDay.offset(T(r.to), 1)) - x(T(r.from)))).attr('y', dy).attr('height', h).style('fill', (r) => (r.k === 'gap' ? 'var(--bad)' : L))
         .on('mousemove', (ev, r) => tip.show(ev, j, [r.k === 'gap' ? 'No bookings came in' : 'Tracking worked', r.from === r.to ? day(T(r.from)) : `${day(T(r.from))} to ${day(T(r.to))}`])).on('mouseleave', tip.hide);
     });
   });

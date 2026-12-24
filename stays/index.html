@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="/stays/fonts.css">
 <style>
 #dash-root{--dash-gutter:0}
-.wj{--ls:max(-2.2px,-.052em);--ground:#191016;--raised:#231c24;--line:#2f4c71;--grid:#2c252f;--ink:#d4bf82;--soft:#a3a3a6;--quick:#7face6;--mid:#f35673;--midlit:#fe929c;--long:#902069;--hi:#e160b4;--second:#d6b026;--bad:#fbc7cd;--copper:#dd8b52;
---color-bg:var(--ground);--color-panel:var(--ground);--color-fg:var(--ink);--color-fg-muted:var(--soft);--color-border-line:var(--line);--cds-text-secondary:var(--soft);--cds-chart-grid:var(--grid);--cds-chart-axis:var(--line);--cds-surface-popover:#332a35;--cds-border:#5b5060;
+.wj{--ls:max(-2.2px,-.052em);--ground:#121910;--raised:#1b251e;--line:#2f4c71;--grid:#232f29;--ink:#f7f3e8;--soft:#a3a3a6;--quick:#c50c25;--mid:#76cb87;--midlit:#98efa4;--long:#51a72c;--hi:#51a72c;--second:#f62525;--bad:#fbc7cd;--copper:#dd8b52;
+--color-bg:var(--ground);--color-panel:var(--ground);--color-fg:var(--ink);--color-fg-muted:var(--soft);--color-border-line:var(--line);--cds-text-secondary:var(--soft);--cds-chart-grid:var(--grid);--cds-chart-axis:var(--line);--cds-surface-popover:#2a3a2f;--cds-border:#53685a;
 --disp:'WJ Serif','Source Serif 4','Times New Roman',serif;
 color-scheme:dark;background:var(--ground);color:var(--ink);font-family:'WJ Text',Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;padding:clamp(20px,4vw,56px);display:grid;gap:clamp(48px,6vw,80px)}
 .wj *{box-sizing:border-box}
@@ -57,7 +57,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:'WJ Text
 .wj .mark{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;font-size:13px;font-weight:700;line-height:1;border-radius:3px;vertical-align:middle}
 .wj .mark.pass::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mid)}
 .wj .mark.warn{border:1.5px solid var(--soft);color:var(--ink)}.wj .mark.warn::before{content:'!'}
-.wj .mark.fail{background:var(--bad);color:#191016}.wj .mark.fail::before{content:'\00d7';font-size:17px}
+.wj .mark.fail{background:var(--bad);color:#121910}.wj .mark.fail::before{content:'\00d7';font-size:17px}
 .wj .checks{display:grid;gap:14px}
 .wj .crow{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}.wj .crow b{font-weight:600}
 .wj .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:4px;box-shadow:0 8px 24px rgb(0 0 0/.35);padding:8px 11px;font-size:13px;line-height:1.5;white-space:nowrap;z-index:2}
@@ -101,11 +101,11 @@ html:has(.wj){scroll-behavior:auto}
 .wj h3{margin-top:0}.wj #whatif h3,.wj #feeds h3{margin-top:26px}
 @media (max-width:860px){.wj .oddsgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.wj .trust thead{display:none}.wj .trust tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--grid);padding:11px 0}.wj .trust td{border:0;padding:0!important}.wj .trust td:last-child{grid-column:1/-1;padding-top:4px!important}}@media (max-width:520px){.wj table{font-size:14px}.wj th,.wj td{padding-inline:7px}.wj td:first-child{white-space:normal}.wj .marks td:first-child,.wj #cmpTable td:first-child{white-space:nowrap}.wj .day{min-width:0;flex-basis:100%}.wj .top{flex-wrap:nowrap;gap:16px}.wj .top .dash-select{max-width:44vw}}
-.wj .band{--ground:#1c121b;--raised:#252026;--line:#3d3c40;--grid:#282229;--quick:#99c7fa;--mid:#ff8594;--soft:#bcb0ac;background:var(--ground);box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);padding-block:clamp(36px,5vw,68px)}.wj #whatif{--ground:#1c121b;--raised:#2a1a25;--line:#4b303f;--grid:#2d1d29;--quick:#99c7fa;--mid:#fc9da5;--soft:#b9adab}
+.wj .band{--ground:#1b0d0d;--raised:#241a17;--line:#3d3630;--grid:#271d1a;--quick:#e03c3e;--mid:#91e7a1;--soft:#beb0a7;background:var(--ground);box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);padding-block:clamp(36px,5vw,68px)}.wj #whatif{--ground:#1e271e;--raised:#2d3028;--line:#504843;--grid:#31332c;--quick:#e03c3e;--mid:#9ef4aa;--soft:#b3b0a5}
 .wj .top{z-index:30;box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);border-bottom:0;margin-bottom:calc(-1*clamp(48px,6vw,80px))}
 .wj th{border-bottom-color:var(--line)}.wj .ln.s{border-color:var(--quick)}.wj .dash-select.s{color:var(--second);border-color:var(--second)}.wj svg text.mt{fill:var(--ink);font-size:17px;font-weight:650}.wj svg text.miss{fill:var(--bad);font-weight:600}.wj .trust td{white-space:normal;text-align:left;vertical-align:top;padding-block:11px}.wj .trust th{text-align:left}.wj .trust td:first-child{white-space:nowrap}.wj .trust td:last-child{color:var(--soft);max-width:none}.wj td.lv{white-space:nowrap!important;font-weight:650}.wj td.lv::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:currentColor}.wj td.lv-big{color:var(--bad)}.wj td.lv-small{color:var(--copper)}.wj td.lv-good{color:var(--second)}.wj td.lv-big::before{border-radius:1px}.wj td.lv-small::before{background:none;border:2.5px solid currentColor}.wj .yn th:not(:first-child),.wj .yn td:not(:first-child){text-align:center}.wj .yn th{min-width:6.5rem}.wj .a-yes{color:var(--soft)}.wj .a-partly{color:var(--copper);font-weight:600}.wj .a-no{color:var(--bad);font-weight:700}.wj .a-notsure{color:var(--ink)}.wj .crow{display:block}.wj .card,.wj .sec{grid-template-columns:minmax(0,1fr)}.wj details{min-width:0}.wj .a-notneeded{color:var(--soft)}.wj details.more{border-top:0;padding-top:10px}.wj details.more summary{font-family:inherit;letter-spacing:0;font-size:16px;font-weight:650;color:var(--hi)}.wj details.more>*:not(summary){margin-top:14px}.wj svg text.on{font-weight:750}
-.wj h3,.wj summary,.wj .day,.wj .dash-select{letter-spacing:-.024em}.wj .dash-select.sm{letter-spacing:0}.wj .big.l{color:var(--hi)}.wj .k.dot.l{background:var(--hi)}.wj .go{background:var(--long);color:#fff}.wj .ln.o{border-color:var(--soft);border-top-width:1.5px;opacity:.7}
-body{margin:0;background:#191016}.wj .top .home{color:var(--ink);font-family:var(--disp);letter-spacing:-.02em;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:var(--hi)}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
+.wj h3,.wj summary,.wj .day,.wj .dash-select{letter-spacing:-.024em}.wj .dash-select.sm{letter-spacing:0}.wj .big.l{color:var(--hi)}.wj .k.dot.l{background:var(--hi)}.wj .go{background:var(--long);color:var(--ground)}.wj td.lv-good{color:var(--mid)}.wj .big.q{color:var(--second)}.wj .ln.o{border-color:var(--soft);border-top-width:1.5px;opacity:.7}
+body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var(--disp);letter-spacing:-.02em;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:var(--hi)}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -265,7 +265,7 @@ body{margin:0;background:#191016}.wj .top .home{color:var(--ink);font-family:var
     <div class="tw"><table class="trust" data-source="trust" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="verdict">Its numbers</th><th data-field="why">Why</th></tr></thead><tbody data-draw="trustBody"></tbody></table></div>
     <p class="muted">Most jails have only been tracked since September or October, so stays of several months cannot be fully measured there yet.</p>
     <h3>Days the tracking was working</h3>
-    <div class="legend"><span><i class="k q"></i>Working</span><span><i class="k b"></i>Nothing came in, bookings missing</span><span>Blank: not tracked yet</span></div>
+    <div class="legend"><span><i class="k l"></i>Working</span><span><i class="k b"></i>Nothing came in, bookings missing</span><span>Blank: not tracked yet</span></div>
     <div class="chart" data-draw="heart" data-source="heartbeat trust" style="min-height:550px"></div>
     <details class="more"><summary>Show every check</summary>
       <p class="muted">Yes is always the good answer.</p>
@@ -294,7 +294,7 @@ body{margin:0;background:#191016}.wj .top .home{color:var(--ink);font-family:var
   </details>
 </div>
 </div>
-<noscript><p style="color:#d4bf82;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
+<noscript><p style="color:#f7f3e8;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
 <script src="/stays/d3.min.js"></script>
 <script src="/stays/dash.js"></script>
 <script src="/stays/app.js"></script>
