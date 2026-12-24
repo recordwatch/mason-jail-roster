@@ -139,7 +139,7 @@
     const W = el.clientWidth || 800, sm = W < 560, by = d3.group(data, (r) => r.jail), hh = js.map((j) => Math.max(sm ? 20 : 24, Math.min(sm ? 90 : 112, Math.sqrt(num(j.cohort_bookings)) * (sm ? 1 : 1.24)))), gap = sm ? 16 : 7, mt = 4, mb = 30, ml = sm ? 0 : 128, mr = 10;
     const tops = []; let yy = mt; hh.forEach((h) => { if (sm) yy += 4; tops.push(yy + (sm ? 14 : 0)); yy += h + gap + (sm ? 4 : 0); }); const H = yy + mb;
     const x = d3.scaleLog([0.7, 5600], [ml, W - mr]), cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `position:absolute;inset:0;width:${W}px;height:${H}px`; el.appendChild(cv); el.style.minHeight = H + 'px';
-    const g = cv.getContext('2d'); g.scale(dpr, dpr); const col = {q: css(el, '--quick'), m: css(el, '--midlit'), l: css(el, '--long')}, sc = P().sCharge, rnd = ((s) => () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; })(42), r = sm ? 1 : 1.25;
+    const g = cv.getContext('2d'); g.scale(dpr, dpr); const col = {q: css(el, '--quick'), m: css(el, '--midlit'), l: css(el, '--hi')}, sc = P().sCharge, rnd = ((s) => () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; })(42), r = sm ? 1 : 1.25;
     js.forEach((j, i) => {
       const L_ = by.get(j.jail) || [], h = hh[i], a = Math.max(0.62, Math.min(0.95, 1.2 - L_.length / 12000));
       ['m', 'l', 'q'].forEach((c) => { for (const lit of [0, 1]) { g.fillStyle = col[c]; g.globalAlpha = lit ? (sc ? 1 : a) : 0.09; for (const b of L_) { if (b.cls !== c || (sc ? is(b, sc) : true) !== !!lit) continue; const t = +b.hours, u = t <= 720 ? 1 : 24, px = t === 1 ? x(0.72) + rnd() * (x(1) - x(0.72)) : x(t - rnd() * u), py = tops[i] + rnd() * h; g.beginPath(); g.arc(px, py, sc && lit ? r * 1.35 : r, 0, 6.3); g.fill(); } } });
@@ -168,7 +168,7 @@
     const ml = width(svg, d.map((r) => short(r.jail)), 'n') + 12, x = d3.scaleLinear([0, Math.max(20, d3.max(d, (r) => num(r.pct_emptied)))], [ml, W - 130]), g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${i * rh})`).style('cursor', 'pointer').on('click', (ev, r) => pick(r.jail));
     g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
     g.append('text').attr('class', (r) => (r.jail === cur() ? 'n on' : 'n')).attr('x', ml - 12).attr('y', rh / 2).attr('dy', '.35em').attr('text-anchor', 'end').text((r) => short(r.jail));
-    g.append('rect').attr('x', ml).attr('y', 6).attr('height', rh - 12).attr('width', (r) => Math.max(1.5, x(num(r.pct_emptied)) - ml)).style('fill', (r) => (r.jail === cur() ? HI : M));
+    g.append('rect').attr('x', ml).attr('y', 6).attr('height', rh - 12).attr('width', (r) => Math.max(1.5, x(num(r.pct_emptied)) - ml)).style('fill', (r) => (r.jail === cur() ? L : M));
     g.append('text').attr('class', 'v').attr('x', (r) => x(num(r.pct_emptied)) + 9).attr('y', rh / 2).attr('dy', '.35em').text((r) => r1(r.pct_emptied) + '%').append('tspan').attr('class', 'lo').attr('dx', 8).text((r) => `${r1(r.beds_emptied)} beds`);
   });
   const r1 = (v) => { const n = num(v); return n >= 10 ? fI(Math.round(n)) : String(Math.round(n * 10) / 10); };
@@ -203,7 +203,7 @@
     const H = 280, [W, svg] = base(el, H, 'Share still in by days since booking'), ml = 48, mb = 28, x = d3.scaleSqrt([0, 30], [ml, W - 8]), y = d3.scaleLinear([0, 100], [H - mb, 8]), ln = d3.line((r) => x(num(r.days)), (r) => y(num(r.still_in)));
     svg.append('g').selectAll('line').data([0, 50, 100]).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y).style('stroke', 'var(--grid)'); svg.append('g').selectAll('text').data([0, 50, 100]).join('text').attr('x', ml - 8).attr('y', y).attr('dy', '.35em').attr('text-anchor', 'end').text((d) => d + '%');
     svg.append('g').selectAll('text').data([1, 3, 7, 14, 30]).join('text').attr('x', x).attr('y', H - 6).attr('text-anchor', (d) => (d === 30 ? 'end' : 'middle')).text((d) => d + (d === 1 ? ' day' : W < 420 ? '' : ' days'));
-    [...by].filter(([j]) => j !== cur() && j !== t).forEach(([, v]) => svg.append('path').attr('d', ln(v)).style('fill', 'none').style('stroke', M).attr('stroke-opacity', 0.55));
+    [...by].filter(([j]) => j !== cur() && j !== t).forEach(([, v]) => svg.append('path').attr('d', ln(v)).style('fill', 'none').style('stroke', 'var(--soft)').attr('stroke-opacity', 0.45));
     svg.append('path').attr('d', ln(by.get(t))).style('fill', 'none').style('stroke', 'var(--quick)').attr('stroke-width', 2.5); svg.append('path').attr('d', ln(by.get(cur()))).style('fill', 'none').style('stroke', HI).attr('stroke-width', 2.5);
     const tip = tipper(el); svg.append('rect').attr('width', W).attr('height', H).style('fill', 'transparent').on('mousemove', (ev) => { const d = Math.max(0, Math.min(30, Math.round(x.invert(d3.pointer(ev, svg.node())[0])))), v = (j) => by.get(j)[d].still_in; tip.show(ev, d === 1 ? 'After 1 day' : `After ${d} days`, [[HI, `${short(cur())}: ${v(cur())}%`], ['var(--quick)', `${short(t)}: ${v(t)}%`]]); }).on('mouseleave', tip.hide);
   });
@@ -237,7 +237,7 @@
       [[A, 'here', HI, 60], [B, 'there', V2, 87]].forEach(([n, k, c, y]) => {
         const v = num(r[k]), lo = num(r[k + '_lo']), hi = num(r[k + '_hi']), h = 21, my = y + h / 2;
         g.append('text').attr('class', 'n').style('fill', c).attr('x', ml - 12).attr('y', my).attr('dy', '.35em').attr('text-anchor', 'end').text(n);
-        g.append('rect').attr('x', ml).attr('y', y).attr('width', Math.max(2, x(v) - ml)).attr('height', h).attr('rx', 2).style('fill', c);
+        g.append('rect').attr('x', ml).attr('y', y).attr('width', Math.max(2, x(v) - ml)).attr('height', h).attr('rx', 2).style('fill', c === HI ? L : c);
         g.append('path').attr('d', `M${x(lo)},${my}H${x(hi)}M${x(lo)},${my - 5}v10M${x(hi)},${my - 5}v10`).style('stroke', 'var(--ground)').attr('stroke-width', 4).style('fill', 'none');
         g.append('path').attr('d', `M${x(lo)},${my}H${x(hi)}M${x(lo)},${my - 5}v10M${x(hi)},${my - 5}v10`).style('stroke', 'var(--ink)').attr('stroke-width', 1.5).style('fill', 'none');
         g.append('text').attr('class', 'v').attr('x', x(Math.max(v, hi)) + 11).attr('y', my).attr('dy', '.35em').text(un(r, v));
