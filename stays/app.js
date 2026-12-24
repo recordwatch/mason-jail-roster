@@ -220,18 +220,29 @@
   // ---------- head to head
   draw('vsRows', 'versus', () => [cur(), other()], (el, data) => {
     const d = data.filter((r) => r.jail === cur() && r.other === other()).sort((a, b) => num(a.order) - num(b.order)); if (!d.length) return;
-    const W0 = el.clientWidth, sm = W0 < 720, rh = sm ? 92 : 62, H = d.length * rh + 4, [W, svg] = base(el, H, 'Two jails on each measure, with likely ranges'); el.style.minHeight = H + 'px';
-    const VD = {real: 'Real gap', maybe: 'Probably real', noise: 'Could be chance'}, ml = sm ? 6 : width(svg, d.map((r) => r.measure), 'n') + 28, mr = sm ? 8 : 150, tip = tipper(el);
-    const un = (r, v) => f1(v) + (r.unit === '%' ? '%' : ' h');
+    const A = short(cur()), B = short(other()), V2 = 'var(--second)', rh = 128, H = d.length * rh, [W, svg] = base(el, H, `${A} and ${B} on each measure`), sm = W < 560, tip = tipper(el); el.style.minHeight = H + 'px';
+    const T = {median: 'Typical stay', out24: 'Out within a day', out72: 'Out within 3 days', in7: 'Still in after a week', in30: 'Still in after 30 days', dui: 'Bookings that are mainly a DUI', duimed: 'Typical stay for just a DUI'}, VD = {real: 'Really different', maybe: 'Probably different', noise: 'Too close to call'};
+    const ml = width(svg, [A, B], 'n') + 14, mr = 74, un = (r, v) => f1(v) + (r.unit === '%' ? '%' : ' h');
+    const say = (r) => {
+      if (r.verdict === 'noise') return 'Close enough that it could be luck.';
+      const m = r.key.split('|').pop(), x = num(r.here) - num(r.there), who = x > 0 ? A : B, g = Math.abs(x), n = g < 1 ? f1(g.toFixed(1)) : String(Math.round(g)), hrs = n + (n === '1' ? ' hour' : ' hours');
+      return m === 'median' ? `${who}'s typical stay is ${hrs} longer.` : m === 'duimed' ? `${who} holds a DUI ${hrs} longer.` : `${sm ? 'Per' : 'Out of every'} 100 bookings, ${who} has ${n} more${m === 'dui' ? '' : m === 'in7' || m === 'in30' ? ' still in' : ' already out'}.`;
+    };
     d.forEach((r, i) => {
-      const g = svg.append('g').attr('transform', `translate(0,${i * rh})`), mx = r.unit === '%' ? 100 : Math.max(num(r.here_hi), num(r.there_hi)) * 1.15, x = d3.scaleLinear([0, mx], [ml, W - mr]), cy = sm ? 58 : rh / 2;
-      g.append('line').attr('x1', 0).attr('x2', W).attr('y1', rh).attr('y2', rh).style('stroke', 'var(--grid)');
-      g.append('text').attr('class', 'n').attr('x', 0).attr('y', sm ? 22 : cy).attr('dy', sm ? 0 : '.35em').text(r.measure);
-      g.append('text').attr('class', 'vd ' + r.verdict).attr('x', W).attr('y', sm ? 82 : cy).attr('dy', sm ? 0 : '.35em').attr('text-anchor', 'end').text(VD[r.verdict]);
-      g.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--grid)').attr('stroke-width', 2);
-      const pt = [['here', HI, -8, num(r.here)], ['there', 'var(--quick)', 8, num(r.there)]];
-      pt.forEach(([k, c, dy, v]) => { g.append('line').attr('x1', x(num(r[k + '_lo']))).attr('x2', x(num(r[k + '_hi']))).attr('y1', cy + dy).attr('y2', cy + dy).style('stroke', c).attr('stroke-opacity', 0.55).attr('stroke-width', 5); g.append('circle').attr('cx', x(v)).attr('cy', cy + dy).attr('r', 5.5).style('fill', c); const e = x(num(r[k + '_hi'])) + 11, right = e + 56 > W - mr + (sm ? 0 : 20); g.append('text').attr('class', 'v').attr('x', right ? x(num(r[k + '_lo'])) - 9 : e).attr('text-anchor', right ? 'end' : 'start').attr('y', cy + dy).attr('dy', '.35em').text(un(r, v)); });
-      g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent').on('mousemove', (ev) => tip.show(ev, r.measure, [[HI, `${short(r.jail)}: ${un(r, r.here)}, likely ${un(r, r.here_lo)} to ${un(r, r.here_hi)}`], ['var(--quick)', `${short(r.other)}: ${un(r, r.there)}, likely ${un(r, r.there_lo)} to ${un(r, r.there_hi)}`]])).on('mouseleave', tip.hide);
+      const g = svg.append('g').attr('transform', `translate(0,${i * rh})`), mx = Math.max(num(r.here_hi), num(r.there_hi)), x = d3.scaleLinear([0, mx], [ml, W - mr]), m = r.key.split('|').pop();
+      if (i) g.append('line').attr('x1', 0).attr('x2', W).attr('y1', 0).attr('y2', 0).style('stroke', 'var(--line)');
+      g.append('text').attr('class', 'mt').attr('x', 0).attr('y', 26).text(T[m]);
+      g.append('text').attr('class', 'vd ' + r.verdict).attr('x', W).attr('y', 26).attr('text-anchor', 'end').text(VD[r.verdict]);
+      g.append('text').attr('x', 0).attr('y', 47).text(say(r));
+      [[A, 'here', HI, 60], [B, 'there', V2, 87]].forEach(([n, k, c, y]) => {
+        const v = num(r[k]), lo = num(r[k + '_lo']), hi = num(r[k + '_hi']), h = 21, my = y + h / 2;
+        g.append('text').attr('class', 'n').style('fill', c).attr('x', ml - 12).attr('y', my).attr('dy', '.35em').attr('text-anchor', 'end').text(n);
+        g.append('rect').attr('x', ml).attr('y', y).attr('width', Math.max(2, x(v) - ml)).attr('height', h).attr('rx', 2).style('fill', c);
+        g.append('path').attr('d', `M${x(lo)},${my}H${x(hi)}M${x(lo)},${my - 5}v10M${x(hi)},${my - 5}v10`).style('stroke', 'var(--ground)').attr('stroke-width', 4).style('fill', 'none');
+        g.append('path').attr('d', `M${x(lo)},${my}H${x(hi)}M${x(lo)},${my - 5}v10M${x(hi)},${my - 5}v10`).style('stroke', 'var(--ink)').attr('stroke-width', 1.5).style('fill', 'none');
+        g.append('text').attr('class', 'v').attr('x', x(Math.max(v, hi)) + 11).attr('y', my).attr('dy', '.35em').text(un(r, v));
+      });
+      g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent').on('mousemove', (ev) => tip.show(ev, T[m], [[HI, `${A}: ${un(r, r.here)}, likely ${un(r, r.here_lo)} to ${un(r, r.here_hi)}`], [V2, `${B}: ${un(r, r.there)}, likely ${un(r, r.there_lo)} to ${un(r, r.there_hi)}`]])).on('mouseleave', tip.hide);
     });
   });
 
@@ -246,21 +257,28 @@
   });
 
   // ---------- feeds
-  draw('heart', 'heartbeat', () => [cur()], (el, data) => {
-    const by = d3.group(data, (r) => r.jail), js = [...by.keys()].sort(), W0 = el.clientWidth, sm = W0 < 560, rh = sm ? 30 : 21, H = js.length * rh + 24, [W, svg] = base(el, H, 'New bookings by day and jail'); el.style.minHeight = H + 'px';
-    const ml = sm ? 0 : width(svg, js.map(short), 'n') + 12, T = (d) => new Date(d + 'T12:00'), x = d3.scaleTime([new Date(2026, 1, 5), new Date(2026, 11, 23)], [ml, W]), w = (W - ml) / 321, dy = sm ? 15 : 3, h = sm ? 12 : rh - 6;
+  draw('heart', 'heartbeat', () => [cur(), rows('trust').length], (el, data) => {
+    const by = d3.group(data, (r) => r.jail), js = [...by.keys()].sort(), tr = new Map(rows('trust').map((r) => [r.jail, r.calendar])), W0 = el.clientWidth, sm = W0 < 640, rh = sm ? 36 : 25, H = js.length * rh + 26, [W, svg] = base(el, H, 'Days each jail was tracked, by jail'); el.style.minHeight = H + 'px';
+    const ml = sm ? 0 : width(svg, js.map(short), 'n') + 12, mr = sm ? 0 : width(svg, [...tr.values()]) + 16, T = (d) => new Date(d + 'T00:00'), x = d3.scaleTime([new Date(2026, 1, 5), new Date(2026, 11, 23)], [ml, W - mr]), dy = sm ? 18 : 5, h = sm ? 12 : rh - 10, kind = (s) => (s === 'gap' ? 'gap' : 'on');
     svg.append('g').selectAll('text').data(d3.timeMonth.range(new Date(2026, 1, 1), new Date(2026, 11, 31), sm ? 2 : 1).slice(1)).join('text').attr('x', (d) => x(d)).attr('y', H - 5).text(d3.timeFormat('%b'));
-    const g = svg.append('g').selectAll('g').data(js).join('g').attr('transform', (j, i) => `translate(0,${i * rh})`).style('cursor', 'pointer').on('click', (ev, j) => { if (rows('jails').some((r) => r.jail === j)) pick(j); });
-    g.append('text').attr('class', (j) => (j === cur() ? 'n on' : 'n')).attr('x', sm ? 0 : ml - 12).attr('y', sm ? 11 : rh / 2).attr('dy', sm ? 0 : '.35em').attr('text-anchor', sm ? 'start' : 'end').text(short);
-    g.selectAll('rect').data((j) => by.get(j)).join('rect').attr('x', (r) => x(T(r.day)) - w / 2).attr('y', dy).attr('width', Math.max(0.8, w - 0.5)).attr('height', h).style('fill', (r) => (r.state === 'gap' ? HI : r.state === 'late' ? 'transparent' : r.state === 'quiet' ? 'var(--grid)' : 'var(--midlit)')).style('stroke', (r) => (r.state === 'late' ? HI : 'none')).attr('stroke-width', 0.7).attr('fill-opacity', (r) => (r.state === 'ok' ? 0.35 + 0.43 * num(r.vs_normal) : 1));
-    const tip = tipper(el), S = {gap: 'Feed went quiet, bookings lost', late: 'Feed went quiet, filled in later', quiet: 'None that day'}; g.selectAll('rect').on('mousemove', (ev, r) => tip.show(ev, r.jail, [d3.timeFormat('%b %-d')(T(r.day)), S[r.state] || fI(num(r.new_records)) + ' new bookings'])).on('mouseleave', tip.hide);
+    const tip = tipper(el), day = d3.timeFormat('%b %-d');
+    js.forEach((j, i) => {
+      const g = svg.append('g').attr('transform', `translate(0,${i * rh})`).style('cursor', 'pointer').on('click', () => { if (rows('jails').some((r) => r.jail === j)) pick(j); }), v = by.get(j), runs = [], c = tr.get(j) || '', miss = /^\d+ days missing|^Stops/.test(c);
+      v.forEach((r) => { const k = kind(r.state), l = runs[runs.length - 1]; if (l && l.k === k) l.to = r.day; else runs.push({k, from: r.day, to: r.day}); });
+      g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
+      g.append('text').attr('class', j === cur() ? 'n on' : 'n').attr('x', sm ? 0 : ml - 12).attr('y', sm ? 12 : rh / 2).attr('dy', sm ? 0 : '.35em').attr('text-anchor', sm ? 'start' : 'end').text(short(j));
+      g.append('text').attr('class', miss ? 'miss' : null).attr('x', W).attr('y', sm ? 12 : rh / 2).attr('dy', sm ? 0 : '.35em').attr('text-anchor', 'end').text(c);
+      g.selectAll('.run').data(runs).join('rect').attr('x', (r) => x(T(r.from))).attr('width', (r) => Math.max(2, x(d3.timeDay.offset(T(r.to), 1)) - x(T(r.from)))).attr('y', dy).attr('height', h).style('fill', (r) => (r.k === 'gap' ? 'var(--bad)' : Q))
+        .on('mousemove', (ev, r) => tip.show(ev, j, [r.k === 'gap' ? 'No bookings came in' : 'Tracking worked', r.from === r.to ? day(T(r.from)) : `${day(T(r.from))} to ${day(T(r.to))}`])).on('mouseleave', tip.hide);
+    });
   });
-  dash.draw('reportCard', (el) => {
+  dash.draw('trustBody', (tb) => { tb.replaceChildren(...rows('trust').slice().sort((a, b) => num(a.order) - num(b.order)).map((r) => { const tr = document.createElement('tr'); tr.className = 'pick' + (r.jail === cur() ? ' on' : ''); tr.dataset.key = r.jail; tr.onclick = () => { if (rows('jails').some((x) => x.jail === r.jail)) pick(r.jail); }; [['jail', r.jail], ['verdict', r.verdict], ['why', r.why]].forEach(([k, v]) => { const td = document.createElement('td'); td.textContent = v; if (k === 'verdict') td.className = 'lv lv-' + r.level; tr.appendChild(td); }); return tr; })); });
+  dash.draw('checkGrid', (el) => {
     const d = rows('checks'); el.replaceChildren(); if (!d.length) return;
-    const cks = [...new Set(d.map((r) => r.check))], by = new Map(d.map((r) => [r.jail + '|' + r.check, r])), t = document.createElement('table'), hr = document.createElement('tr'), th = document.createElement('thead'), tb = document.createElement('tbody'); t.className = 'marks';
+    const cks = [...new Set(d.map((r) => r.check))], by = new Map(d.map((r) => [r.jail + '|' + r.check, r])), t = document.createElement('table'), hr = document.createElement('tr'), th = document.createElement('thead'), tb = document.createElement('tbody'); t.className = 'yn';
     ['Jail', ...cks].forEach((h) => { const e = document.createElement('th'); e.textContent = h; hr.appendChild(e); }); th.appendChild(hr);
-    [...new Set(d.map((r) => r.jail))].sort().forEach((j) => { const tr = document.createElement('tr'); tr.className = 'pick' + (j === cur() ? ' on' : ''); tr.onclick = () => { if (rows('jails').some((r) => r.jail === j)) pick(j); }; const a = document.createElement('td'); a.textContent = j; tr.appendChild(a); cks.forEach((c) => { const td = document.createElement('td'), r = by.get(j + '|' + c); if (r) { const s = document.createElement('span'); s.className = 'mark ' + r.grade; s.setAttribute('role', 'img'); s.setAttribute('aria-label', ({pass: 'Fine', warn: 'Be careful', fail: 'Problem'})[r.grade] + ': ' + r.value); s.title = r.value + '. ' + r.note; td.appendChild(s); } tr.appendChild(td); }); tb.appendChild(tr); });
+    [...new Set(d.map((r) => r.jail))].sort().forEach((j) => { const tr = document.createElement('tr'); tr.className = 'pick' + (j === cur() ? ' on' : ''); tr.onclick = () => { if (rows('jails').some((r) => r.jail === j)) pick(j); }; const a = document.createElement('td'); a.textContent = j; tr.appendChild(a); cks.forEach((c) => { const td = document.createElement('td'), r = by.get(j + '|' + c); if (r) { td.textContent = r.answer; td.className = 'a-' + r.answer.toLowerCase().replace(' ', ''); } tr.appendChild(td); }); tb.appendChild(tr); });
     t.append(th, tb); el.appendChild(t);
   });
-  dash.draw('jailChecks', (el) => { el.replaceChildren(...rows('checks').filter((r) => r.jail === cur()).map((r) => { const d = document.createElement('div'); d.className = 'crow'; const s = document.createElement('span'); s.className = 'mark ' + r.grade; const t = document.createElement('div'), b = document.createElement('b'), v = document.createElement('span'), n = document.createElement('div'); b.textContent = r.check + ': '; v.textContent = r.value; n.className = 'muted'; n.textContent = r.note; t.append(b, v, n); d.append(s, t); return d; })); });
+  dash.draw('jailChecks', (el) => { el.replaceChildren(...rows('checks').filter((r) => r.jail === cur()).map((r) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), n = document.createElement('div'); d.className = 'crow'; b.textContent = r.check + ': '; s.textContent = r.answer; s.className = 'a-' + r.answer.toLowerCase().replace(' ', ''); n.className = 'muted'; n.textContent = r.note; d.append(b, s, n); return d; })); });
 })();

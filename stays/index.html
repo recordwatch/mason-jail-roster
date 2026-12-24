@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="/stays/fonts.css">
 <style>
 #dash-root{--dash-gutter:0}
-.wj{--ground:#1a2228;--raised:#1e272e;--line:#35434b;--grid:#28343b;--ink:#f1f1e8;--soft:#aab9b3;--quick:#78bbac;--mid:#4a7955;--midlit:#67a075;--long:#f4dc94;--hi:#f4dc94;--bad:var(--hi);
---color-bg:var(--ground);--color-panel:var(--ground);--color-fg:var(--ink);--color-fg-muted:var(--soft);--color-border-line:var(--line);--cds-text-secondary:var(--soft);--cds-chart-grid:var(--grid);--cds-chart-axis:var(--line);--cds-surface-popover:#074449;--cds-border:#599b8d;
+.wj{--ground:#0e1520;--raised:#17212f;--line:#2f3d52;--grid:#1f2a3a;--ink:#f4efe3;--soft:#b0b7c1;--quick:#30a884;--mid:#8169b0;--midlit:#a18ad0;--long:#e3ad4c;--hi:#e3ad4c;--second:#30b08a;--bad:#d9546f;--copper:#dd8b52;
+--color-bg:var(--ground);--color-panel:var(--ground);--color-fg:var(--ink);--color-fg-muted:var(--soft);--color-border-line:var(--line);--cds-text-secondary:var(--soft);--cds-chart-grid:var(--grid);--cds-chart-axis:var(--line);--cds-surface-popover:#223047;--cds-border:#4a5d7a;
 --disp:'Times New Roman',Times,'WJ Serif',Tinos,serif;
 color-scheme:dark;background:var(--ground);color:var(--ink);font-family:'WJ Text',Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;padding:clamp(20px,4vw,56px);display:grid;gap:clamp(48px,6vw,80px)}
 .wj *{box-sizing:border-box}
@@ -57,7 +57,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:'WJ Text
 .wj .mark{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;font-size:13px;font-weight:700;line-height:1;border-radius:3px;vertical-align:middle}
 .wj .mark.pass::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mid)}
 .wj .mark.warn{border:1.5px solid var(--soft);color:var(--ink)}.wj .mark.warn::before{content:'!'}
-.wj .mark.fail{background:var(--bad);color:#1a2228}.wj .mark.fail::before{content:'\00d7';font-size:17px}
+.wj .mark.fail{background:var(--bad);color:#0e1520}.wj .mark.fail::before{content:'\00d7';font-size:17px}
 .wj .checks{display:grid;gap:14px}
 .wj .crow{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}.wj .crow b{font-weight:600}
 .wj .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:4px;box-shadow:0 8px 24px rgb(0 0 0/.35);padding:8px 11px;font-size:13px;line-height:1.5;white-space:nowrap;z-index:2}
@@ -100,11 +100,11 @@ html:has(.wj){scroll-behavior:auto}
 .wj #cmpTable th{cursor:pointer}.wj #cmpTable th:hover{color:var(--ink)}.wj th[aria-sort=descending]::after{content:' \2193'}.wj th[aria-sort=ascending]::after{content:' \2191'}
 .wj h3{margin-top:0}.wj #whatif h3,.wj #feeds h3{margin-top:26px}
 @media (max-width:860px){.wj .oddsgrid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.wj table{font-size:14px}.wj th,.wj td{padding-inline:7px}.wj td:first-child{white-space:normal}.wj .marks td:first-child,.wj #cmpTable td:first-child{white-space:nowrap}.wj .day{min-width:0;flex-basis:100%}.wj .top{flex-wrap:nowrap;gap:16px}.wj .top .dash-select{max-width:44vw}}
-.wj #whatif,.wj #versus{--ground:#06363b;--raised:#074449;--line:#1f5e63;--grid:#0f4a4f;--mid:#5a9068}.wj .band{--ground:#12341f;--raised:#1b3e28;--line:#345c42;--grid:#1f452d;--mid:#578c63;--soft:#b3c4b6;background:var(--ground);box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);padding-block:clamp(36px,5vw,68px)}
+@media (max-width:640px){.wj .trust thead{display:none}.wj .trust tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--grid);padding:11px 0}.wj .trust td{border:0;padding:0!important}.wj .trust td:last-child{grid-column:1/-1;padding-top:4px!important}}@media (max-width:520px){.wj table{font-size:14px}.wj th,.wj td{padding-inline:7px}.wj td:first-child{white-space:normal}.wj .marks td:first-child,.wj #cmpTable td:first-child{white-space:nowrap}.wj .day{min-width:0;flex-basis:100%}.wj .top{flex-wrap:nowrap;gap:16px}.wj .top .dash-select{max-width:44vw}}
+.wj .band{--ground:#0a372c;--raised:#0f4638;--line:#2a6553;--grid:#14493b;--quick:#45c39d;--mid:#9a83cb;--soft:#b9cbc3;background:var(--ground);box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);padding-block:clamp(36px,5vw,68px)}.wj #whatif{--ground:#3b1222;--raised:#4a1a2c;--line:#6e3047;--grid:#4e1d30;--mid:#a68fd6;--soft:#d3bcc3}
 .wj .top{z-index:30;box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);border-bottom:0;margin-bottom:calc(-1*clamp(48px,6vw,80px))}
-.wj th{border-bottom-color:var(--line)}.wj .ln.s{border-color:var(--quick)}.wj .dash-select.s{color:var(--quick);border-color:var(--quick)}.wj svg text.on{font-weight:750}
-body{margin:0;background:#1a2228}.wj .top .home{color:var(--ink);font-family:var(--disp);letter-spacing:-.2px;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:var(--hi)}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
+.wj th{border-bottom-color:var(--line)}.wj .ln.s{border-color:var(--quick)}.wj .dash-select.s{color:var(--second);border-color:var(--second)}.wj svg text.mt{fill:var(--ink);font-size:17px;font-weight:650}.wj svg text.miss{fill:var(--bad);font-weight:600}.wj .trust td{white-space:normal;text-align:left;vertical-align:top;padding-block:11px}.wj .trust th{text-align:left}.wj .trust td:first-child{white-space:nowrap}.wj .trust td:last-child{color:var(--soft);max-width:none}.wj td.lv{white-space:nowrap!important;font-weight:650}.wj td.lv::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:currentColor}.wj td.lv-big{color:var(--bad)}.wj td.lv-small{color:var(--copper)}.wj td.lv-good{color:var(--second)}.wj td.lv-big::before{border-radius:1px}.wj td.lv-small::before{background:none;border:2.5px solid currentColor}.wj .yn th:not(:first-child),.wj .yn td:not(:first-child){text-align:center}.wj .yn th{min-width:6.5rem}.wj .a-yes{color:var(--soft)}.wj .a-partly{color:var(--copper);font-weight:600}.wj .a-no{color:var(--bad);font-weight:700}.wj .a-notsure{color:var(--ink)}.wj .crow{display:block}.wj .card,.wj .sec{grid-template-columns:minmax(0,1fr)}.wj details{min-width:0}.wj .a-notneeded{color:var(--soft)}.wj details.more{border-top:0;padding-top:10px}.wj details.more summary{font-family:inherit;letter-spacing:0;font-size:16px;font-weight:650;color:var(--hi)}.wj details.more>*:not(summary){margin-top:14px}.wj svg text.on{font-weight:750}
+body{margin:0;background:#0e1520}.wj .top .home{color:var(--ink);font-family:var(--disp);letter-spacing:-.2px;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:var(--hi)}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -240,13 +240,12 @@ body{margin:0;background:#1a2228}.wj .top .home{color:var(--ink);font-family:var
     </div>
   </section>
 
-  <section class="card band" id="versus" data-embeddable>
+  <section class="card rule" id="versus" data-embeddable>
     <h2>Head to head</h2>
     <div class="pickrow"><select class="dash-select" data-draw="jailPick" aria-label="First jail" data-source="jails"></select><span class="vs">against</span><select class="dash-select s" data-draw="vsPick" aria-label="Second jail" data-source="versus"></select></div>
-    <div data-vs="ok"><p><b data-draw="v" data-source="tally" data-field="real" data-row="0">—</b> of <b data-draw="v" data-source="tally" data-field="all" data-row="0">—</b> gaps are bigger than chance would explain.</p>
-    <div class="legend"><span><i class="k dot h"></i>First jail</span><span><i class="k dot q"></i>Second jail</span><span><i class="ln r"></i>Likely range</span></div>
-    <div class="chart" data-draw="vsRows" data-source="versus" style="min-height:420px"></div>
-    <p class="muted">Real means the gap held up in 99% of 2,000 random redraws of the bookings, and probably real means 95%. <span data-vsclock hidden>One of these jails has no booking times, so both are timed from midnight here and read longer than elsewhere on the page.</span> <span data-vsmason hidden>Mason only counts finished stays, so its long stays read a little low.</span></p></div>
+    <div data-vs="ok"><p>These two are really different on <b data-draw="v" data-source="tally" data-field="real" data-row="0">—</b> of <b data-draw="v" data-source="tally" data-field="all" data-row="0">—</b> things.</p>
+    <div class="chart" data-draw="vsRows" data-source="versus" style="min-height:896px"></div>
+    <p class="muted">Typical means the middle one: half of stays were shorter and half were longer. The thin white line on each bar is the likely range. Really different means the gap held up in 99% of 2,000 random redraws of the bookings, and probably different means 95%. <span data-vsclock hidden>One of these jails has no booking times, so both are timed from midnight here and read longer than elsewhere on the page.</span> <span data-vsmason hidden>Mason only counts finished stays, so its long stays read a little low.</span></p></div>
     <p data-vs="few" hidden>One of these has too few bookings to compare, or they are the same jail.</p>
   </section>
 
@@ -259,16 +258,20 @@ body{margin:0;background:#1a2228}.wj .top .home{color:var(--ink);font-family:var
     </table></div>
   </section>
 
-  <section class="card band" id="feeds" data-embeddable>
-    <h2>How far to trust each feed</h2>
-    <p class="muted">This is about the data, not the jails. Each square is a day, brighter when more new bookings came in than usual.</p>
-    <div class="legend"><span><i class="k m"></i>New bookings came in</span><span><i class="k e"></i>None, normal for a small jail</span><span><i class="k b"></i>Feed went quiet, bookings lost</span><span><i class="k bo"></i>Feed went quiet, filled in later</span></div>
-    <div class="chart" data-draw="heart" data-source="heartbeat" style="min-height:460px"></div>
-    <h3>What each feed gets right and wrong</h3>
-    <div class="legend"><span><i class="mark pass"></i> fine</span><span><i class="mark warn"></i> be careful</span><span><i class="mark fail"></i> problem</span></div>
-    <div class="tw chart" data-draw="reportCard" data-source="checks" style="min-height:200px"></div>
-    <h3 data-has="jail">Notes on <span data-draw="jn" data-source="jails" data-field="jail">—</span></h3>
-    <div class="checks" data-draw="jailChecks" data-source="checks"></div>
+  <section class="card rule" id="feeds" data-embeddable>
+    <h2>Can you trust these numbers?</h2>
+    <p class="muted">This is about the records each jail puts out and how well they were tracked. It says nothing about the jail itself.</p>
+    <div class="tw"><table class="trust" data-source="trust" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="verdict">Its numbers</th><th data-field="why">Why</th></tr></thead><tbody data-draw="trustBody"></tbody></table></div>
+    <p class="muted">Most jails have only been tracked since September or October, so stays of several months cannot be fully measured there yet.</p>
+    <h3>Days the tracking was working</h3>
+    <div class="legend"><span><i class="k q"></i>Working</span><span><i class="k b"></i>Nothing came in, bookings missing</span><span>Blank: not tracked yet</span></div>
+    <div class="chart" data-draw="heart" data-source="heartbeat trust" style="min-height:550px"></div>
+    <details class="more"><summary>Show every check</summary>
+      <p class="muted">Yes is always the good answer.</p>
+      <div class="tw chart" data-draw="checkGrid" data-source="checks" style="min-height:200px"></div>
+      <h3>The checks for <span data-draw="jn" data-source="jails" data-field="jail">—</span></h3>
+      <div class="checks" data-draw="jailChecks" data-source="checks"></div>
+    </details>
   </section>
 
   <details id="method">
@@ -290,7 +293,7 @@ body{margin:0;background:#1a2228}.wj .top .home{color:var(--ink);font-family:var
   </details>
 </div>
 </div>
-<noscript><p style="color:#f1f1e8;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
+<noscript><p style="color:#f4efe3;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
 <script src="/stays/d3.min.js"></script>
 <script src="/stays/dash.js"></script>
 <script src="/stays/app.js"></script>
