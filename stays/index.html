@@ -192,7 +192,7 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
     <div class="play"><button id="playBtn" class="go"><span data-play="off">Play</span><span data-play="on" hidden>Pause</span></button><input type="range" id="rDay" min="0" max="70" step="1" value="0" aria-label="Day"><span class="day"><b data-draw="rday" data-source="replay">—</b></span></div>
     <div class="legend"><span><i class="k q"></i>In under 3 days so far</span><span><i class="k m"></i>3 to 30 days</span><span><i class="k l"></i>Over 30 days</span><span><i class="k e"></i>Empty compared with its fullest day</span></div>
     <div class="chart" data-draw="blocks" data-source="replay" style="min-height:420px"></div>
-    <p class="muted">Clallam and Thurston go dark in early November because their scrapers were down, and Nisqually after Dec 11 because its data stops. King DAJD only shows people booked since July 15. Mason's daily roster is not in this data.</p>
+    <p class="muted">Thurston goes blank in early November because the county moved its roster to a new web address and the scraper had to catch up. Nisqually goes blank after Dec 11, when the scraper could no longer connect to its site. King DAJD only shows people booked since July 15, because tracking began in September and could look back about 60 days. Mason's daily roster is not in this data.</p>
   </section>
 
   <section class="sec rule" id="jail">
@@ -280,7 +280,7 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
     <ul>
       <li>Source: wa-jails.db, built Dec 22, 2026 from every county monitor, plus Mason's own tables. Each King County feed (DAJD, SCORE, Kent, Kirkland, Issaquah) is its own jail. Wahkiakum has too few bookings for stay numbers.</li>
       <li>Stays count bookings made after each scraper started, with at least 30 days to see what happened (booked by Nov 22, or Nov 11 for Nisqually). People already in jail at the start are left out, since only the long holds were caught. Stays still open count up to Dec 22, or Dec 11 for Nisqually.</li>
-      <li>Bookings from days when a scraper was down are left out: Clallam Oct 31 to Nov 10, Thurston Oct 31 to Nov 6, and Kitsap before Apr 28.</li>
+      <li>Bookings from days when a scraper was down are left out: Thurston Oct 31 to Nov 6, and Kitsap before Apr 28. Clallam was down Oct 31 to Nov 10 too, but its county keeps released people listed, so those bookings were filled in afterward and count here.</li>
       <li>King DAJD publishes its times in UTC, and they are converted to Pacific here. Its feed only holds people booked since July 15.</li>
       <li>Pierce releases before Sep 21 were timed by the scraper and ran about 49 hours late. That much is taken off each one.</li>
       <li>Mason releases have no booking number, so they are linked to bookings by name, and only finished stays are counted. Its charges come from the text on each booking and use Mason's own broad types.</li>

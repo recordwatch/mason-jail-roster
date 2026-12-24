@@ -94,11 +94,11 @@
   dash.draw('v', (el) => put(el, 'tally', () => true));
   dash.draw('jn', (el) => put(el, 'jails', (r) => r.jail === cur(), 'jail=' + esc(cur())));
   dash.draw('k', (el) => put(el, 'jails', (r) => r.jail === cur(), 'jail=' + esc(cur())));
-  dash.draw('o', (el) => { const r = rows('odds')[at()]; put(el, 'odds', (x) => x === r, r ? 'hours=' + r.hours : ''); });
+  dash.draw('o', (el) => { const r = rows('odds')[at()]; put(el, 'odds', (x, i) => i === at(), r ? 'hours=' + r.hours : ''); });
   dash.draw('w', (el) => { const k = wkey(el.dataset.scope === 'all' ? 'All jails' : cur()); put(el, 'whatif', (r) => r.key === k, 'key=' + esc(k)); });
   dash.draw('wl', (el) => { const r = rule(); el.textContent = el.dataset.w === 'court' ? (COURT[r.c] ? COURT[r.c] + (COURT[r.c] === 1 ? ' day' : ' days') : 'no limit') : (BAIL[r.b] ? '$' + fI(BAIL[r.b]) + ' or less' : 'off'); });
   dash.draw('rday', (el) => { const d = days()[day]; el.textContent = d ? d3.timeFormat('%a, %b %-d')(new Date(d + 'T12:00')) + ({'2026-10-31': ', Halloween', '2026-11-26': ', Thanksgiving'}[d] || '') : '—'; });
-  dash.draw('tw', (el) => { const r = rows('twins').find((x) => x.jail === cur() && num(x.rank) === 1); put(el, 'twins', (x) => x === r, r ? 'key=' + esc(r.key) : ''); });
+  dash.draw('tw', (el) => { const r = rows('twins').find((x) => x.jail === cur() && num(x.rank) === 1); put(el, 'twins', (x) => r && x.key === r.key, r ? 'key=' + esc(r.key) : ''); });
   dash.draw('jailPick', (sel) => { sel.replaceChildren(...rows('jails').map((r) => r.jail).sort().map((n) => new Option(n))); if (cur()) sel.value = cur(); sel.onchange = () => pick(sel.value); });
   dash.draw('vsPick', (sel) => { sel.replaceChildren(...[...new Set(rows('versus').map((r) => r.jail))].filter((j) => j !== cur()).sort().map((n) => new Option(n))); sel.value = other(); sel.onchange = () => dash.setParams({vs: sel.value}); });
   const charges = (key, first) => (sel) => { sel.replaceChildren(new Option(first, ''), ...[...new Set(rows('bookings').map((r) => r.charge))].filter((c) => c !== 'Not listed').sort().map((n) => new Option(n))); sel.value = P()[key] ?? ''; sel.onchange = () => dash.setParams({[key]: sel.value || null}); };
