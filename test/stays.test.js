@@ -1,0 +1,24 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import express from 'express';
+import { createStaysRouter } from '../routes/stays.js';
+
+test('stays page and its data are served, with no names or dates in the data', async () => {
+  const app = express();
+  app.use(createStaysRouter());
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const page = await fetch(`${base}/stays`);
+    const html = await page.text();
+    assert.equal(page.status, 200);
+    assert.match(html, /Washington Jail Stays/);
+    assert.match(html, /googletagmanager/);
+    for (const m of html.matchAll(/(?:src|href)="(\/stays\/[^"]+)"/g)) assert.equal((await fetch(base + m[1])).status, 200, m[1]);
+    const data = await (await fetch(`${base}/stays/data.json`)).json();
+    assert.deepEqual(Object.keys(data.bookings).sort(), ['block', 'charge', 'cls', 'court', 'day', 'hours', 'jail']);
+    for (const set of Object.values(data)) for (const col of Object.keys(set)) assert.ok(!/name|booking_key|person|dob/i.test(col), col);
+  } finally {
+    server.close();
+  }
+});
