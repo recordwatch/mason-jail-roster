@@ -8,6 +8,20 @@ import { archiveRawPdf } from './pdf-archive.js';
 // Lines in the release PDF that belong to the report, not to a release.
 const RELEASE_PDF_BOILERPLATE = /^(Total Bail Payment|Report Includes|Mason County Emergency Communications|Bail and Release Information|Date\/Time Out)/i;
 
+// A name suffix (Jr, Sr, II, III, IV) sits right before the release type in the
+// PDF, so it gets glued onto it. Old format: "SMITH, JOHN D. JR" + "RPR" reads
+// "...JRRPR" (that is the JR suffix plus RPR, not a "Jail Release Record" code).
+// New format: "...JrAdult, Released to Own Custody". Both used to be stored with
+// the suffix inside the release type and missing from the name, so the release
+// could not be matched to its booking by name.
+const NAME_SUFFIX_OLD = /^(.+?)[\s.]+(JR|SR|IV|III|II)\.?\s*(R[A-Z]{2,3}|BM)$/;
+
+// The roster writes initials without a period ("DOE, JANE A"), so the period
+// before a suffix goes too: "SMITH, JOHN D. JR" -> "SMITH, JOHN D JR".
+function joinNameSuffix(head, suffix) {
+  return head.replace(/[.\s]+$/, '') + ' ' + suffix.toUpperCase();
+}
+
 // Turns the release PDF's text into a Map of name -> release details.
 // Kept separate from the fetch so it can be tested on plain text.
 function parseReleaseStatsText(text) {
@@ -65,12 +79,29 @@ function parseReleaseStatsText(text) {
       // New format: split at the capital→lowercase transition.
       cleanName   = nameAndType.slice(0, releaseTypeStart).replace(/[.\s]+$/, '').trim();
       releaseType = nameAndType.slice(releaseTypeStart).trim();
+      // "Jr"/"Sr" is itself capital→lowercase, so it starts the "type" ("JrAdult, ...").
+      const sfx = releaseType.match(/^(Jr|Sr)(?=[A-Z][a-z])/);
+      if (sfx) {
+        cleanName   = joinNameSuffix(cleanName, sfx[1]);
+        releaseType = releaseType.slice(sfx[1].length);
+      } else if (/(?:^|[\s.])(?:IV|III|II)$/.test(cleanName)) {
+        // II/III/IV are all caps, so they stay on the name already; just drop
+        // the period before them.
+        cleanName = cleanName.replace(/[.\s]+(IV|III|II)$/, ' $1');
+      }
     } else {
-      // Old format: 2-5 uppercase code at the end of the name+type portion.
-      const oldCode = nameAndType.match(/^(.+?)\s*([A-Z]{2,5})$/);
-      if (!oldCode) continue;
-      cleanName   = oldCode[1].trim().replace(/\.\s*$/, '');
-      releaseType = oldCode[2];
+      const suffixed = nameAndType.match(NAME_SUFFIX_OLD);
+      if (suffixed) {
+        // Old format with a name suffix: JR/SR/II/III/IV + the real code.
+        cleanName   = joinNameSuffix(suffixed[1], suffixed[2]);
+        releaseType = suffixed[3];
+      } else {
+        // Old format: 2-5 uppercase code at the end of the name+type portion.
+        const oldCode = nameAndType.match(/^(.+?)\s*([A-Z]{2,5})$/);
+        if (!oldCode) continue;
+        cleanName   = oldCode[1].trim().replace(/\.\s*$/, '');
+        releaseType = oldCode[2];
+      }
     }
 
     if (!cleanName) continue;
@@ -236,12 +267,11 @@ function formatReleased(b, stats, isPending = false) {
   };
 }
 
-// Mason's release-stats PDF tags some releases with a record-source prefix
-// glued onto the same reason code used everywhere else — JRR (Jail Release
-// Record), SRR (Sheriff Release Record), IIR (a third report section) — so
-// e.g. JRRCB and IIRBM are the exact same release reason as RCB and RBM,
-// just logged from a different section. Strip the prefix and resolve back
-// to the plain code so one release reason isn't split three ways in stats.
+// Releases stored before 2026-12-27 can carry codes like JRRCB, SRRPR or IIRBM.
+// These are not "Jail Release Record" / "Sheriff Release Record" codes: they are
+// the person's name suffix (JR, SR, II) glued onto the real code (RCB, RPR, RBM)
+// by the old PDF parser. The parser now keeps the suffix on the name. This still
+// strips the prefix so those older rows count under the plain code in stats.
 function resolveReleaseTypeCode(code) {
   if (!code) return code;
   const upper = code.toUpperCase().trim();

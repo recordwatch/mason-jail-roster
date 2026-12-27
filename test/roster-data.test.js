@@ -273,3 +273,62 @@ test('release match: same time as booking is allowed; unknown book date accepts 
   assert.ok(usableReleaseInfo(info('2026-12-10T14:30:00'), undefined));
   assert.equal(usableReleaseInfo(undefined, '2026-12-09T08:00:00'), null);
 });
+
+// ── Name suffixes (Jr, Sr, II, III, IV) must stay on the name, not the release type ──
+
+const one = (line) => parseReleaseStatsText(`${HEADER}\n${line}\nTotal Bail Payment:  $0.00`);
+const only = (m) => { assert.equal(m.size, 1, [...m.keys()].join(' | ')); return [...m.entries()][0]; };
+
+test('release PDF, old format: JR/SR/II/III/IV before the code stay on the name', () => {
+  const cases = [
+    ['SMITH, JOHN D. JRRPR', 'SMITH, JOHN D JR', 'RPR'],
+    ['SMITH, JOHN D.JRRPR', 'SMITH, JOHN D JR', 'RPR'],
+    ['LEE, KIM SRRCB', 'LEE, KIM SR', 'RCB'],
+    ['DOE, ALEX Q. IIRCC', 'DOE, ALEX Q II', 'RCC'],
+    ['DOE, ALEX Q.IIIRBM', 'DOE, ALEX Q III', 'RBM'],
+    ['ROE, SAM T. IVRPR', 'ROE, SAM T IV', 'RPR'],
+    ['SMITH, JOHN D. JR.RPR', 'SMITH, JOHN D JR', 'RPR'],
+  ];
+  for (const [text, name, type] of cases) {
+    const [k, v] = only(one(`12/12/26 08:00:00${text}1 d 2 h 3 m$0.00`));
+    assert.equal(k, name, text);
+    assert.equal(v.releaseType, type, text);
+  }
+});
+
+test('release PDF, new format: Jr/Sr stay on the name, II/III/IV too', () => {
+  const type = 'Adult, Released to Own Custody';
+  const cases = [
+    ['SMITH, JOHN D. Jr', 'SMITH, JOHN D JR'],
+    ['LEE, KIM Sr', 'LEE, KIM SR'],
+    ['DOE, ALEX Q. II', 'DOE, ALEX Q II'],
+    ['DOE, ALEX Q. III', 'DOE, ALEX Q III'],
+    ['ROE, SAM T. IV', 'ROE, SAM T IV'],
+  ];
+  for (const [nm, name] of cases) {
+    const [k, v] = only(one(`12/12/26 08:00:00${nm}${type} 1 d 2 h 3 m$0.00`));
+    assert.equal(k, name, nm);
+    assert.equal(v.releaseType, type, nm);
+  }
+});
+
+test('release PDF: names without a suffix are unchanged in both formats', () => {
+  const [k1, v1] = only(one('12/12/26 08:00:00BARNACASCEL, LEON D.RNF3 d 3 h 27 m$0.00'));
+  assert.equal(k1, 'BARNACASCEL, LEON D'); assert.equal(v1.releaseType, 'RNF');
+  const [k2, v2] = only(one('12/12/26 08:00:00BENTLEY, JONATHAN T.Adult, Released to Own Custody 1 d 2 h 14 m$0.00'));
+  assert.equal(k2, 'BENTLEY, JONATHAN T'); assert.equal(v2.releaseType, 'Adult, Released to Own Custody');
+});
+
+test('release PDF: a suffix with no recognizable code after it is not guessed at', () => {
+  // "JR" followed by something that is not an R-code: falls back to the old parse.
+  const [k, v] = only(one('12/12/26 08:00:00SMITH, JOHN D. JRXYZ1 d 2 h 3 m$0.00'));
+  assert.equal(k, 'SMITH, JOHN D');
+  assert.equal(v.releaseType, 'JRXYZ');
+});
+
+test('release PDF: a suffixed release matches its booking by name', async () => {
+  const { formatReleased } = await import('../roster-data.js');
+  const m = one('12/12/26 08:00:00SMITH, JOHN D. JRRPR1 d 2 h 3 m$0.00');
+  const r = formatReleased({ name: 'SMITH, JOHN D JR', bookDate: '2026-12-11T06:00:00', charges: ['THEFT'] }, m);
+  assert.match(r.text, /Released: 2026-12-12T08:00:00/);
+});
