@@ -12,7 +12,7 @@ test('stays page and its data are served, with no names or dates in the data', a
     const page = await fetch(`${base}/stays`);
     const html = await page.text();
     assert.equal(page.status, 200);
-    assert.match(html, /Washington Jail Stays/);
+    assert.match(html, /Washington Jail Statistics/);
     assert.match(html, /googletagmanager/);
     for (const m of html.matchAll(/(?:src|href)="(\/stays\/[^"]+)"/g)) assert.equal((await fetch(base + m[1])).status, 200, m[1]);
     const data = await (await fetch(`${base}/stays/data.json`)).json();

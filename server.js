@@ -302,7 +302,7 @@ ${HUB_MAP_CSS}
       dateRight: `<span class="live"><span class="live-dot" aria-hidden="true"></span>${checkLine}</span>`,
       title: 'Washington Jail Data',
       titleHref: '/api/status',
-      nav: [{ href: '#counties', label: 'Counties' }, { href: '/stays', label: 'Jail stays' }, { href: '/contact', label: 'Contact' }],
+      nav: [{ href: '#counties', label: 'Counties' }, { href: '/stays', label: 'Jail statistics' }, { href: '/contact', label: 'Contact' }],
     })}
     <main>
       <section class="lede" aria-labelledby="lede-title">

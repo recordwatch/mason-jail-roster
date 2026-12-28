@@ -1,2 +1,6 @@
 @font-face{font-family:'WJ Text';src:url('/stays/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'WJ Serif';src:url('/stays/sourceserif.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'WJ Head';src:url('/stays/barlowcond.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'WJ Body';src:url('/stays/lato400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'WJ Body';src:url('/stays/lato700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'WJ Body';src:url('/stays/lato900.woff2') format('woff2');font-weight:900;font-display:swap}

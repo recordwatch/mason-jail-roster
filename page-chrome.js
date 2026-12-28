@@ -27,9 +27,10 @@ export const BASE_CSS = `
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
     .masthead { margin-top: 10px; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); padding: 12px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
     .masthead .title { font-weight: 700; font-size: 50px; line-height: 1.1; color: var(--ink); text-decoration: none; }
-    .masthead nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-left: -10px; }
-    .masthead nav a { padding: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
-    .masthead nav a[aria-current="page"] { color: var(--gold); }
+    .masthead nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .masthead nav a { padding: 8px 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--rule-strong); border-radius: 4px; }
+    .masthead nav a:hover { border-color: var(--ink); }
+    .masthead nav a[aria-current="page"] { color: var(--gold); border-color: var(--gold); }
     .theme-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--rule-strong); border-radius: 50%; color: var(--ink); cursor: pointer; margin-left: 6px; }
     .theme-toggle:hover { border-color: var(--ink); }
     .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

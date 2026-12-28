@@ -36,7 +36,7 @@
   let timer, last = innerWidth;
   addEventListener('resize', () => { if (innerWidth === last) return; last = innerWidth; clearTimeout(timer); timer = setTimeout(run, 120); });
   addEventListener('DOMContentLoaded', () => {
-    Promise.all([fetch('/stays/data.json?v=20261227').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), document.fonts.load('400 13px "WJ Text"')]).then(([d]) => {
+    Promise.all([fetch('/stays/data.json?v=20261228').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), document.fonts.load('400 13px "WJ Text"')]).then(([d]) => {
       for (const k in d) sets[k] = unpack(d[k]);
       if (params.jail && !sets.jails.some((r) => r.jail === params.jail)) delete params.jail;
       ready = true; run();
