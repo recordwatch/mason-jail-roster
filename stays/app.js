@@ -4,8 +4,11 @@
   const Q = 'var(--quick)', HI = 'var(--hi)', M = 'var(--mid)', L = 'var(--long)';
   const all = (s) => document.querySelectorAll('.wj ' + s);
   const esc = (s) => String(s).replace(/[%&=]/g, encodeURIComponent);
-  const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data : []; };
   const P = () => dash.params();
+  // the DOC switch: tables with a view column hold both versions, and the stays file marks each DOC booking
+  const view = () => (P().doc === 'out' ? 'nodoc' : 'all');
+  const seen = (d) => { const v = view(); if (!d.length) return d; if (d[0].view) return d.filter((r) => r.view === v); return v === 'nodoc' && 'cls2' in d[0] ? d.filter((r) => num(r.doc) !== 1).map((r) => ({...r, cls: r.cls2})) : d; };
+  const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data ? seen(d.data) : []; };
   const cur = () => P().jail || (rows('jails').some((r) => r.jail === 'Pierce') ? 'Pierce' : (rows('jails')[0] || {}).jail);
   const other = () => { const o = P().vs, c = cur(); if (o && o !== c) return o; return c === 'King · SCORE' ? 'Pierce' : 'King · SCORE'; };
   const short = (j) => String(j).replace('King · ', '').replace(' (county jail)', '');
@@ -15,9 +18,9 @@
   const draw = (name, id, deps, fn) => dash.draw(name, (el) => {
     const d = dash.data(id);
     if (d.status !== 'ok') { el._k = null; el.replaceChildren(); if (d.status === 'error') { const m = document.createElement('div'); m.className = 'fail-msg'; m.textContent = 'Failed to load'; el.appendChild(m); } return; }
-    const k = JSON.stringify([el.clientWidth, d.data.length, ...deps(el)]);
+    const k = JSON.stringify([el.clientWidth, d.data.length, view(), ...deps(el)]);
     if (el._k === k && el.firstChild) return;
-    el._k = k; el.replaceChildren(); fn(el, d.data);
+    el._k = k; el.replaceChildren(); fn(el, seen(d.data));
   });
   const base = (el, H, label) => { const W = el.clientWidth || 600; return [W, d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label)]; };
   const tipper = (el) => {
@@ -37,12 +40,12 @@
 
   // ---------- worked-out numbers
   dash.calc('span', {title: 'Range across jails', description: 'Number of jails with stay numbers, how many see most bookings out within 72 hours, and the lowest and highest share of jail time used by the longest 10% of stays.', inputs: ['jails'],
-    fn: (jails) => [{jails: jails.length, most: jails.filter((j) => Number(j.pct_72h) > 50).length, top10_lo: d3.min(jails, (j) => Number(j.top10_beddays_pct)), top10_hi: d3.max(jails, (j) => Number(j.top10_beddays_pct))}]});
-  dash.calc('total', {title: 'Number of stays', description: 'Rows in the stays file.', inputs: ['bookings'], fn: (bookings) => [{stays: bookings.length}]});
+    fn: (every) => { const v = dash.params().doc === 'out' ? 'nodoc' : 'all', jails = every.filter((j) => j.view === v); return [{jails: jails.length, most: jails.filter((j) => Number(j.pct_72h) > 50).length, top10_lo: d3.min(jails, (j) => Number(j.top10_beddays_pct)), top10_hi: d3.max(jails, (j) => Number(j.top10_beddays_pct))}]; }});
+  dash.calc('total', {title: 'Number of stays', description: 'Rows in the stays file, without DOC holds when they are switched off.', inputs: ['bookings'], fn: (bookings) => [{stays: dash.params().doc === 'out' ? bookings.filter((b) => Number(b.doc) !== 1).length : bookings.length}]});
   dash.calc('odds', {title: 'Odds of still being in', description: 'Share of matching past bookings still in after each length of time, with a 95% range (Wilson), and the same share for every booking in the same place.', inputs: ['bookings'],
     fn: (bookings) => {
       const p = dash.params(), jail = p.jail || 'Pierce';
-      const place = p.oScope === 'all' ? bookings : bookings.filter((b) => b.jail === jail);
+      const kept = p.doc === 'out' ? bookings.filter((b) => Number(b.doc) !== 1) : bookings, place = p.oScope === 'all' ? kept : kept.filter((b) => b.jail === jail);
       const oDay = p.oDay ?? '4', like = place.filter((b) => (oDay === 'any' || String(b.day) === oDay) && (!p.oBlock || String(b.block) === p.oBlock) && (!p.oCharge || (p.oCharge === 'Missed court only' ? Number(b.court) === 1 : b.charge === p.oCharge)));
       const steps = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 42, 48, 60, 72, 84, 96, 120, 144, 168, 216, 264, 336, 408, 480, 600, 720];
       const sorted = (list) => Float64Array.from(list, (b) => Number(b.hours)).sort();
@@ -53,7 +56,20 @@
       });
     }});
   dash.calc('tally', {title: 'Real gaps between two jails', description: 'How many of the measures differ by more than chance would explain (99%).', inputs: ['versus'],
-    fn: (versus) => { const p = dash.params(), a = p.jail || 'Pierce', o = p.vs && p.vs !== a ? p.vs : (a === 'King · SCORE' ? 'Pierce' : 'King · SCORE'), v = versus.filter((r) => r.jail === a && r.other === o); return [{real: v.filter((r) => r.verdict === 'real').length, all: v.length}]; }});
+    fn: (versus) => { const p = dash.params(), a = p.jail || 'Pierce', o = p.vs && p.vs !== a ? p.vs : (a === 'King · SCORE' ? 'Pierce' : 'King · SCORE'), v = versus.filter((r) => r.jail === a && r.other === o && r.view === (p.doc === 'out' ? 'nodoc' : 'all')); return [{real: v.filter((r) => r.verdict === 'real').length, all: v.length}]; }});
+
+  dash.calc('spread', {title: 'Fastest and slowest jail for one charge', description: 'Among jails with exact booking times and 30 or more matching bookings: the shortest and longest middle stay, and how many times longer. Jails with rough times are left out.', inputs: ['lines'],
+    fn: (lines) => {
+      const p = dash.params(), c = p.cCharge || 'DUI', w = p.cWin || 'any', m = p.cMix || 'alone', nm = (j) => String(j).replace('King · ', '').replace(' (county jail)', '');
+      const all = lines.filter((r) => r.charge === c && r.window === w && r.mix === m && r.median_hours !== null && r.median_hours !== ''), ok = all.filter((r) => !r.rough && Number(r.bookings) >= 30).sort((a, b) => a.median_hours - b.median_hours), f = ok[0], s = ok[ok.length - 1];
+      const say = (h) => { h = Number(h); return h >= 720 ? 'more than 30 days' : h < 72 ? (h < 10 ? Math.round(h * 10) / 10 : Math.round(h)) + ' hours' : (h < 240 ? Math.round(h / 2.4) / 10 : Math.round(h / 24)) + ' days'; };
+      const t = ok.length > 1 ? s.median_hours / f.median_hours : 0;
+      return [{shown: ok.length, left_out: 20 - all.length, fast: f ? nm(f.jail) : '', fast_stay: f ? say(f.median_hours) : '', slow: s ? nm(s.jail) : '', slow_stay: s ? say(s.median_hours) : '', times: t ? (t >= 10 ? Math.round(t) : Math.round(t * 10) / 10) : null}];
+    }});
+
+  dash.calc('reviewed', {title: 'Death reviews posted, by jail', description: 'Number of separate reviews the state has posted for each tracked jail, and the date of the newest.', inputs: ['reviews'],
+    fn: (reviews) => d3.rollups(reviews, (v) => ({n: v.length, last: d3.greatest(v, (r) => r.day).posted}), (r) => r.jail).map(([jail, x]) => ({jail, reviews: x.n, newest: x.last})).sort((a, b) => (a.jail < b.jail ? -1 : 1))});
+  dash.calc('reviewsum', {title: 'Death reviews posted, all tracked jails', description: 'Separate reviews, and how many tracked jails have at least one.', inputs: ['reviews'], fn: (reviews) => [{reviews: reviews.length, jails: new Set(reviews.map((r) => r.jail)).size}]});
 
   // ---------- controls
   const COURT = [0, 14, 7, 3, 2, 1], BAIL = [0, 500, 1000, 2500, 5000];
@@ -61,6 +77,7 @@
   const wkey = (j) => { const r = rule(); return `${j}|${COURT[r.c]}|${BAIL[r.b]}|${r.w}`; };
   const at = () => num(P().oAt ?? 16);
   all('select[data-p]').forEach((s) => { s.onchange = () => dash.setParams({[s.dataset.p]: s.value || null}); });
+  all('input[data-doc]').forEach((r) => { r.onchange = () => dash.setParams({doc: r.checked ? 'out' : null}); });
   all('#oAt').forEach((r) => { r.oninput = () => dash.setParams({oAt: r.value}); });
   all('input[data-w]').forEach((r) => { r.oninput = () => dash.setParams(r.dataset.w === 'court' ? {wCourt: r.value} : r.dataset.w === 'bail' ? {wBail: r.value} : {wWeek: r.checked ? '1' : null}); });
   all('[data-go]').forEach((b) => { b.onclick = () => { all('#' + b.dataset.go).forEach((e) => e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})); dash.setLink(b.dataset.go); }; });
@@ -78,22 +95,36 @@
     const c = cur(), j = rows('jails').find((r) => r.jail === c), o = rows('odds')[0];
     all('select[data-p]').forEach((s) => { s.value = P()[s.dataset.p] ?? (s.dataset.p === 'oDay' ? '4' : ''); });
     all('#oAt').forEach((r) => { r.value = at(); });
+    const off = view() === 'nodoc'; all('input[data-doc]').forEach((r) => { r.checked = off; }); all('[data-docoff]').forEach((e) => { e.hidden = !off; });
+    const inD = rows('docnow').some((x) => x.jail === c); all('[data-docnow]').forEach((e) => { e.hidden = (e.dataset.docnow === 'ok') !== inD; });
+    const lenD = rows('docfacts').some((x) => x.jail === c); all('[data-doclen]').forEach((e) => { e.hidden = (e.dataset.doclen === 'ok') !== lenD; });
+    if (j) { const has = num(j.doc_pct) > 0; all('[data-docjail]').forEach((e) => { e.hidden = (e.dataset.docjail === 'ok') !== has; }); }
     all('input[data-w]').forEach((r) => { const v = rule(); if (r.type === 'checkbox') r.checked = !!v.w; else r.value = r.dataset.w === 'court' ? v.c : v.b; });
     if (o) { const n = num(o.bookings), nt = j && j.rough && P().oBlock && P().oScope !== 'all' && n < 20; const st = nt ? 'notime' : n < 20 ? 'few' : 'ok'; all('[data-odds]').forEach((e) => { e.hidden = e.dataset.odds !== st; }); }
     const lv = rows('levers').find((r) => r.jail === c);
     if (rows('levers').length) { all('[data-wi]').forEach((e) => { e.hidden = (e.dataset.wi === 'ok') !== !!lv; }); all('[data-lever]').forEach((e) => { e.hidden = !lv || num(lv[e.dataset.lever]) === 1; }); }
+    const sp = rows('spread')[0];
+    if (sp && rows('lines').length) { const ok = num(sp.shown) > 1, want = !ok ? 'few' : num(sp.times) < 1.25 ? 'even' : 'ok'; all('[data-sp]').forEach((e) => { e.hidden = e.dataset.sp !== want; }); all('[data-spleft]').forEach((e) => { e.hidden = num(sp.left_out) < 1; }); all('[data-kent]').forEach((e) => { e.hidden = sp.slow !== 'Kent' || !ok; }); }
+    if (rows('bail').length) { const has = rows('bail').filter((r) => r.jail === c).length > 1; all('[data-bailjail]').forEach((e) => { e.hidden = !has; }); all('[data-nobail]').forEach((e) => { e.hidden = has; }); }
+    if (rows('flow').length) { const has = rows('flow').some((r) => r.jail === c); all('[data-norows="flow"]').forEach((e) => { e.hidden = has; }); all('[data-rows="flow"]').forEach((e) => { e.hidden = !has; }); }
+    const ck = rows('clocks').find((r) => r.jail === c);
+    if (rows('clocks').length) { ['in', 'out'].forEach((k) => { const has = !!ck && num(ck[k + '_n']) > 0; all(`[data-door="${k}"]`).forEach((e) => { e.hidden = !has; }); all(`[data-nodoor="${k}"]`).forEach((e) => { e.hidden = has; }); }); all('[data-rounded]').forEach((e) => { e.hidden = !(ck && num(ck.out_rounded_pct) >= 20); }); }
+    const mv = rows('movesum').find((r) => r.jail === c);
+    if (rows('movesum').length) { const has = !!mv && num(mv.moved) > 0; all('[data-mv]').forEach((e) => { e.hidden = (e.dataset.mv === 'ok') !== has; }); all('[data-mvtrip]').forEach((e) => { e.hidden = !(mv && num(mv.stay_here) > 0); }); }
     if (j) all('[data-has]').forEach((e) => { e.hidden = j[e.dataset.has] === null || j[e.dataset.has] === ''; });
-    ['hours', 'agencies', 'demographics'].forEach((id) => { if (dash.data(id).status === 'ok') { const has = rows(id).some((r) => r.jail === c); all(`[data-rows="${id}"]`).forEach((e) => { e.hidden = !has; }); } });
+    if (dash.data('demographics').status === 'ok' && dash.data('racecounty').status === 'ok') { const rec = rows('demographics').some((r) => r.jail === c && r.group_type === 'Race'), cmp = rows('racecounty').some((r) => r.jail === c), w = cmp ? '' : rec ? 'many' : 'none'; all('[data-norace]').forEach((e) => { e.hidden = e.dataset.norace !== w; }); }
+    ['hours', 'agencies', 'demographics', 'racecounty'].forEach((id) => { if (dash.data(id).status === 'ok') { const has = rows(id).some((r) => r.jail === c); all(`[data-rows="${id}"]`).forEach((e) => { e.hidden = !has; }); } });
     if (rows('twins').length) { const has = rows('twins').some((r) => r.jail === c); all('[data-twin]').forEach((e) => { e.hidden = (e.dataset.twin === 'ok') !== has; }); }
-    if (rows('versus').length) { const v = rows('versus').filter((r) => r.jail === c && r.other === other()); all('[data-vs]').forEach((e) => { e.hidden = (e.dataset.vs === 'ok') !== (v.length > 0); }); all('[data-vsmason]').forEach((e) => { e.hidden = c !== 'Mason' && other() !== 'Mason'; }); all('[data-vsclock]').forEach((e) => { e.hidden = !(v[0] && v[0].clock === 'midnight'); }); }
+    if (rows('versus').length) { const v = rows('versus').filter((r) => r.jail === c && r.other === other()); all('[data-vs]').forEach((e) => { e.hidden = (e.dataset.vs === 'ok') !== (v.length > 0); }); all('[data-vsmason]').forEach((e) => { e.hidden = c !== 'Mason' && other() !== 'Mason'; }); all('[data-vsclock]').forEach((e) => { e.hidden = !rows('jails').some((r) => r.rough && (r.jail === c || r.jail === other())); }); }
   });
 
   // ---------- words and numbers
   const put = (el, id, find, where) => { const r = rows(id).find(find); if (where) el.dataset.where = where; const v = r ? r[el.dataset.field] : null; el.textContent = v === null || v === undefined || v === '' ? (el.dataset.blank ? '' : '—') : isNaN(num(v)) ? String(v) : f1(v); };
+  const jkey = () => 'key=' + esc((view() === 'nodoc' ? 'nodoc|' : '') + cur());
   dash.draw('s', (el) => put(el, el.dataset.source, () => true));
   dash.draw('v', (el) => put(el, 'tally', () => true));
-  dash.draw('jn', (el) => put(el, 'jails', (r) => r.jail === cur(), 'jail=' + esc(cur())));
-  dash.draw('k', (el) => put(el, 'jails', (r) => r.jail === cur(), 'jail=' + esc(cur())));
+  dash.draw('jn', (el) => put(el, 'jails', (r) => r.jail === cur(), jkey()));
+  dash.draw('k', (el) => put(el, 'jails', (r) => r.jail === cur(), jkey()));
   dash.draw('o', (el) => { const r = rows('odds')[at()]; put(el, 'odds', (x, i) => i === at(), r ? 'hours=' + r.hours : ''); });
   dash.draw('w', (el) => { const k = wkey(el.dataset.scope === 'all' ? 'All jails' : cur()); put(el, 'whatif', (r) => r.key === k, 'key=' + esc(k)); });
   dash.draw('wl', (el) => { const r = rule(); el.textContent = el.dataset.w === 'court' ? (COURT[r.c] ? COURT[r.c] + (COURT[r.c] === 1 ? ' day' : ' days') : 'no limit') : (BAIL[r.b] ? '$' + fI(BAIL[r.b]) + ' or less' : 'off'); });
@@ -101,6 +132,16 @@
   dash.draw('tw', (el) => { const r = rows('twins').find((x) => x.jail === cur() && num(x.rank) === 1); put(el, 'twins', (x) => r && x.key === r.key, r ? 'key=' + esc(r.key) : ''); });
   dash.draw('jailPick', (sel) => { sel.replaceChildren(...rows('jails').map((r) => r.jail).sort().map((n) => new Option(n))); if (cur()) sel.value = cur(); sel.onchange = () => pick(sel.value); });
   dash.draw('vsPick', (sel) => { sel.replaceChildren(...[...new Set(rows('versus').map((r) => r.jail))].filter((j) => j !== cur()).sort().map((n) => new Option(n))); sel.value = other(); sel.onchange = () => dash.setParams({vs: sel.value}); });
+  const dur = (h) => (h >= 720 ? Math.round(h / 24) + ' days' : h < 72 ? Math.round(h * (h < 10 ? 10 : 1)) / (h < 10 ? 10 : 1) + ' hours' : (h < 240 ? Math.round(h / 2.4) / 10 : Math.round(h / 24)) + ' days');
+  const putDur = (el, id, find, where) => { put(el, id, find, where); if (el.dataset.dur) { const r = rows(id).find(find), v = r && r[el.dataset.field]; if (num(v) > 0) el.textContent = dur(num(v)); } };
+  dash.draw('sp', (el) => put(el, 'spread', () => true));
+  dash.draw('bf', (el) => put(el, 'bailfacts', () => true));
+  dash.draw('mf', (el) => putDur(el, 'movefacts', () => true));
+  dash.draw('mv', (el) => putDur(el, 'movesum', (r) => r.jail === cur(), 'jail=' + esc(cur())));
+  const rcTop = () => rows('racecounty').filter((r) => r.jail === cur()).sort((m, n) => num(n.times) - num(m.times))[0] || {};
+  dash.draw('rc', (el) => { const t = rcTop(); put(el, 'racecounty', (r) => r.key === t.key, 'key=' + esc(t.key || '')); });
+  dash.draw('ck', (el) => put(el, 'clocks', (r) => r.jail === cur(), 'jail=' + esc(cur())));
+  dash.draw('cCharge', (sel) => { const n = d3.rollup(rows('lines').filter((r) => r.mix === 'any' && r.window === 'any' && num(r.median_hours) > 0), (v) => v.length, (r) => r.charge); sel.replaceChildren(...[...n].filter(([, v]) => v >= 4).map(([c]) => c).sort().map((c) => new Option(c))); sel.value = P().cCharge || 'DUI'; sel.onchange = () => dash.setParams({cCharge: sel.value === 'DUI' ? null : sel.value}); });
   const charges = (key, first) => (sel) => { sel.replaceChildren(new Option(first, ''), ...[...new Set(rows('bookings').map((r) => r.charge))].filter((c) => c !== 'Not listed').sort().map((n) => new Option(n))); sel.value = P()[key] ?? ''; sel.onchange = () => dash.setParams({[key]: sel.value || null}); };
   dash.draw('oCharge', charges('oCharge', 'Any charge')); dash.draw('sCharge', charges('sCharge', 'Every charge'));
 
@@ -173,6 +214,48 @@
   });
   const r1 = (v) => { const n = num(v); return n >= 10 ? fI(Math.round(n)) : String(Math.round(n * 10) / 10); };
 
+  // ---------- same charge, every jail
+  const hs = (h) => (h >= 720 ? '30+ days' : h < 72 ? (h < 10 ? Math.round(h * 10) / 10 : Math.round(h)) + ' h' : (h < 240 ? Math.round(h / 2.4) / 10 : Math.round(h / 24)) + ' days');
+  draw('lineRows', 'lines', () => [cur(), P().cCharge, P().cWin, P().cMix], (el, data) => {
+    const c = P().cCharge || 'DUI', w = P().cWin || 'any', m = P().cMix || 'alone', d = data.filter((r) => r.charge === c && r.window === w && r.mix === m && num(r.median_hours) > 0).sort((a, b) => num(a.median_hours) - num(b.median_hours));
+    el.style.minHeight = '0'; if (!d.length) return;
+    const rh = 31, mt = 26, H = d.length * rh + mt + 4, [W, svg] = base(el, H, `Middle stay for ${c} by jail`), sm = W < 560; el.style.minHeight = H + 'px';
+    const lab = (r) => (r.rough ? '~' : '') + hs(num(r.median_hours)), ml = width(svg, d.map((r) => short(r.jail)), 'n') + 14, mr = sm ? Math.ceil(width(svg, d.map(lab), 'v')) + 20 : 190, x = d3.scaleLog([0.8, 720], [ml, W - mr]).clamp(true), tk = [[1, '1 h'], [6, '6 h'], [24, '1 day'], [72, '3 days'], [168, '1 week'], [720, '30 days']].filter((t) => !sm || [1, 24, 720].includes(t[0]));
+    svg.append('g').selectAll('line').data(tk).join('line').attr('x1', (t) => x(t[0])).attr('x2', (t) => x(t[0])).attr('y1', mt - 6).attr('y2', H).style('stroke', 'var(--grid)');
+    svg.append('g').selectAll('text').data(tk).join('text').attr('x', (t) => x(t[0])).attr('y', 13).attr('text-anchor', 'middle').text((t) => t[1]);
+    const tip = tipper(el), g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${mt + i * rh})`).style('cursor', 'pointer').on('click', (ev, r) => pick(r.jail)), on = (r) => r.jail === cur(), col = (r) => (on(r) ? 'var(--ink)' : M), cy = rh / 2;
+    g.append('rect').attr('width', W).attr('height', rh).style('fill', (r) => (on(r) ? 'var(--raised)' : 'transparent'));
+    g.append('text').attr('class', (r) => (on(r) ? 'n on' : 'n')).attr('x', ml - 14).attr('y', cy).attr('dy', '.35em').attr('text-anchor', 'end').text((r) => short(r.jail));
+    g.append('line').attr('x1', (r) => x(num(r.low))).attr('x2', (r) => Math.max(x(num(r.low)) + 1, x(num(r.high)))).attr('y1', cy).attr('y2', cy).style('stroke', col).attr('stroke-width', 5).attr('stroke-opacity', 0.38).attr('stroke-linecap', 'round');
+    g.append('circle').attr('cx', (r) => x(num(r.median_hours))).attr('cy', cy).attr('r', 6.5).style('fill', (r) => (r.rough ? 'var(--ground)' : col(r))).style('stroke', col).attr('stroke-width', 2.5);
+    const t = g.append('text').attr('class', 'v').attr('x', W - mr + 16).attr('y', cy).attr('dy', '.35em').text(lab);
+    if (!sm) g.append('text').attr('x', W).attr('y', cy).attr('dy', '.35em').attr('text-anchor', 'end').text((r) => fI(num(r.bookings)) + ' bookings');
+    g.on('mousemove', (ev, r) => tip.show(ev, r.jail, [`Middle stay ${r.rough ? 'about ' : ''}${hs(num(r.median_hours))}`, `Likely between ${hs(num(r.low))} and ${hs(num(r.high))}`, `${r.out_72h}% out within 72 hours`, `${fI(num(r.bookings))} bookings`])).on('mouseleave', tip.hide);
+  });
+
+  // ---------- the $1,000 bump
+  draw('bailRows', 'bail', () => [cur()], (el, data) => {
+    const by = (j) => data.filter((r) => r.jail === j).sort((a, b) => num(a.order) - num(b.order)), d = by('All jails'), mine = new Map(by(cur()).map((r) => [r.bail, r])); if (!d.length) return;
+    const rh = 36, mt = 4, H = d.length * rh + mt, [W, svg] = base(el, H, 'Share out within a day by total bail'), ml = width(svg, d.map((r) => r.bail), 'n') + 12, x = d3.scaleLinear([0, 100], [ml, W - 42]), tip = tipper(el), star = (r) => r.bail === 'Exactly $1,000', solo = mine.size > 1;
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${mt + i * rh})`); g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
+    g.append('text').attr('class', (r) => (star(r) ? 'n on' : 'n')).attr('x', ml - 12).attr('y', rh / 2).attr('dy', '.35em').attr('text-anchor', 'end').text((r) => r.bail);
+    g.append('rect').attr('x', ml).attr('y', 7).attr('height', rh - 14).attr('rx', 2).attr('width', (r) => x(num(r.out_24h)) - ml).style('fill', (r) => (star(r) ? L : M)).attr('fill-opacity', (r) => (star(r) ? 1 : 0.55));
+    g.append('text').attr('class', 'v').attr('x', (r) => x(Math.max(num(r.out_24h), solo && mine.has(r.bail) ? num(mine.get(r.bail).out_24h) : 0)) + 14).attr('y', rh / 2).attr('dy', '.35em').text((r) => Math.round(num(r.out_24h)) + '%');
+    if (solo) g.filter((r) => mine.has(r.bail)).append('circle').attr('cx', (r) => x(num(mine.get(r.bail).out_24h))).attr('cy', rh / 2).attr('r', 5.5).style('fill', 'var(--ink)').style('stroke', 'var(--ground)').attr('stroke-width', 2);
+    g.on('mousemove', (ev, r) => { const q = mine.get(r.bail); tip.show(ev, r.bail, [`${r.out_24h}% out within a day, likely ${r.low}% to ${r.high}%`, `${r.out_72h}% out within three days`, `${fI(num(r.bookings))} bookings`, ...(solo && q ? [['var(--ink)', `${short(cur())}: ${q.out_24h}% of ${fI(num(q.bookings))}`]] : [])]); }).on('mouseleave', tip.hide);
+  });
+  draw('bailSame', 'bailsame', () => [], (el, data) => {
+    const d = data.slice().sort((a, b) => num(b.out_24h_1000) - num(a.out_24h_1000)), rh = 33, mt = 4, H = d.length * rh + mt, [W, svg] = base(el, H, 'Share out within a day at $1,000 and at other amounts, by charge'), ml = width(svg, d.map((r) => r.charge), 'n') + 14, x = d3.scaleLinear([0, 90], [ml, W - 40]), tip = tipper(el);
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${mt + i * rh})`); g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent'); const cy = rh / 2, a = (r) => num(r.out_24h_1000), b = (r) => num(r.out_24h_near);
+    g.append('line').attr('x1', ml).attr('x2', W - 40).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--grid)');
+    g.append('text').attr('class', 'n').attr('x', ml - 14).attr('y', cy).attr('dy', '.35em').attr('text-anchor', 'end').text((r) => r.charge);
+    g.append('line').attr('x1', (r) => x(b(r))).attr('x2', (r) => x(a(r))).attr('y1', cy).attr('y2', cy).style('stroke', (r) => (a(r) > b(r) ? L : Q)).attr('stroke-width', 4).attr('stroke-opacity', 0.5);
+    g.append('circle').attr('cx', (r) => x(b(r))).attr('cy', cy).attr('r', 6).style('fill', Q); g.append('circle').attr('cx', (r) => x(a(r))).attr('cy', cy).attr('r', 7).style('fill', HI);
+    g.append('text').attr('class', 'v').attr('x', (r) => x(Math.max(a(r), b(r))) + 13).attr('y', cy).attr('dy', '.35em').text((r) => Math.round(Math.max(a(r), b(r))) + '%');
+    g.append('text').attr('x', (r) => x(Math.min(a(r), b(r))) - 11).attr('y', cy).attr('dy', '.35em').attr('text-anchor', 'end').text((r) => (x(Math.min(a(r), b(r))) - ml > 44 ? Math.round(Math.min(a(r), b(r))) + '%' : ''));
+    g.on('mousemove', (ev, r) => tip.show(ev, r.charge, [[HI, `$1,000: ${r.out_24h_1000}% of ${fI(num(r.bookings_1000))}`], [Q, `Other amounts: ${r.out_24h_near}% of ${fI(num(r.bookings_near))}`]])).on('mouseleave', tip.hide);
+  });
+
   // ---------- replay
   draw('blocks', 'replay', () => [day], (el, data) => {
     if (!el._m || el._m.src !== data) { const by = d3.group(data, (r) => r.jail); el._m = {src: data, days: days(), js: [...by].map(([jail, v]) => ({jail, max: d3.max(v, (r) => num(r.people)), at: new Map(v.map((r) => [r.day, r]))})).sort((a, b) => b.max - a.max)}; }
@@ -207,8 +290,8 @@
     svg.append('path').attr('d', ln(by.get(t))).style('fill', 'none').style('stroke', 'var(--quick)').attr('stroke-width', 2.5); svg.append('path').attr('d', ln(by.get(cur()))).style('fill', 'none').style('stroke', HI).attr('stroke-width', 2.5);
     const tip = tipper(el); svg.append('rect').attr('width', W).attr('height', H).style('fill', 'transparent').on('mousemove', (ev) => { const d = Math.max(0, Math.min(30, Math.round(x.invert(d3.pointer(ev, svg.node())[0])))), v = (j) => by.get(j)[d].still_in; tip.show(ev, d === 1 ? 'After 1 day' : `After ${d} days`, [[HI, `${short(cur())}: ${v(cur())}%`], ['var(--quick)', `${short(t)}: ${v(t)}%`]]); }).on('mouseleave', tip.hide);
   });
-  const fill = (id, cols) => (tb) => { tb.replaceChildren(...rows(id).filter((r) => r.jail === cur()).sort((a, b) => num(b.bookings) - num(a.bookings)).map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.key; cols.forEach((k) => { const td = document.createElement('td'), v = r[k]; td.textContent = v === null || v === undefined || v === '' ? 'too few' : isNaN(num(v)) ? v : k === 'bookings' ? fI(num(v)) : num(v).toFixed(1); tr.appendChild(td); }); return tr; })); };
-  dash.draw('chBody', fill('charges', ['category', 'bookings', 'pct_of_bookings', 'median_hours'])); dash.draw('agBody', fill('agencies', ['agency', 'bookings', 'median_hours'])); dash.draw('dmBody', fill('demographics', ['group', 'bookings', 'pct', 'median_hours']));
+  const fill = (id, cols) => (tb) => { tb.replaceChildren(...rows(id).filter((r) => r.jail === cur()).sort((a, b) => num(b.bookings) - num(a.bookings)).map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.key; cols.forEach((k) => { const td = document.createElement('td'), v = r[k]; td.textContent = v === null || v === undefined || v === '' ? 'too few' : isNaN(num(v)) ? v : k === 'bookings' ? fI(num(v)) : num(v).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}); tr.appendChild(td); }); return tr; })); };
+  dash.draw('chBody', fill('charges', ['category', 'bookings', 'pct_of_bookings', 'median_hours', 'mean_hours'])); dash.draw('agBody', fill('agencies', ['agency', 'bookings', 'median_hours'])); dash.draw('rcBody', fill('racecounty', ['group', 'booking_pct', 'county_pct', 'times'])); dash.draw('dmBody', fill('demographics', ['group', 'bookings', 'pct', 'median_hours']));
   draw('hourChart', 'hours', () => [cur()], (el, data) => {
     const d = data.filter((r) => r.jail === cur()).sort((a, b) => num(a.hour) - num(b.hour)); if (!d.length) return;
     const H = 230, [W, svg] = base(el, H, 'Bookings by hour of day'), ml = 40, mb = 26, x = d3.scaleBand(d.map((r) => num(r.hour)), [ml, W - 2]).padding(0.14), y = d3.scaleLinear([0, d3.max(d, (r) => num(r.bookings))], [H - mb, 8]).nice(), tk = y.ticks(4).filter(Number.isInteger);
@@ -246,13 +329,81 @@
     });
   });
 
+  // ---------- booked, and in a bed
+  draw('flowRows', 'flow', () => [cur()], (el, data) => {
+    const d = data.filter((r) => r.jail === cur()).sort((a, b) => num(a.order) - num(b.order)); el.style.minHeight = '0'; if (!d.length) return;
+    const rh = 42, H = d.length * rh, [W, svg] = base(el, H, 'Share of bookings and of people in a bed by charge'), sm = W < 460, nm = (r) => (sm ? r.charge.replace(' violation', '').replace(' / probation', '').replace('Public order / camping', 'Public order').replace('Holds / other warrants', 'Other holds') : r.charge), ml = width(svg, d.map(nm), 'n') + 12, x = d3.scaleLinear([0, d3.max(d, (r) => Math.max(num(r.booked_pct), num(r.bed_pct)))], [ml, W - 48]), tip = tipper(el);
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${i * rh})`); g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
+    g.append('text').attr('class', 'n').attr('x', ml - 12).attr('y', rh / 2).attr('dy', '.35em').attr('text-anchor', 'end').text(nm);
+    [['booked_pct', Q, 5], ['bed_pct', L, 21]].forEach(([k, c, y]) => { g.append('rect').attr('x', ml).attr('y', y).attr('height', 14).attr('width', (r) => Math.max(1.5, x(num(r[k])) - ml)).attr('rx', 1.5).style('fill', c); g.append('text').attr('class', 'v').style('font-size', '12px').attr('x', (r) => x(num(r[k])) + 7).attr('y', y + 7).attr('dy', '.35em').text((r) => r1(r[k]) + '%'); });
+    g.on('mousemove', (ev, r) => tip.show(ev, r.charge, [[Q, `${r.booked_pct}% of bookings`], [L, `${r.bed_pct}% of people in a bed`]])).on('mouseleave', tip.hide);
+  });
+
+  // ---------- the doors
+  const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const doors = (k, c, word) => draw(k === 'in' ? 'doorIn' : 'doorOut', 'clock', () => [cur()], (el, data) => {
+    const d = data.filter((r) => r.jail === cur() && r.door === k); el.style.minHeight = '0'; if (!d.length) return;
+    const W0 = el.clientWidth || 500, ml = 40, cw = (W0 - ml) / 24, chh = Math.max(16, Math.min(24, cw)), H = chh * 7 + 24, [W, svg] = base(el, H, `People ${word} by day and hour`), mx = d3.max(d, (r) => num(r.people)), mn = d3.min(d, (r) => num(r.people)), tip = tipper(el);
+    svg.append('g').selectAll('text').data(DN).join('text').attr('x', 0).attr('y', (n, i) => i * chh + chh / 2).attr('dy', '.35em').text((n) => n);
+    svg.append('g').selectAll('text').data([0, 6, 12, 18]).join('text').attr('x', (h) => ml + h * cw).attr('y', H - 5).text((h) => ['midnight', '6am', 'noon', '6pm'][h / 6]);
+    svg.append('g').selectAll('rect').data(d).join('rect').attr('x', (r) => ml + num(r.hour) * cw).attr('y', (r) => num(r.day) * chh).attr('width', Math.max(2, cw - 1.5)).attr('height', chh - 1.5).attr('rx', 1.5).style('fill', (r) => (num(r.people) ? c : 'var(--grid)')).attr('fill-opacity', (r) => (num(r.people) ? 0.13 + 0.87 * (num(r.people) - mn) / (mx - mn || 1) : 0.6))
+      .on('mousemove', (ev, r) => tip.show(ev, `${DN[num(r.day)]} ${hl(num(r.hour))}m`, [`${fI(num(r.people))} people ${word}`, `${num(r.pct).toFixed(1)}% of the total`])).on('mouseleave', tip.hide);
+  });
+  doors('in', 'var(--second)', 'booked in'); doors('out', 'var(--mid)', 'let out');
+
+  // ---------- moves between jails
+  const NS = ['Whatcom', 'Skagit', 'Clallam', 'Jefferson', 'Kitsap', 'King · Kirkland', 'King · Issaquah', 'King · DAJD (county jail)', 'King · SCORE', 'King · Kent', 'Kittitas', 'Mason', 'Grays Harbor', 'Pierce', 'Nisqually', 'Thurston', 'Pacific', 'Lewis', 'Wahkiakum', 'Cowlitz', 'Clark'];
+  draw('arcs', 'moves', () => [cur()], (el, data) => {
+    const js = NS.filter((j) => data.some((r) => r.from === j || r.to === j)), rh = 30, H = js.length * rh + 6, [W, svg] = base(el, H, 'People moving between jails'); el.style.minHeight = H + 'px';
+    const ml = width(svg, js.map(short), 'n') + 20, yy = (j) => js.indexOf(j) * rh + rh / 2 + 3, far = d3.max(data, (r) => Math.abs(yy(r.from) - yy(r.to))), lw = (r) => 1 + Math.sqrt(num(r.people)) * (W < 480 ? 0.6 : 0.85), room = W - ml - 14, c = cur(), kind = (r) => (r.from === c ? 'out' : r.to === c ? 'in' : 'o'), tip = tipper(el), col = {out: HI, in: 'var(--second)', o: 'var(--soft)'};
+    const path = (r) => { const s = r.from < r.to ? 2 : -2, a = yy(r.from) + s, b = yy(r.to) + s, rx = Math.max(18, Math.abs(a - b) / far * room), top = Math.min(a, b), bot = Math.max(a, b); return `M${ml},${top}A${rx},${(bot - top) / 2} 0 0 1 ${ml},${bot}`; };
+    svg.append('g').selectAll('path').data(data.slice().sort((a, b) => (kind(a) !== 'o') - (kind(b) !== 'o') || num(b.people) - num(a.people))).join('path').attr('d', path).style('fill', 'none').style('stroke', (r) => col[kind(r)]).attr('stroke-width', lw).attr('stroke-opacity', (r) => (kind(r) === 'o' ? 0.2 : 0.8)).attr('stroke-linecap', 'round')
+      .on('mousemove', (ev, r) => tip.show(ev, `${short(r.from)} to ${short(r.to)}`, [`${fI(num(r.people))} people within a day`])).on('mouseleave', tip.hide);
+    const g = svg.append('g').selectAll('g').data(js).join('g').style('cursor', 'pointer').on('click', (ev, j) => { if (rows('jails').some((r) => r.jail === j)) pick(j); });
+    g.append('rect').attr('width', ml - 8).attr('height', rh).attr('y', (j) => yy(j) - rh / 2).style('fill', 'transparent');
+    g.append('text').attr('class', (j) => (j === c ? 'n on' : 'n')).attr('x', ml - 18).attr('y', yy).attr('dy', '.35em').attr('text-anchor', 'end').text(short); g.append('circle').attr('cx', ml).attr('cy', yy).attr('r', 5).style('fill', (j) => (j === c ? HI : 'var(--ink)')).style('stroke', 'var(--ground)').attr('stroke-width', 2);
+  });
+  dash.draw('mvList', (el) => {
+    const c = cur(), part = (title, k, o) => { const d = rows('moves').filter((r) => r[k] === c).sort((a, b) => num(b.people) - num(a.people)); if (!d.length) return []; const h = document.createElement('h4'), t = document.createElement('div'); h.textContent = title; t.className = 'mvr'; d.slice(0, 6).forEach((r) => { const n = document.createElement('span'), v = document.createElement('b'); n.textContent = short(r[o]); v.textContent = fI(num(r.people)); t.append(n, v); }); return [h, t]; };
+    el.replaceChildren(...part('Went to', 'from', 'to'), ...part('Came from', 'to', 'from'));
+  });
+
   // ---------- all jails
   dash.draw('cmpBody', (tb) => {
     const V = (r) => (sort.k === 'jail' ? r.jail : num(r[sort.k]));
     tb.replaceChildren(...rows('jails').slice().sort((a, b) => d3.ascending(V(a), V(b)) * sort.d).map((r) => {
-      const tr = document.createElement('tr'); tr.className = 'pick' + (r.jail === cur() ? ' on' : ''); tr.dataset.key = r.jail;
+      const tr = document.createElement('tr'); tr.className = 'pick' + (r.jail === cur() ? ' on' : ''); tr.dataset.key = r.key;
       ['jail', 'cohort_bookings', 'median_hours', 'pct_24h', 'pct_72h', 'short_beddays_pct', 'top10_beddays_pct', 'pct_over_30d'].forEach((k) => { const td = document.createElement('td'), v = r[k]; td.textContent = k === 'jail' ? v : k === 'cohort_bookings' ? fI(num(v)) : (r.rough && ['median_hours', 'pct_24h', 'pct_72h'].includes(k) ? '~' : '') + num(v).toFixed(1); if (k === 'pct_72h' || k === 'top10_beddays_pct') { td.className = 'bar'; td.style.setProperty('--v', num(v) / 100); td.style.setProperty('--c', k === 'pct_72h' ? Q : L); } tr.appendChild(td); });
       tr.onclick = () => { pick(r.jail); all('#jail').forEach((e) => e.scrollIntoView({behavior: 'smooth'})); }; return tr;
+    }));
+  });
+
+  // ---------- DOC holds inside right now
+  dash.draw('dn', (el) => put(el, 'docnow', (x) => x.jail === cur(), 'jail=' + esc(cur())));
+  dash.draw('dnBody', (tb) => {
+    tb.replaceChildren(...rows('docnow').slice().sort((a, b) => num(b.inside_pct) - num(a.inside_pct)).map((x) => {
+      const tr = document.createElement('tr'); tr.className = 'pick' + (x.jail === cur() ? ' on' : ''); tr.dataset.key = x.jail;
+      ['jail', 'inside_pct', 'booking_pct', 'doc_inside', 'inside'].forEach((k) => { const td = document.createElement('td'); td.textContent = k === 'jail' ? x[k] : k.endsWith('pct') ? num(x[k]).toFixed(1) : fI(num(x[k])); if (k === 'inside_pct') { td.className = 'bar'; td.style.setProperty('--v', num(x[k]) / 100); td.style.setProperty('--c', L); } tr.append(td); });
+      tr.onclick = () => pick(x.jail); return tr;
+    }));
+  });
+
+  dash.draw('df', (el) => put(el, 'docfacts', (x) => x.jail === cur(), 'jail=' + esc(cur())));
+  draw('docChart', 'doclen', () => [cur()], (el, data) => {
+    const d = data.filter((r) => r.jail === cur()).sort((a, b) => num(a.day) - num(b.day)); if (!d.length) return;
+    const H = 230, [W, svg] = base(el, H, 'Finished DOC holds by length in days'), ml = 40, mb = 44, x = d3.scaleBand(d.map((r) => num(r.day)), [ml, W - 2]).padding(0.14), y = d3.scaleLinear([0, d3.max(d, (r) => num(r.holds))], [H - mb, 8]).nice(), tk = y.ticks(4).filter(Number.isInteger);
+    svg.append('g').selectAll('line').data(tk).join('line').attr('x1', ml).attr('x2', W).attr('y1', y).attr('y2', y).style('stroke', 'var(--grid)'); svg.append('g').selectAll('text').data(tk).join('text').attr('x', ml - 8).attr('y', y).attr('dy', '.35em').attr('text-anchor', 'end').text(fI);
+    svg.append('g').selectAll('text').data([0, 3, 7, 14, 21, 30]).join('text').attr('x', (k) => x(k) + x.bandwidth() / 2).attr('y', H - mb + 18).attr('text-anchor', 'middle').text((k) => k); svg.append('text').attr('x', (ml + W) / 2).attr('y', H - 5).attr('text-anchor', 'middle').text('Days in jail. The last bar is 31 or more.');
+    const tip = tipper(el); svg.append('g').selectAll('rect').data(d).join('rect').attr('x', (r) => x(num(r.day))).attr('width', x.bandwidth()).attr('y', (r) => y(num(r.holds))).attr('height', (r) => y(0) - y(num(r.holds))).style('fill', (r) => (num(r.day) > 30 ? Q : L)).on('mousemove', (ev, r) => tip.show(ev, num(r.day) > 30 ? '31 days or more' : num(r.day) === 0 ? 'Under half a day' : `About ${r.day} ${num(r.day) === 1 ? 'day' : 'days'}`, [fI(num(r.holds)) + ' DOC holds'])).on('mouseleave', tip.hide);
+  });
+
+  // ---------- what the numbers leave out
+  dash.draw('rv', (el) => put(el, 'reviewsum', () => true));
+  dash.draw('rvBody', (tb) => {
+    const by = d3.group(rows('reviews'), (r) => r.jail);
+    tb.replaceChildren(...rows('reviewed').map((r) => {
+      const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'), c = document.createElement('td'); tr.dataset.key = r.jail; if (r.jail === cur()) tr.className = 'on'; a.textContent = r.jail; b.textContent = r.reviews; c.className = 'links2';
+      (by.get(r.jail) || []).slice().sort((x, y) => d3.descending(x.day, y.day)).forEach((x) => { const l = document.createElement('a'); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = x.posted; c.append(l, ' '); }); tr.append(a, b, c); return tr;
     }));
   });
 
