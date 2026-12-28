@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Washington Jail Stays | Washington Jail Data</title>
+<title>Washington Jail Statistics | Washington Jail Data</title>
 <meta name="description" content="How long people stay in 20 Washington jails, and how much of the jail time the longest stays use.">
 <!--GA-->
-<link rel="stylesheet" href="/stays/fonts.css">
+<link rel="stylesheet" href="/stays/fonts.css?v=20261228">
 <style>
 #dash-root{--dash-gutter:0}
 .wj{--ls:max(-2.2px,-.052em);--ground:#121910;--raised:#1b251e;--line:#2f4c71;--grid:#232f29;--ink:#f7f3e8;--soft:#a3a3a6;--quick:#c50c25;--mid:#76cb87;--midlit:#98efa4;--long:#51a72c;--hi:#51a72c;--second:#f62525;--bad:#fbc7cd;--copper:#dd8b52;
@@ -105,7 +105,57 @@ html:has(.wj){scroll-behavior:auto}
 .wj .top{z-index:30;box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);border-bottom:0;margin-bottom:calc(-1*clamp(48px,6vw,80px))}
 .wj th{border-bottom-color:var(--line)}.wj .ln.s{border-color:var(--quick)}.wj .dash-select.s{color:var(--second);border-color:var(--second)}.wj svg text.mt{fill:var(--ink);font-size:17px;font-weight:650}.wj svg text.miss{fill:var(--bad);font-weight:600}.wj .trust td{white-space:normal;text-align:left;vertical-align:top;padding-block:11px}.wj .trust th{text-align:left}.wj .trust td:first-child{white-space:nowrap}.wj .trust td:last-child{color:var(--soft);max-width:none}.wj td.lv{white-space:nowrap!important;font-weight:650}.wj td.lv::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:currentColor}.wj td.lv-big{color:var(--bad)}.wj td.lv-small{color:var(--copper)}.wj td.lv-good{color:var(--second)}.wj td.lv-big::before{border-radius:1px}.wj td.lv-small::before{background:none;border:2.5px solid currentColor}.wj .yn th:not(:first-child),.wj .yn td:not(:first-child){text-align:center}.wj .yn th{min-width:6.5rem}.wj .a-yes{color:var(--soft)}.wj .a-partly{color:var(--copper);font-weight:600}.wj .a-no{color:var(--bad);font-weight:700}.wj .a-notsure{color:var(--ink)}.wj .crow{display:block}.wj .card,.wj .sec{grid-template-columns:minmax(0,1fr)}.wj details{min-width:0}.wj .a-notneeded{color:var(--soft)}.wj details.more{border-top:0;padding-top:10px}.wj details.more summary{font-family:inherit;letter-spacing:0;font-size:16px;font-weight:650;color:var(--hi)}.wj details.more>*:not(summary){margin-top:14px}.wj svg text.on{font-weight:750}
 .wj h3,.wj summary,.wj .day,.wj .dash-select{letter-spacing:-.024em}.wj .dash-select.sm{letter-spacing:0}.wj .big.l{color:var(--hi)}.wj .k.dot.l{background:var(--hi)}.wj .go{background:var(--long);color:var(--ground)}.wj td.lv-good{color:var(--mid)}.wj .big.q{color:var(--second)}.wj .ln.o{border-color:var(--soft);border-top-width:1.5px;opacity:.7}
-body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var(--disp);letter-spacing:-.02em;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:var(--hi)}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
+.wj .lead{font-family:var(--disp);font-size:clamp(20px,2.1vw,26px);line-height:1.38;font-weight:700;letter-spacing:-.012em;max-width:44ch;color:var(--ink);text-wrap:pretty}.wj .lead b{font-weight:700;color:var(--hi)}.wj .lead em{font-style:normal;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--second)}
+.wj h4{font-size:15px;font-weight:650;margin:0;line-height:1.3}.wj .sub{display:grid;gap:12px;align-content:start;min-width:0}.wj [data-door],.wj [data-mv],.wj [data-rows=flow]{display:grid;gap:10px}.wj [data-door]+p+[data-door]{margin-top:14px}
+.wj .mvl{display:grid;gap:8px;margin-top:6px}.wj .mvr{display:grid;grid-template-columns:1fr auto;gap:3px 16px;max-width:16rem;margin-bottom:8px;color:var(--soft)}.wj .mvr b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}.wj .k.o{background:var(--soft);opacity:.5}.wj .rc{margin-top:34px}.wj .rc[hidden]{display:none}.wj .rc>*{margin:0}.wj .rc>*+*{margin-top:12px}.wj .rc .muted{margin-top:18px}.wj [data-norace]{margin-top:18px}.wj label.tick.doc{display:inline-flex;gap:9px;align-items:center;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}.wj label.tick.doc input{margin:0;width:18px;height:18px}.wj .docnote{color:var(--copper);font-weight:600;margin:0}.wj .links2 a,.wj #limits p a{color:var(--mid);text-underline-offset:3px}.wj .rvt td.links2{white-space:normal;text-align:left;line-height:1.75}.wj .rvt td.links2 a{white-space:nowrap;margin-right:10px}.wj .rvt th:last-child{text-align:left}.wj .rvt td{vertical-align:top}@media (max-width:760px){.wj .navdoc{display:none!important}}.wj .k.ring{border-radius:50%;background:none;border:2.5px solid var(--mid);width:12px;height:12px}
+
+/* Look borrowed from a scorecard layout: light gray page, slate blue, tall narrow headings, dark gray chart bands */
+.wj{--ls:0px;--disp:'WJ Body',Lato,'Helvetica Neue',Arial,sans-serif;--head:'WJ Head','Barlow Condensed','Arial Narrow',sans-serif;--slate:#56708c;--slatedk:#3f5670;
+ --ground:#f3f4f6;--raised:#ffffff;--line:#56708c;--grid:#dcdfe4;--ink:#262a30;--soft:#5c636d;--quick:#6aaf78;--mid:#dfae45;--midlit:#c7962e;--long:#c0362f;--hi:#56708c;--second:#d86a3a;--bad:#ad2a2e;--copper:#b0601d;
+ font-family:var(--disp);color:var(--ink);background:var(--ground)}
+.wj p,.wj li,.wj td,.wj label{font-family:var(--disp)}
+.wj h1,.wj h2,.wj h3,.wj summary,.wj th{font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:var(--slate)}
+.wj h1{font-size:clamp(54px,8vw,104px);line-height:.92;color:var(--slate)}
+.wj h2{font-size:clamp(36px,4.4vw,54px);line-height:1;margin-bottom:6px}
+.wj h3{font-size:clamp(24px,2.4vw,30px);line-height:1.05}
+.wj th{font-size:17px;color:var(--slatedk);letter-spacing:.02em;border-bottom:3px solid var(--slate)!important}
+.wj td{border-bottom:1.5px solid #c3c9d1}
+.wj tbody tr:hover td{background:#eaedf1}.wj tr.on td{background:#e3e8ee}.wj tr.on td:first-child{color:var(--slatedk);font-weight:700}
+.wj .lead{font-family:var(--disp);font-weight:700;letter-spacing:0;color:var(--ink)}.wj .lead b{color:var(--slatedk);font-weight:900}
+.wj .huge,.wj .big{font-family:var(--disp);font-weight:900;letter-spacing:-.01em}
+.wj .dash-select{font-family:var(--disp);font-weight:700;letter-spacing:0;color:var(--slatedk);border:2px solid var(--slate);border-radius:4px;padding:6px 34px 6px 12px;background-color:#fff}
+.wj .top .dash-select{font-size:19px}
+.wj .dash-select.sm{border-width:1.5px;padding:4px 30px 4px 10px}
+/* top bar: solid slate, white text */
+.wj .top{--ground:var(--slatedk);background:var(--slatedk);color:#fff}
+.wj .top .links button{color:#e6ebf1;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:17px;letter-spacing:.03em}.wj .top .links button:hover{color:#fff}
+.wj .top .dash-select{background-color:#fff;color:var(--slatedk);border-color:#fff}
+.wj .top label.tick.doc{color:#fff}
+/* buttons: solid slate rectangles */
+.wj .go,.wj .rvt a{border-radius:4px}
+.wj .go{background:var(--slate)!important;color:#fff!important;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:12px 26px}
+.wj input[type=range]{accent-color:var(--slate)}.wj input[type=checkbox]{accent-color:var(--slate)}
+/* hero: light, slate headline */
+.wj header.band{--ground:#f3f4f6;--raised:#fff;--line:#56708c;--grid:#dcdfe4;--ink:#262a30;--soft:#5c636d;--quick:#6aaf78;--mid:#dfae45;--long:#c0362f}
+/* bands: dark gray like a chart panel */
+.wj .band:not(header),.wj #whatif{--ground:#46474c;--raised:#3c3d42;--line:#9aa3ae;--grid:#5a5c62;--ink:#f4f5f7;--soft:#d0d3d8;--quick:#86c995;--mid:#f0c25b;--long:#ec5a50;--hi:#cfe0f2;--slate:#ffffff;--slatedk:#ffffff;--second:#f2915f;--bad:#ff8f8a;--copper:#f2a35f}
+.wj .band:not(header) .dash-select,.wj #whatif .dash-select{background-color:#3c3d42;color:#fff;border-color:#c9ced5}
+.wj .band:not(header) td,.wj #whatif td{border-bottom-color:#64666c}.wj .band:not(header) tbody tr:hover td{background:#505157}
+/* cards: rounded light boxes */
+.wj .card.rule,.wj .sec.rule{border-top:0}
+.wj .muted{color:var(--soft)}
+.wj a{color:var(--slatedk)}.wj .band:not(header) a{color:#cfe0f2}
+.wj .docnote{color:var(--copper)}
+.wj .links2 a,.wj #limits p a{color:var(--slatedk)}
+.wj svg text{font-family:var(--disp)}
+.wj [data-draw=dots]{--hi:var(--long)}.wj .k.dot.l{background:var(--long)}.wj .big.l{color:var(--long)}
+.wj input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:2px solid var(--slate);border-radius:3px;background:#fff;display:inline-grid;place-content:center;cursor:pointer}.wj input[type=checkbox]:checked{background:var(--slate)}.wj input[type=checkbox]:checked::after{content:'';width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.wj .top input[type=checkbox]{border-color:#fff;background:transparent}.wj .top input[type=checkbox]:checked{background:#fff}.wj .top input[type=checkbox]:checked::after{border-color:var(--slatedk)}
+@media (max-width:560px){.wj .top .dash-select{font-size:16px;max-width:58vw;padding:5px 28px 5px 9px}}
+.wj .band:not(header),.wj #whatif{color:var(--ink)}.wj .band:not(header) p,.wj #whatif p{color:var(--ink)}.wj .band:not(header) .muted,.wj #whatif .muted{color:var(--soft)}
+.wj [data-draw=heart],.wj [data-draw=heart]~*,.wj .legend:has(+[data-draw=heart]){--long:#6c8aa8;--bad:#c0362f}
+.wj td.lv-good{color:#3f8a50}.wj td.lv-small{color:var(--copper)}.wj td.lv-big{color:var(--bad)}
+body{margin:0;background:#f3f4f6}.wj .top .home{color:#fff;font-family:var(--disp);letter-spacing:-.02em;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:#dfe7f0;text-decoration:underline}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -114,11 +164,12 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
   <nav class="top" aria-label="Jail and sections">
     <a class="home" href="/api/status">Washington Jail Data</a>
     <select class="dash-select" data-draw="jailPick" aria-label="Jail" data-source="jails"></select>
-    <div class="links"><button data-go="odds">Odds</button><button data-go="every">Every stay</button><button data-go="whatif">What if</button><button data-go="replay">Replay</button><button data-go="jail">One jail</button><button data-go="versus">Head to head</button><button data-go="compare">All jails</button><button data-go="feeds">The data</button></div>
+    <label class="tick doc navdoc"><input type="checkbox" data-doc><span>Leave out DOC holds</span></label>
+    <div class="links"><button data-go="odds">Odds</button><button data-go="same">Same charge</button><button data-go="every">Every stay</button><button data-go="whatif">What if</button><button data-go="bail">Bail</button><button data-go="replay">Replay</button><button data-go="docs">DOC</button><button data-go="jail">One jail</button><button data-go="moves">Moves</button><button data-go="versus">Head to head</button><button data-go="compare">All jails</button><button data-go="feeds">The data</button><button data-go="limits">What is missing</button></div>
   </nav>
 
   <header class="hero band" id="top">
-    <div class="say"><h1>Washington Jail Stays</h1>
+    <div class="say"><h1>Washington Jail Statistics</h1>
     <p class="lede">In <b data-draw="s" data-source="span" data-field="most" data-row="0">—</b> of <b data-draw="s" data-source="span" data-field="jails" data-row="0">—</b> jails, most bookings are over within three days, and they add up to very little of the jail time. The longest 10% of stays use <b data-draw="s" data-source="span" data-field="top10_lo" data-row="0">—</b>% to <b data-draw="s" data-source="span" data-field="top10_hi" data-row="0">—</b>% of it.</p>
     <p class="muted">Jail time is every stay added up. Ten people in for one day each is 10 days of it, and one person in for 90 days is 90. Counted through Dec 22, 2026.</p></div>
     <div class="blocks" id="hundred" data-embeddable>
@@ -128,6 +179,8 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
       </div>
       <div class="legend"><span><i class="k q"></i>Out within 72 hours</span><span><i class="k m"></i>In between</span><span><i class="k l"></i>The longest 10% of stays</span></div>
       <p class="muted">Shown for <span data-draw="jn" data-source="jails" data-field="jail">—</span>. Pick another jail in the bar at the top.</p>
+      <label class="tick doc"><input type="checkbox" data-doc><span>Leave out DOC holds</span></label>
+      <p class="muted"><span data-docjail="ok">DOC holds are <span data-draw="k" data-source="jails" data-field="doc_pct">—</span>% of bookings here and <span data-draw="k" data-source="jails" data-field="doc_time_pct">—</span>% of the jail time. </span><span data-docjail="none" hidden>The records here do not mark any DOC holds. </span>That is the state Department of Corrections locking someone up, usually over community custody, and there is almost never a bail to pay.</p>
     </div>
   </header>
 
@@ -154,6 +207,23 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
     </div>
   </section>
 
+  <section class="card rule" id="same" data-embeddable>
+    <h2>Same charge, different county line</h2>
+    <p class="docnote" data-docoff hidden>The switch does not change this section. DOC holds are their own charge type here.</p>
+    <p class="muted">Pick a charge and see how long each jail holds people for it. Each dot is the middle stay: half got out sooner and half stayed longer.</p>
+    <div class="ctls">
+      <label><span>Charge</span><select class="dash-select sm" data-draw="cCharge" data-source="lines" aria-label="Charge"></select></label>
+      <label><span>Booked</span><select class="dash-select sm" data-p="cWin" data-reset aria-label="When booked"><option value="">Any time</option><option value="week">Monday to Thursday</option><option value="weekend">Friday 3pm to Sunday</option></select></label>
+      <label><span>Other charges</span><select class="dash-select sm" data-p="cMix" data-reset aria-label="Other charges on the booking"><option value="">Only this type of charge</option><option value="any">With or without others</option></select></label>
+    </div>
+    <p class="lead" data-sp="ok"><b data-draw="sp" data-source="spread" data-field="fast">—</b> has people out in a middle stay of <b data-draw="sp" data-source="spread" data-field="fast_stay">—</b>. <b data-draw="sp" data-source="spread" data-field="slow">—</b> takes <b data-draw="sp" data-source="spread" data-field="slow_stay">—</b>. That is <b data-draw="sp" data-source="spread" data-field="times">—</b> times as long for the same charge.</p>
+    <p class="lead" data-sp="even" hidden>Hardly any gap here. The fastest, <b data-draw="sp" data-source="spread" data-field="fast">—</b>, has a middle stay of <b data-draw="sp" data-source="spread" data-field="fast_stay">—</b>, and the slowest, <b data-draw="sp" data-source="spread" data-field="slow">—</b>, <b data-draw="sp" data-source="spread" data-field="slow_stay">—</b>.</p>
+    <p data-sp="few" hidden>Jails with exact booking times and 30 or more bookings like this: <b data-draw="sp" data-source="spread" data-field="shown">—</b>. That is too few to call one fastest and one slowest. Pick any time, or allow other charges.</p>
+    <div class="legend"><span><i class="k dot m"></i>Middle stay, with its likely range</span><span><i class="k ring"></i>Rough, can read a few hours short</span></div>
+    <div class="chart" data-draw="lineRows" data-source="lines" style="min-height:420px"></div>
+    <p class="muted"><span data-spleft>Left out for having fewer than 15 bookings like this: <span data-draw="sp" data-source="spread" data-field="left_out">—</span> of 20 jails. </span>Rough jails (~) leave off booking times, so their stays start when the scraper first saw the person. The sentence above skips them, and it skips jails with fewer than 30 bookings like this, because one or two people can swing those a lot. <span data-kent hidden>Kent also holds people serving short sentences, which makes its stays longer.</span> Jails do different jobs, so a gap is a reason to ask why and not a grade.</p>
+  </section>
+
   <section class="card rule" id="every" data-embeddable>
     <h2>Every stay at once</h2>
     <p class="muted"><span data-draw="s" data-source="total" data-field="stays" data-row="0">—</span> stays, one dot each, from under an hour on the left to months on the right. The upright tick is each jail's median, and a row ends where that jail's log does. No names or dates are in here.</p>
@@ -164,6 +234,7 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
 
   <section class="card band" id="whatif" data-embeddable>
     <h2>What if</h2>
+    <p class="docnote" data-docoff hidden>DOC holds are still counted in this section.</p>
     <p class="muted">Move a rule and see which beds empty. It replays the stays that already happened with the rule in place and assumes nothing else changes, so read it as rough size.</p>
     <div class="ctls wide">
       <label><span>Cap holds for missed court alone at <b data-draw="wl" data-w="court">—</b></span><input type="range" data-w="court" min="0" max="5" step="1" value="3"></label>
@@ -186,8 +257,31 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
     <p class="muted">King DAJD and Mason are left out because the data cannot show how full they are. Six jails say which holds are for missed court alone: SCORE, Pierce, Kitsap, Clallam, Lewis and Whatcom.</p>
   </section>
 
+  <section class="card rule" id="bail" data-embeddable>
+    <h2>The $1,000 bump</h2>
+    <p class="docnote" data-docoff hidden>DOC holds are still counted in this section.</p>
+    <p class="lead">When bail is exactly $1,000, <b data-draw="bf" data-source="bailfacts" data-field="out_1000" data-row="0">—</b>% of people are out within a day. When it is <em>less</em>, $500 or under, only <b data-draw="bf" data-source="bailfacts" data-field="out_low" data-row="0">—</b>% are.</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3>Out within a day, by total bail</h3>
+        <div class="legend"><span><i class="k l"></i>Exactly $1,000</span><span><i class="k m"></i>Any other amount</span><span data-bailjail><i class="k dot w"></i><span data-draw="jn" data-source="jails" data-field="jail">—</span> alone</span></div>
+        <div class="chart" data-draw="bailRows" data-source="bail" style="min-height:300px"></div>
+        <p class="muted">All jails together. Counts bookings where every charge lists a bail amount. <span data-nobail hidden>The jail you picked lists too little bail to show by itself.</span></p>
+      </div>
+      <div class="sub">
+        <h3>Is it just easier charges?</h3>
+        <p>Partly. <b data-draw="bf" data-source="bailfacts" data-field="one_charge" data-row="0">—</b>% of $1,000 bookings have a single charge, and <b data-draw="bf" data-source="bailfacts" data-field="dui" data-row="0">—</b>% are DUIs. But line up single-charge bookings for the same thing and $1,000 still gets out faster for everything here except missed court.</p>
+        <div class="legend"><span><i class="k dot l"></i>Exactly $1,000</span><span><i class="k dot q"></i>Another amount from $500 to $3,000</span></div>
+        <div class="chart" data-draw="bailSame" data-source="bailsame" style="min-height:300px"></div>
+      </div>
+    </div>
+    <p>Most of them do not pay it. At King DAJD, SCORE and Whatcom, which give a reason, <b data-draw="bf" data-source="bailfacts" data-field="quick_word" data-row="0">—</b>% of the ones out within a day left on a court order or their own word, and <b data-draw="bf" data-source="bailfacts" data-field="quick_paid" data-row="0">—</b>% paid bail. $1,000 looks more like a sign of a fresh, simple case than a price people can afford.</p>
+    <p class="muted">Between $1,001 and $5,000 the amount barely matters: <b data-draw="bf" data-source="bailfacts" data-field="out_up" data-row="0">—</b>% are out within a day. A hold from another court would not always show here, and it can keep someone in no matter what the bail is.</p>
+  </section>
+
   <section class="card rule" id="replay" data-embeddable>
     <h2>Ten weeks in every jail</h2>
+    <p class="docnote" data-docoff hidden>DOC holds are still counted in this section.</p>
     <p class="muted">Each square is one person in jail at noon that day. Press play.</p>
     <div class="play"><button id="playBtn" class="go"><span data-play="off">Play</span><span data-play="on" hidden>Pause</span></button><input type="range" id="rDay" min="0" max="70" step="1" value="0" aria-label="Day"><span class="day"><b data-draw="rday" data-source="replay">—</b></span></div>
     <div class="legend"><span><i class="k q"></i>In under 3 days so far</span><span><i class="k m"></i>3 to 30 days</span><span><i class="k l"></i>Over 30 days</span><span><i class="k e"></i>Empty compared with its fullest day</span></div>
@@ -195,8 +289,24 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
     <p class="muted">Thurston goes blank in early November because the county moved its roster to a new web address and the scraper had to catch up. Nisqually goes blank after Dec 11, when the scraper could no longer connect to its site. King DAJD only shows people booked since July 15, because tracking began in September and could look back about 60 days. Mason's daily roster is not in this data.</p>
   </section>
 
+  <section class="card rule" id="docs" data-embeddable>
+    <h2>How much of the jail is DOC</h2>
+    <p class="lead" data-docnow="ok">On <span data-draw="dn" data-source="docnow" data-field="as_of">—</span>, <b data-draw="dn" data-source="docnow" data-field="doc_inside">—</b> of the <b data-draw="dn" data-source="docnow" data-field="inside">—</b> people in <span data-draw="dn" data-source="docnow" data-field="jail">—</span> were there on a DOC hold.</p>
+    <p class="lead" data-docnow="none" hidden>This jail does not mark DOC holds, has fewer than 5, or does not show who is inside.</p>
+    <p>DOC holds stay longer than most bookings, so they pile up. A jail can book only a few and still be full of them.</p>
+    <div class="tw"><table class="dnt" data-source="docnow" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="inside_pct">Of people inside, %</th><th data-field="booking_pct">Of bookings, %</th><th data-field="doc_inside">On a DOC hold</th><th data-field="inside">Inside that day</th></tr></thead><tbody data-draw="dnBody"></tbody></table></div>
+    <p class="muted">Counted at the last update, Dec 22, except Nisqually, whose site went down on Dec 11. Some of these people have other charges too. The switch does not change this section. King DAJD only covers people booked since July 15. Mason marks DOC but does not have a count of who is inside. Jails with fewer than 5 people on a DOC hold are left out.</p>
+    <h3>How long a DOC hold lasts</h3>
+    <div data-doclen="ok">
+      <p>At <span data-draw="df" data-source="docfacts" data-field="jail">—</span>, the middle hold lasted <b data-draw="df" data-source="docfacts" data-field="median_days">—</b> days. Of <span data-draw="df" data-source="docfacts" data-field="holds">—</span> finished holds, <span data-draw="df" data-source="docfacts" data-field="over_30">—</span> went past 30 days.</p>
+      <div class="chart" data-draw="docChart" data-source="doclen"></div>
+      <p class="muted">Bookings where DOC was the only charge, rounded to the nearest day. Holds of about 3 days are probably an arrest, a hearing a couple of days later and a release, but the records do not say. Some of the short ones ended in a move to another jail.</p>
+    </div>
+    <p class="muted" data-doclen="few" hidden>Fewer than 30 finished DOC holds here, which is too few to chart. SCORE and Nisqually have the most.</p>
+  </section>
+
   <section class="sec rule" id="jail">
-    <div class="pickrow"><h2>One jail up close</h2><select class="dash-select" data-draw="jailPick" aria-label="Jail" data-source="jails"></select></div>
+    <div class="pickrow"><h2>One jail up close</h2><select class="dash-select" data-draw="jailPick" aria-label="Jail" data-source="jails"></select><label class="tick doc"><input type="checkbox" data-doc><span>Leave out DOC holds</span></label></div>
     <p class="muted"><span data-draw="k" data-source="jails" data-field="cohort_bookings">—</span> bookings since <span data-draw="k" data-source="jails" data-field="since">—</span>, each followed for at least 30 days. <span data-draw="k" data-source="jails" data-field="note" data-blank="1"></span></p>
     <div class="tiles" id="kpis">
       <div class="stat"><span class="big"><span data-draw="k" data-source="jails" data-field="median_hours">—</span> h</span><span class="muted">Median stay</span></div>
@@ -216,13 +326,33 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
         <div data-twin="ok"><p>The jail most like this one is <button class="link" data-act="twin"><b data-draw="tw" data-source="twins" data-field="twin">—</b></button>. Their stays run <b data-draw="tw" data-source="twins" data-field="curve_gap">—</b> points apart on average, and <b data-draw="tw" data-source="twins" data-field="charge_overlap">—</b>% of their charges line up.</p>
         <div class="legend"><span><i class="ln q"></i>This jail</span><span><i class="ln s"></i>Its twin</span><span><i class="ln o"></i>Everyone else</span></div>
         <div class="chart" data-draw="twinChart" data-source="curves twins"></div>
-        <p class="muted">Share still in, by days since booking. Every jail is timed from midnight here so the ones without booking times can be compared.</p></div>
+        <p class="muted">Share still in, by days since booking.</p></div>
         <p data-twin="few" hidden>This jail has too few bookings to match with another one.</p>
+      </section>
+      <section class="card" id="jail-flow" data-embeddable>
+        <h3>Who comes in, and who is in a bed</h3>
+        <div data-rows="flow"><p class="muted">Share of bookings by most serious charge, next to the share of the people actually in jail on an average day over the last month.</p>
+        <div class="legend"><span><i class="k q"></i>Of bookings</span><span><i class="k l"></i>Of people in a bed</span></div>
+        <div class="chart" data-draw="flowRows" data-source="flow"></div></div>
+        <p data-norows="flow" hidden>This jail is too small for this, or the data cannot show who is in it on a given day.</p>
+      </section>
+      <section class="card" id="jail-doors" data-embeddable>
+        <h3>The doors, hour by hour</h3>
+        <p class="docnote" data-docoff hidden>DOC holds are still counted here.</p>
+        <p class="muted">Every hour of the week. Brighter means more people came through.</p>
+        <div data-door="in"><h4>In</h4><p>The busiest day is <b data-draw="ck" data-source="clocks" data-field="in_day">—</b> and the busiest hour is <b data-draw="ck" data-source="clocks" data-field="in_peak">—</b>.</p>
+        <div class="chart" data-draw="doorIn" data-source="clock"></div></div>
+        <p data-nodoor="in" hidden>Not enough booking times from this jail to show people coming in.</p>
+        <div data-door="out"><h4>Out</h4><p>The busiest day is <b data-draw="ck" data-source="clocks" data-field="out_day">—</b> and the busiest hour is <b data-draw="ck" data-source="clocks" data-field="out_peak">—</b>. Only <b data-draw="ck" data-source="clocks" data-field="out_weekend_pct">—</b>% of releases land on a weekend, which is two days out of seven.</p>
+        <div class="chart" data-draw="doorOut" data-source="clock"></div>
+        <p class="muted" data-rounded hidden><span data-draw="ck" data-source="clocks" data-field="out_rounded_pct">—</span>% of this jail's release times are exactly on the hour or half hour, so staff may be rounding them.</p></div>
+        <p data-nodoor="out" hidden>Not enough official release times from this jail to show people going out.</p>
       </section>
       <section class="card" id="jail-charges" data-embeddable>
         <h3>Stays by charge type</h3>
         <p class="muted">A booking counts in every type it has a charge in, out of the bookings that list charges. Only some jails say when a charge is a missed-court warrant, so a low number there can just mean nobody wrote it down.</p>
-        <div class="tw"><table data-source="charges" data-row-key="key"><thead><tr><th data-field="category">Charge type</th><th data-field="bookings">Bookings</th><th data-field="pct_of_bookings">Share, %</th><th data-field="median_hours">Median stay, h</th></tr></thead><tbody data-draw="chBody"></tbody></table></div>
+        <p class="muted">The median is the middle stay. The average adds up all the time and splits it evenly, so a few very long stays pull it way up. Long stays still going are only partly counted, so the real averages are higher.</p>
+        <div class="tw"><table data-source="charges" data-row-key="key"><thead><tr><th data-field="category">Charge type</th><th data-field="bookings">Bookings</th><th data-field="pct_of_bookings">Share, %</th><th data-field="median_hours">Median stay,&nbsp;h</th><th data-field="mean_hours">Average stay,&nbsp;h</th></tr></thead><tbody data-draw="chBody"></tbody></table></div>
       </section>
       <div class="stack">
       <section class="card" id="jail-hours" data-embeddable data-rows="hours">
@@ -236,24 +366,51 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
       <section class="card" id="jail-demo" data-embeddable data-rows="demographics">
         <h3>Race and sex on record</h3>
         <div class="tw"><table data-source="demographics" data-row-key="key"><thead><tr><th data-field="group">Group</th><th data-field="bookings">Bookings</th><th data-field="pct">Share, %</th><th data-field="median_hours">Median stay, h</th></tr></thead><tbody data-draw="dmBody"></tbody></table></div>
+        <div class="rc" data-rows="racecounty" hidden>
+          <h4>Next to who lives in the county</h4>
+          <p><b data-draw="rc" data-source="racecounty" data-field="group">—</b> people are <b data-draw="rc" data-source="racecounty" data-field="county_pct">—</b>% of the county and <b data-draw="rc" data-source="racecounty" data-field="booking_pct">—</b>% of bookings. That is <b data-draw="rc" data-source="racecounty" data-field="times">—</b> times their share.</p>
+          <div class="tw"><table data-source="racecounty" data-row-key="key"><thead><tr><th data-field="group">Race on record</th><th data-field="booking_pct">Bookings, %</th><th data-field="county_pct">County, %</th><th data-field="times">Times their share</th></tr></thead><tbody data-draw="rcBody"></tbody></table></div>
+          <p class="muted">1.0 means booked in line with their share of the county. This counts who gets booked, which is not the same as who commits crimes, and some people booked here live somewhere else. County shares are 2025 Census estimates for people of one race. The Census also has a two or more races group that jails do not use, so some of these run a little high.</p>
+        </div>
+        <p class="muted" data-norace="many" hidden>There is no county comparison here, because this jail holds people for cities in several counties and for the state.</p>
+        <p class="muted" data-norace="none" hidden>The records from this jail do not give race.</p>
       </section>
       </div>
     </div>
   </section>
 
+  <section class="card rule" id="moves" data-embeddable>
+    <h2>Released, or just moved?</h2>
+    <p class="docnote" data-docoff hidden>DOC holds are still counted in this section.</p>
+    <p class="lead">At least <b data-draw="mf" data-source="movefacts" data-field="pct" data-row="0">—</b>% of releases are followed by a booking at another jail within a day. Those people look like they stayed <b data-draw="mf" data-source="movefacts" data-field="stay_here" data-row="0" data-dur="1">—</b>. The whole trip, jail to jail, was <b data-draw="mf" data-source="movefacts" data-field="whole_trip" data-row="0" data-dur="1">—</b>.</p>
+    <div class="oddsgrid">
+      <div class="answer">
+        <h3 data-draw="jn" data-source="jails" data-field="jail">—</h3>
+        <div data-mv="ok"><p>At least <b data-draw="mv" data-source="movesum" data-field="moved_pct">—</b>% of people released from here turned up at another jail within a day.</p>
+        <p data-mvtrip>Their middle stay here was <b data-draw="mv" data-source="movesum" data-field="stay_here" data-dur="1">—</b>. The whole trip was <b data-draw="mv" data-source="movesum" data-field="whole_trip" data-dur="1">—</b>.</p></div>
+        <p data-mv="few" hidden>Fewer than 5 people were matched going from here to another jail.</p>
+        <div class="mvl" data-draw="mvList" data-source="moves"></div>
+      </div>
+      <div><div class="legend"><span><i class="k l"></i>Leaving this jail</span><span><i class="k q"></i>Arriving here</span><span><i class="k o"></i>Between other jails</span></div>
+      <div class="chart" data-draw="arcs" data-source="moves" style="min-height:560px"></div></div>
+    </div>
+    <p class="muted">Jails run north to south. Thicker lines are more people, and pairs with fewer than 5 are left out. Snohomish County is not tracked, so someone moved from there to SCORE just looks like a new booking. People are matched by last name, first name and middle initial. The names are never saved, only these totals. The <b data-draw="mf" data-source="movefacts" data-field="right_jail" data-row="0">—</b>% of records with a middle initial are used, which is why this says at least. King DAJD and SCORE give a reason for each release, and <b data-draw="mf" data-source="movefacts" data-field="marked" data-row="0">—</b>% of the ones matched here were marked as transfers.</p>
+  </section>
+
   <section class="card rule" id="versus" data-embeddable>
     <h2>Head to head</h2>
-    <div class="pickrow"><select class="dash-select" data-draw="jailPick" aria-label="First jail" data-source="jails"></select><span class="vs">against</span><select class="dash-select s" data-draw="vsPick" aria-label="Second jail" data-source="versus"></select></div>
+    <div class="pickrow"><select class="dash-select" data-draw="jailPick" aria-label="First jail" data-source="jails"></select><span class="vs">against</span><select class="dash-select s" data-draw="vsPick" aria-label="Second jail" data-source="versus"></select><label class="tick doc"><input type="checkbox" data-doc><span>Leave out DOC holds</span></label></div>
     <div data-vs="ok"><p>These two are really different on <b data-draw="v" data-source="tally" data-field="real" data-row="0">—</b> of <b data-draw="v" data-source="tally" data-field="all" data-row="0">—</b> things.</p>
     <div class="chart" data-draw="vsRows" data-source="versus" style="min-height:896px"></div>
-    <p class="muted">Typical means the middle one: half of stays were shorter and half were longer. The thin line on each bar is the likely range. Really different means the gap held up in 99% of 2,000 random redraws of the bookings, and probably different means 95%. <span data-vsclock hidden>One of these jails has no booking times, so both are timed from midnight here and read longer than elsewhere on the page.</span> <span data-vsmason hidden>Mason only counts finished stays, so its long stays read a little low.</span></p></div>
+    <p class="muted">Typical means the middle one: half of stays were shorter and half were longer. The thin line on each bar is the likely range. Really different means the gap held up in 99% of 2,000 random redraws of the bookings, and probably different means 95%. <span data-vsclock hidden>One of these jails leaves off booking times, so its stays can read a few hours short.</span> <span data-vsmason hidden>Mason only counts finished stays, so its long stays read a little low.</span></p></div>
     <p data-vs="few" hidden>One of these has too few bookings to compare, or they are the same jail.</p>
   </section>
 
   <section class="card rule" id="compare" data-embeddable>
     <h2>Every jail side by side</h2>
-    <p class="muted">Click a column to sort and a row to open that jail. A ~ means the number can be off by up to a day because the jail leaves off booking times, or by a few hours in Kitsap.</p>
-    <div class="tw"><table data-source="jails" data-row-key="jail" id="cmpTable">
+    <p class="muted">Click a column to sort and a row to open that jail. A ~ means the jail leaves off booking times, so stays start when the scraper first saw the person and can read a few hours short.</p>
+    <label class="tick doc"><input type="checkbox" data-doc><span>Leave out DOC holds</span></label>
+    <div class="tw"><table data-source="jails" data-row-key="key" id="cmpTable">
       <thead><tr><th data-field="jail" tabindex="0">Jail</th><th data-field="cohort_bookings" tabindex="0">Bookings</th><th data-field="median_hours" tabindex="0">Median stay, h</th><th data-field="pct_24h" tabindex="0">Out in 24 h, %</th><th data-field="pct_72h" tabindex="0">Out in 72 h, %</th><th data-field="short_beddays_pct" tabindex="0">Jail time those use, %</th><th data-field="top10_beddays_pct" tabindex="0">Jail time the longest 10% use, %</th><th data-field="pct_over_30d" tabindex="0">Over 30 days, %</th></tr></thead>
       <tbody data-draw="cmpBody"></tbody>
     </table></div>
@@ -261,8 +418,8 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
 
   <section class="card rule" id="feeds" data-embeddable>
     <h2>Can you trust these numbers?</h2>
-    <p class="muted">This is about the records each jail puts out and how well they were tracked. It says nothing about the jail itself.</p>
-    <div class="tw"><table class="trust" data-source="trust" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="verdict">Its numbers</th><th data-field="why">Why</th></tr></thead><tbody data-draw="trustBody"></tbody></table></div>
+    <p class="muted">This is about the records each jail puts out and how well they were tracked. Complete records means good paperwork. It does not mean a good jail.</p>
+    <div class="tw"><table class="trust" data-source="trust" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="verdict">Its records</th><th data-field="why">Why</th></tr></thead><tbody data-draw="trustBody"></tbody></table></div>
     <p class="muted">Most jails have only been tracked since September or October, so stays of several months cannot be fully measured there yet.</p>
     <h3>Days the tracking was working</h3>
     <div class="legend"><span><i class="k l"></i>Working</span><span><i class="k b"></i>Nothing came in, bookings missing</span><span>Blank: not tracked yet</span></div>
@@ -275,28 +432,41 @@ body{margin:0;background:#121910}.wj .top .home{color:var(--ink);font-family:var
     </details>
   </section>
 
+  <section class="card band" id="limits" data-embeddable>
+    <h2>What these numbers can't tell you</h2>
+    <p class="lead">They say when someone was booked, what for, and when they left. They do not say how anyone was treated in between.</p>
+    <p>Nothing here shows whether a jail was clean, whether people got their medication, or whether anyone answered the call button. A jail can keep perfect records and still be a terrible place to be locked up.</p>
+    <h3>When someone dies</h3>
+    <p>Washington cities and counties have to review every unexpected death in their jails, and the state posts the reviews. It has posted <b data-draw="rv" data-source="reviewsum" data-field="reviews" data-row="0">—</b> for <b data-draw="rv" data-source="reviewsum" data-field="jails" data-row="0">—</b> of the jails on this page, going back to 2022. Each date below opens one.</p>
+    <div class="tw"><table class="rvt" data-source="reviewed" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="reviews">Reviews posted</th><th data-field="newest">When each was posted</th></tr></thead><tbody data-draw="rvBody"></tbody></table></div>
+    <p class="muted">Bigger jails hold more people, so do not read this as a ranking. A jail that is missing here has no review posted, which does not prove nobody died: reviews can take months, and a death from an illness already on record does not need one. The reviews can be hard to read. Counted Dec 27, 2026 from the <a href="https://doh.wa.gov/nus/node/13569" target="_blank" rel="noopener">state health department's list</a>. A review posted more than once counts once.</p>
+  </section>
+
   <details id="method">
     <summary>How this was measured</summary>
     <ul>
-      <li>Source: wa-jails.db, built Dec 22, 2026 from every county monitor, plus Mason's own tables. Each King County feed (DAJD, SCORE, Kent, Kirkland, Issaquah) is its own jail. Wahkiakum has too few bookings for stay numbers.</li>
+      <li>Source: wa-jails.db, built Dec 22, 2026 from every county monitor, plus Mason's own tables and 124 earlier Thurston bookings that file leaves out. Each King County feed (DAJD, SCORE, Kent, Kirkland, Issaquah) is its own jail. Wahkiakum has too few bookings for stay numbers.</li>
       <li>Stays count bookings made after each scraper started, with at least 30 days to see what happened (booked by Nov 22, or Nov 11 for Nisqually). People already in jail at the start are left out, since only the long holds were caught. Stays still open count up to Dec 22, or Dec 11 for Nisqually.</li>
       <li>Bookings from days when a scraper was down are left out: Thurston Oct 31 to Nov 6, and Kitsap before Apr 28. Clallam was down Oct 31 to Nov 10 too, but its county keeps released people listed, so those bookings were filled in afterward and count here.</li>
       <li>King DAJD publishes its times in UTC, and they are converted to Pacific here. Its feed only holds people booked since July 15.</li>
       <li>Pierce releases before Sep 21 were timed by the scraper and ran about 49 hours late. That much is taken off each one.</li>
       <li>Mason releases have no booking number, so they are linked to bookings by name, and only finished stays are counted. Its charges come from the text on each booking and use Mason's own broad types.</li>
-      <li>Clark, Nisqually and Thurston publish booking dates without times, so their stays are measured from midnight. Kitsap leaves the booking date off most records, so its stays start when the scraper first saw the person.</li>
+      <li>Clark, Nisqually and Thurston publish booking dates without times, and Kitsap left the booking date off most records. Their stays start when the scraper first saw the person. At jails that do give a time, that is usually 1 to 6 hours after booking. The few releases that only have a date are counted from midnight to midnight.</li>
       <li>The odds use a 95% range for a share. Bookings that never list a charge show up only when any charge is picked. Missed court only means every charge is a missed-court or failure-to-comply warrant, so those bookings can also show up under the charge the warrant was for.</li>
       <li>The what-if beds are the average number of people at noon who would already have been out under the rule. The missed-court rule covers people whose every charge is a missed-court or failure-to-comply warrant. The bail rule covers people with a bail amount on every charge. The weekend rule only counts the extra wait in the first three days.</li>
+      <li>Same charge uses each jail's own bookings, and a jail needs 15 of them to show. The likely range comes from redrawing those bookings 2,000 times. A middle stay past 30 days is shown as 30+ days, because newer logs cannot measure further.</li>
+      <li>A move is a release followed by a booking at a different jail, starting no more than 24 hours after or 8 hours before it. The few bookings with only a date get a window that opens a day earlier. The whole trip runs from the first booking to the last release, or to the last update for people still in.</li>
+      <li>A DOC hold is a booking where a charge, a court or a hold from another agency names the Department of Corrections or community custody. Some jails write the original charge next to it, and those count as DOC holds, not as the old charge. Mason gives a court for only some bookings, so its probation and parole violations without one count as DOC too, because 54 of the 62 that have one do. Grays Harbor, Kent, Kirkland, Issaquah, Kittitas and Wahkiakum do not mark them. With the switch on, any booking with a DOC hold is left out, even when it has other charges.</li>
       <li>Twins are scored half on how fast people get out and half on the mix of most serious charges.</li>
       <li>Charge types and arresting agencies with fewer than 5 bookings at a jail are left out or counted as Other.</li>
-      <li>No names or exact booking dates are on this page or in its files.</li>
+      <li>No names or exact booking dates are on this page or in its files. Names were used once, in memory, to link Mason releases and to match moves between jails.</li>
     </ul>
   </details>
 </div>
 </div>
-<noscript><p style="color:#f7f3e8;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
-<script src="/stays/d3.min.js"></script>
-<script src="/stays/dash.js"></script>
-<script src="/stays/app.js"></script>
+<noscript><p style="color:#262a30;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
+<script src="/stays/d3.min.js?v=20261228"></script>
+<script src="/stays/dash.js?v=20261228"></script>
+<script src="/stays/app.js?v=20261228"></script>
 </body>
 </html>
