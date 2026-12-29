@@ -2,7 +2,7 @@
 // the light/dark palette, the dateline + masthead, and the dark-mode toggle.
 // The hub (/api/status) and the Mason roster (/api/history) are built from
 // these, so a tweak here (spacing, a color) lands on every page at once.
-import { HUB_THEME_VARS } from './theme.js';
+import { HUB_THEME_VARS, GRAY_THEME_VARS } from './theme.js';
 
 // Applies a saved theme before the page paints, so it never flashes light.
 // Goes in <head>, ahead of the stylesheet.
@@ -110,3 +110,32 @@ export const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;
 // Today's date as the dateline shows it, in Pacific time.
 export const todayLinePST = () => new Date().toLocaleDateString('en-US',
   { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+// Gray look: add after BASE_CSS. Fonts are served by the /stays route.
+// Masthead becomes a solid gray bar; headings use a tall narrow face.
+export const GRAY_CSS = `
+    ${GRAY_THEME_VARS}
+    @font-face { font-family: 'WJ Head'; src: url('/stays/barlowcond.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'WJ Body'; src: url('/stays/lato400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'WJ Body'; src: url('/stays/lato700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'WJ Body'; src: url('/stays/lato900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+    body { font-family: 'WJ Body', Lato, 'Helvetica Neue', Arial, sans-serif; }
+    .serif { font-family: 'WJ Body', Lato, Arial, sans-serif; letter-spacing: 0; }
+    h1, h2, h3, .masthead .title, .section-head h2, .monitor-name { font-family: 'WJ Head', 'Barlow Condensed', 'Arial Narrow', sans-serif !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0.01em !important; }
+    .gray-bar { background: #3A3B40; color: #FFFFFF; box-shadow: 0 0 0 100vmax #3A3B40; clip-path: inset(0 -100vmax); padding-bottom: 16px; }
+    :root[data-theme="dark"] .gray-bar { background: #232427; box-shadow: 0 0 0 100vmax #232427; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gray-bar { background: #232427; box-shadow: 0 0 0 100vmax #232427; } }
+    .gray-bar .dateline, .gray-bar .dateline a { color: #D0D3D8; }
+    .gray-bar .masthead { border-top-color: #8A8F97; border-bottom: 0; }
+    .gray-bar .masthead .title { color: #FFFFFF; font-size: 64px; line-height: 0.95; }
+    .gray-bar .masthead nav a { color: #FFFFFF; border-color: #C3C9D1; }
+    .gray-bar .masthead nav a:hover { border-color: #FFFFFF; background: #46474C; }
+    .gray-bar .masthead nav a[aria-current="page"] { color: #F0C25B; border-color: #F0C25B; }
+    .gray-bar .theme-toggle { color: #FFFFFF; border-color: #C3C9D1; }
+    .gray-bar .theme-toggle:hover { border-color: #FFFFFF; }
+    .section-head h2 { font-size: 40px; }
+    .monitor-name { font-size: 22px; }
+    .ledger td { font-weight: 900; }
+    .monitor-count svg { color: var(--muted); }
+    .lede h1 { font-family: 'WJ Body', Lato, Arial, sans-serif !important; text-transform: none; font-weight: 700 !important; letter-spacing: 0 !important; }
+    @media (max-width: 600px) { .gray-bar .masthead .title { font-size: 46px; } }`;

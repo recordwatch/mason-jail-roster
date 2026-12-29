@@ -90,6 +90,27 @@ export const HUB_DARK_COLORS = {
   ledgerLast: 'transparent'
 };
 
+// Gray look (Dec 2026), shared with /stays: light gray page, charcoal gray
+// headings and bars, red, yellow and green only for data. Same keys as
+// HUB_COLORS, so a page switches by adding GRAY_THEME_VARS after BASE_CSS.
+// Text colors pass 4.5:1 on paper and card; map fills differ by 3:1 or more.
+export const GRAY_COLORS = {
+  paper: '#F3F4F6', ink: '#3A3B40', text: '#2B2E33', muted: '#5C636D',
+  rule: '#DCDFE4', ruleStrong: '#C3C9D1', rowHover: '#E9EBEE',
+  gold: '#B3302A', goldLight: '#DFAE45', live: '#3F8A50', warn: '#AD2A2E', bar: '#46474C',
+  errBg: '#FBEAEA', errEdge: '#D08A86', errText: '#7A2420',
+  mapMonitored: '#2F3034', mapRoster: '#7A7F88', mapNone: '#E4E6E9', mapNoneEdge: '#C3C9D1', mapStroke: '#FFFFFF',
+  buttonHover: '#2F3034', ledgerBg: '#FFFFFF', ledgerEdge: '#DCDFE4', ledgerTop: 'transparent', ledgerLast: 'transparent'
+};
+export const GRAY_DARK_COLORS = {
+  paper: '#2E2F33', ink: '#F4F5F7', text: '#DADDE1', muted: '#B4B8BF',
+  rule: '#44464B', ruleStrong: '#55575D', rowHover: '#3A3B40',
+  gold: '#F2857C', goldLight: '#F0C25B', live: '#86C995', warn: '#FF8F8A', bar: '#D0D3D8',
+  errBg: '#3A2626', errEdge: '#7A3A36', errText: '#F5CCCA',
+  mapMonitored: '#F4F5F7', mapRoster: '#8F949C', mapNone: '#3C3D42', mapNoneEdge: '#55575D', mapStroke: '#2E2F33',
+  buttonHover: '#D0D3D8', ledgerBg: '#3C3D42', ledgerEdge: '#55575D', ledgerTop: 'transparent', ledgerLast: 'transparent'
+};
+
 const varsOf = colors => Object.entries(colors).map(([k, v]) => `${toVar(k)}: ${v};`).join(' ');
 
 // Light by default; dark when the visitor's device prefers it, unless they
@@ -97,3 +118,7 @@ const varsOf = colors => Object.entries(colors).map(([k, v]) => `${toVar(k)}: ${
 export const HUB_THEME_VARS = `:root { ${varsOf(HUB_COLORS)} color-scheme: light; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${varsOf(HUB_DARK_COLORS)} color-scheme: dark; } }
     :root[data-theme="dark"] { ${varsOf(HUB_DARK_COLORS)} color-scheme: dark; }`;
+
+export const GRAY_THEME_VARS = `:root { ${varsOf(GRAY_COLORS)} color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${varsOf(GRAY_DARK_COLORS)} color-scheme: dark; } }
+    :root[data-theme="dark"] { ${varsOf(GRAY_DARK_COLORS)} color-scheme: dark; }`;

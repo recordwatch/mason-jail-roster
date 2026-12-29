@@ -10,7 +10,7 @@ import { extractBookings } from './parser.js';
 import { rosterDropCheck } from './roster-guard.js';
 import { renderHubMap, HUB_MAP_CSS, HUB_MONITORS } from './hub-map.js';
 import { THEME_VARS } from './theme.js';
-import { BASE_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
+import { BASE_CSS, GRAY_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
 import {
   fetchReleaseStats,
   computeTimeServed,
@@ -280,6 +280,7 @@ ${gaHead()}
   <meta name="description" content="Live jail data from ${totalJails} jail facilities in Washington State: ${inmateCount.toLocaleString('en-US')} people in custody right now.">
   <style>
     ${BASE_CSS}
+    ${GRAY_CSS}
     .lede { padding: 40px 0 28px; border-bottom: 1px solid var(--rule-strong); }
     .lede h1 { max-width: 860px; font-weight: 400; font-size: 28px; line-height: 1.25; letter-spacing: -0.6px; color: var(--ink); }
     .map-section { padding: 28px 0; border-bottom: 1px solid var(--rule-strong); }
@@ -297,6 +298,7 @@ ${HUB_MAP_CSS}
 </head>
 <body>
   <div class="wrapper">
+    <div class="gray-bar">
     ${renderMasthead({
       dateLeft: todayLine,
       dateRight: `<span class="live"><span class="live-dot" aria-hidden="true"></span>${checkLine}</span>`,
@@ -304,6 +306,7 @@ ${HUB_MAP_CSS}
       titleHref: '/api/status',
       nav: [{ href: '#counties', label: 'Counties' }, { href: '/stays', label: 'Jail statistics' }, { href: '/contact', label: 'Contact' }],
     })}
+    </div>
     <main>
       <section class="lede" aria-labelledby="lede-title">
         <h1 id="lede-title" class="serif">Live jail data from ${totalJails} jail facilities in Washington State.</h1>
