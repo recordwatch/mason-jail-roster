@@ -80,7 +80,7 @@
   all('input[data-doc]').forEach((r) => { r.onchange = () => dash.setParams({doc: r.checked ? 'out' : null}); });
   all('#oAt').forEach((r) => { r.oninput = () => dash.setParams({oAt: r.value}); });
   all('input[data-w]').forEach((r) => { r.oninput = () => dash.setParams(r.dataset.w === 'court' ? {wCourt: r.value} : r.dataset.w === 'bail' ? {wBail: r.value} : {wWeek: r.checked ? '1' : null}); });
-  all('[data-go]').forEach((b) => { b.onclick = () => { all('#' + b.dataset.go).forEach((e) => e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})); dash.setLink(b.dataset.go); }; });
+  all('[data-go]').forEach((b) => { b.onclick = () => { all('#' + b.dataset.go + ' details.fold').forEach((d, i) => { if (!i) d.open = true; }); all('#' + b.dataset.go).forEach((e) => e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})); dash.setLink(b.dataset.go); }; });
   all('[data-act="twin"]').forEach((b) => { b.onclick = () => { const t = rows('twins').find((r) => r.jail === cur() && num(r.rank) === 1); if (t) { dash.setParams({vs: t.twin}); all('#versus').forEach((e) => e.scrollIntoView({behavior: 'smooth'})); } }; });
   let sort = {k: 'median_hours', d: -1};
   all('#cmpTable th').forEach((h) => { const go = () => { const k = h.dataset.field; sort = {k, d: sort.k === k ? -sort.d : k === 'jail' ? 1 : -1}; dash.draw('cmpBody'); all('#cmpTable th').forEach((x) => x.setAttribute('aria-sort', x.dataset.field === sort.k ? (sort.d > 0 ? 'ascending' : 'descending') : 'none')); }; h.onclick = go; h.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; if (h.dataset.field === sort.k) h.setAttribute('aria-sort', 'descending'); });

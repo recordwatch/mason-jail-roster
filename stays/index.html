@@ -6,7 +6,7 @@
 <title>Washington Jail Statistics | Washington Jail Data</title>
 <meta name="description" content="How long people stay in 20 Washington jails, and how much of the jail time the longest stays use.">
 <!--GA-->
-<link rel="stylesheet" href="/stays/fonts.css?v=20261228">
+<link rel="stylesheet" href="/stays/fonts.css?v=20261229">
 <style>
 #dash-root{--dash-gutter:0}
 .wj{--ls:max(-2.2px,-.052em);--ground:#121910;--raised:#1b251e;--line:#2f4c71;--grid:#232f29;--ink:#f7f3e8;--soft:#a3a3a6;--quick:#c50c25;--mid:#76cb87;--midlit:#98efa4;--long:#51a72c;--hi:#51a72c;--second:#f62525;--bad:#fbc7cd;--copper:#dd8b52;
@@ -109,9 +109,9 @@ html:has(.wj){scroll-behavior:auto}
 .wj h4{font-size:15px;font-weight:650;margin:0;line-height:1.3}.wj .sub{display:grid;gap:12px;align-content:start;min-width:0}.wj [data-door],.wj [data-mv],.wj [data-rows=flow]{display:grid;gap:10px}.wj [data-door]+p+[data-door]{margin-top:14px}
 .wj .mvl{display:grid;gap:8px;margin-top:6px}.wj .mvr{display:grid;grid-template-columns:1fr auto;gap:3px 16px;max-width:16rem;margin-bottom:8px;color:var(--soft)}.wj .mvr b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}.wj .k.o{background:var(--soft);opacity:.5}.wj .rc{margin-top:34px}.wj .rc[hidden]{display:none}.wj .rc>*{margin:0}.wj .rc>*+*{margin-top:12px}.wj .rc .muted{margin-top:18px}.wj [data-norace]{margin-top:18px}.wj label.tick.doc{display:inline-flex;gap:9px;align-items:center;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}.wj label.tick.doc input{margin:0;width:18px;height:18px}.wj .docnote{color:var(--copper);font-weight:600;margin:0}.wj .links2 a,.wj #limits p a{color:var(--mid);text-underline-offset:3px}.wj .rvt td.links2{white-space:normal;text-align:left;line-height:1.75}.wj .rvt td.links2 a{white-space:nowrap;margin-right:10px}.wj .rvt th:last-child{text-align:left}.wj .rvt td{vertical-align:top}@media (max-width:760px){.wj .navdoc{display:none!important}}.wj .k.ring{border-radius:50%;background:none;border:2.5px solid var(--mid);width:12px;height:12px}
 
-/* Look borrowed from a scorecard layout: light gray page, slate blue, tall narrow headings, dark gray chart bands */
-.wj{--ls:0px;--disp:'WJ Body',Lato,'Helvetica Neue',Arial,sans-serif;--head:'WJ Head','Barlow Condensed','Arial Narrow',sans-serif;--slate:#56708c;--slatedk:#3f5670;
- --ground:#f3f4f6;--raised:#ffffff;--line:#56708c;--grid:#dcdfe4;--ink:#262a30;--soft:#5c636d;--quick:#6aaf78;--mid:#dfae45;--midlit:#c7962e;--long:#c0362f;--hi:#56708c;--second:#d86a3a;--bad:#ad2a2e;--copper:#b0601d;
+/* Gray look: light gray page, charcoal gray, tall narrow headings, dark gray chart bands */
+.wj{--ls:0px;--disp:'WJ Body',Lato,'Helvetica Neue',Arial,sans-serif;--head:'WJ Head','Barlow Condensed','Arial Narrow',sans-serif;--slate:#46474c;--slatedk:#2f3034;
+ --ground:#f3f4f6;--raised:#ffffff;--line:#46474c;--grid:#dcdfe4;--ink:#262a30;--soft:#5c636d;--quick:#6aaf78;--mid:#dfae45;--midlit:#c7962e;--long:#c0362f;--hi:#46474c;--second:#d86a3a;--bad:#ad2a2e;--copper:#b0601d;
  font-family:var(--disp);color:var(--ink);background:var(--ground)}
 .wj p,.wj li,.wj td,.wj label{font-family:var(--disp)}
 .wj h1,.wj h2,.wj h3,.wj summary,.wj th{font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:var(--slate)}
@@ -127,7 +127,7 @@ html:has(.wj){scroll-behavior:auto}
 .wj .top .dash-select{font-size:19px}
 .wj .dash-select.sm{border-width:1.5px;padding:4px 30px 4px 10px}
 /* top bar: solid slate, white text */
-.wj .top{--ground:var(--slatedk);background:var(--slatedk);color:#fff}
+.wj .top{--ground:#3a3b40;background:#3a3b40;color:#fff}
 .wj .top .links button{color:#e6ebf1;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:17px;letter-spacing:.03em}.wj .top .links button:hover{color:#fff}
 .wj .top .dash-select{background-color:#fff;color:var(--slatedk);border-color:#fff}
 .wj .top label.tick.doc{color:#fff}
@@ -136,15 +136,15 @@ html:has(.wj){scroll-behavior:auto}
 .wj .go{background:var(--slate)!important;color:#fff!important;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:12px 26px}
 .wj input[type=range]{accent-color:var(--slate)}.wj input[type=checkbox]{accent-color:var(--slate)}
 /* hero: light, slate headline */
-.wj header.band{--ground:#f3f4f6;--raised:#fff;--line:#56708c;--grid:#dcdfe4;--ink:#262a30;--soft:#5c636d;--quick:#6aaf78;--mid:#dfae45;--long:#c0362f}
+.wj header.band{--ground:#f3f4f6;--raised:#fff;--line:#46474c;--grid:#dcdfe4;--ink:#262a30;--soft:#5c636d;--quick:#6aaf78;--mid:#dfae45;--long:#c0362f}
 /* bands: dark gray like a chart panel */
-.wj .band:not(header),.wj #whatif{--ground:#46474c;--raised:#3c3d42;--line:#9aa3ae;--grid:#5a5c62;--ink:#f4f5f7;--soft:#d0d3d8;--quick:#86c995;--mid:#f0c25b;--long:#ec5a50;--hi:#cfe0f2;--slate:#ffffff;--slatedk:#ffffff;--second:#f2915f;--bad:#ff8f8a;--copper:#f2a35f}
+.wj .band:not(header),.wj #whatif{--ground:#46474c;--raised:#3c3d42;--line:#9aa3ae;--grid:#5a5c62;--ink:#f4f5f7;--soft:#d0d3d8;--quick:#86c995;--mid:#f0c25b;--long:#ec5a50;--hi:#ffffff;--slate:#ffffff;--slatedk:#ffffff;--second:#f2915f;--bad:#ff8f8a;--copper:#f2a35f}
 .wj .band:not(header) .dash-select,.wj #whatif .dash-select{background-color:#3c3d42;color:#fff;border-color:#c9ced5}
 .wj .band:not(header) td,.wj #whatif td{border-bottom-color:#64666c}.wj .band:not(header) tbody tr:hover td{background:#505157}
 /* cards: rounded light boxes */
 .wj .card.rule,.wj .sec.rule{border-top:0}
 .wj .muted{color:var(--soft)}
-.wj a{color:var(--slatedk)}.wj .band:not(header) a{color:#cfe0f2}
+.wj a{color:var(--slatedk)}.wj .band:not(header) a{color:#ffffff}
 .wj .docnote{color:var(--copper)}
 .wj .links2 a,.wj #limits p a{color:var(--slatedk)}
 .wj svg text{font-family:var(--disp)}
@@ -153,8 +153,13 @@ html:has(.wj){scroll-behavior:auto}
 .wj .top input[type=checkbox]{border-color:#fff;background:transparent}.wj .top input[type=checkbox]:checked{background:#fff}.wj .top input[type=checkbox]:checked::after{border-color:var(--slatedk)}
 @media (max-width:560px){.wj .top .dash-select{font-size:16px;max-width:58vw;padding:5px 28px 5px 9px}}
 .wj .band:not(header),.wj #whatif{color:var(--ink)}.wj .band:not(header) p,.wj #whatif p{color:var(--ink)}.wj .band:not(header) .muted,.wj #whatif .muted{color:var(--soft)}
-.wj [data-draw=heart],.wj [data-draw=heart]~*,.wj .legend:has(+[data-draw=heart]){--long:#6c8aa8;--bad:#c0362f}
+.wj [data-draw=heart],.wj [data-draw=heart]~*,.wj .legend:has(+[data-draw=heart]){--long:#8a8f97;--bad:#c0362f}
 .wj td.lv-good{color:#3f8a50}.wj td.lv-small{color:var(--copper)}.wj td.lv-big{color:var(--bad)}
+.wj details.fold{border-top:0;padding-top:0}.wj details.fold+details.fold{margin-top:22px;border-top:1px solid var(--grid);padding-top:22px}
+.wj details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px}.wj details.fold>summary::-webkit-details-marker{display:none}
+.wj details.fold>summary h2{margin:0}.wj details.fold>summary::after{content:'+';font-family:var(--head);font-size:40px;line-height:1;color:var(--slate);margin-left:auto}.wj details.fold[open]>summary::after{content:'\2212'}
+.wj details.fold>*:not(summary){margin-top:14px}
+html,body{background:#f3f4f6}
 body{margin:0;background:#f3f4f6}.wj .top .home{color:#fff;font-family:var(--disp);letter-spacing:-.02em;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.wj .top .home:hover{color:#dfe7f0;text-decoration:underline}@media (max-width:860px){.wj .top{flex-wrap:wrap}.wj .top .home{flex-basis:100%}}
 </style>
 </head>
@@ -416,22 +421,6 @@ body{margin:0;background:#f3f4f6}.wj .top .home{color:#fff;font-family:var(--dis
     </table></div>
   </section>
 
-  <section class="card rule" id="feeds" data-embeddable>
-    <h2>Can you trust these numbers?</h2>
-    <p class="muted">This is about the records each jail puts out and how well they were tracked. Complete records means good paperwork. It does not mean a good jail.</p>
-    <div class="tw"><table class="trust" data-source="trust" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="verdict">Its records</th><th data-field="why">Why</th></tr></thead><tbody data-draw="trustBody"></tbody></table></div>
-    <p class="muted">Most jails have only been tracked since September or October, so stays of several months cannot be fully measured there yet.</p>
-    <h3>Days the tracking was working</h3>
-    <div class="legend"><span><i class="k l"></i>Working</span><span><i class="k b"></i>Nothing came in, bookings missing</span><span>Blank: not tracked yet</span></div>
-    <div class="chart" data-draw="heart" data-source="heartbeat trust" style="min-height:550px"></div>
-    <details class="more"><summary>Show every check</summary>
-      <p class="muted">Yes is always the good answer.</p>
-      <div class="tw chart" data-draw="checkGrid" data-source="checks" style="min-height:200px"></div>
-      <h3>The checks for <span data-draw="jn" data-source="jails" data-field="jail">—</span></h3>
-      <div class="checks" data-draw="jailChecks" data-source="checks"></div>
-    </details>
-  </section>
-
   <section class="card band" id="limits" data-embeddable>
     <h2>What these numbers can't tell you</h2>
     <p class="lead">They say when someone was booked, what for, and when they left. They do not say how anyone was treated in between.</p>
@@ -462,11 +451,29 @@ body{margin:0;background:#f3f4f6}.wj .top .home{color:#fff;font-family:var(--dis
       <li>No names or exact booking dates are on this page or in its files. Names were used once, in memory, to link Mason releases and to match moves between jails.</li>
     </ul>
   </details>
+
+  <section class="card rule" id="feeds" data-embeddable>
+    <details class="fold"><summary><h2>Can you trust these numbers?</h2></summary>
+    <p class="muted">This is about the records each jail puts out and how well they were tracked. Complete records means good paperwork. It does not mean a good jail.</p>
+    <div class="tw"><table class="trust" data-source="trust" data-row-key="jail"><thead><tr><th data-field="jail">Jail</th><th data-field="verdict">Its records</th><th data-field="why">Why</th></tr></thead><tbody data-draw="trustBody"></tbody></table></div>
+    <p class="muted">Most jails have only been tracked since September or October, so stays of several months cannot be fully measured there yet.</p>
+    <details class="more"><summary>Show every check</summary>
+      <p class="muted">Yes is always the good answer.</p>
+      <div class="tw chart" data-draw="checkGrid" data-source="checks" style="min-height:200px"></div>
+      <h3>The checks for <span data-draw="jn" data-source="jails" data-field="jail">—</span></h3>
+      <div class="checks" data-draw="jailChecks" data-source="checks"></div>
+    </details>
+    </details>
+    <details class="fold"><summary><h2>Days the tracking was working</h2></summary>
+    <div class="legend"><span><i class="k l"></i>Working</span><span><i class="k b"></i>Nothing came in, bookings missing</span><span>Blank: not tracked yet</span></div>
+    <div class="chart" data-draw="heart" data-source="heartbeat trust" style="min-height:550px"></div>
+    </details>
+  </section>
 </div>
 </div>
 <noscript><p style="color:#262a30;font:16px Arial;padding:24px">This page draws its charts with JavaScript, so it needs it turned on.</p></noscript>
-<script src="/stays/d3.min.js?v=20261228"></script>
-<script src="/stays/dash.js?v=20261228"></script>
-<script src="/stays/app.js?v=20261228"></script>
+<script src="/stays/d3.min.js?v=20261229"></script>
+<script src="/stays/dash.js?v=20261229"></script>
+<script src="/stays/app.js?v=20261229"></script>
 </body>
 </html>
