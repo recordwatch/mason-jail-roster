@@ -2,7 +2,7 @@ import express from 'express';
 import fs from 'fs';
 import { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM, CONTACT_LOG_FILE } from '../config.js';
 import { gaHead } from '../analytics.js';
-import { BASE_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST } from '../page-chrome.js';
+import { BASE_CSS, GRAY_LIGHT_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST } from '../page-chrome.js';
 
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -142,6 +142,7 @@ ${gaHead()}
   ${THEME_HEAD_SCRIPT}
   <style>
     ${BASE_CSS}
+    ${GRAY_LIGHT_CSS}
     .wrapper { max-width: ${wide ? 900 : 720}px; }
     .page { padding-top: 32px; max-width: ${wide ? 720 : 560}px; }
     h1 { font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--ink); }
@@ -180,6 +181,7 @@ ${gaHead()}
     ${renderMasthead({
       dateLeft: todayLinePST(),
       dateRight: '',
+      light: true,
       title: 'Washington Jail Data',
       titleHref: '/api/status',
       nav: [{ href: '/api/status#counties', label: 'Counties' }, { href: '/contact', label: 'Contact', current: title === 'Contact' }],

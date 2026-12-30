@@ -10,7 +10,7 @@ import { extractBookings } from './parser.js';
 import { rosterDropCheck } from './roster-guard.js';
 import { renderHubMap, HUB_MAP_CSS, HUB_MONITORS } from './hub-map.js';
 import { THEME_VARS } from './theme.js';
-import { BASE_CSS, GRAY_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
+import { BASE_CSS, GRAY_CSS, GRAY_LIGHT_CSS, THEME_HEAD_SCRIPT, renderMasthead, todayLinePST, escapeHtml } from './page-chrome.js';
 import {
   fetchReleaseStats,
   computeTimeServed,
@@ -687,6 +687,15 @@ app.get('/api/history', (req, res) => {
     return parts.join(' ');
   }
 
+  // "Dec 30, 2026, 2:05 PM": the same style as the dateline at the top of the
+  // page (month spelled out, 12-hour clock, no seconds). Display only.
+  function prettyRosterTime(date) {
+    if (!date || isNaN(date.getTime())) return '';
+    const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const clock = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return `${day}, ${clock}`;
+  }
+
   function buildInmateRow(line, type = 'booked') {
     const namePart = line.split(' | ')[0] || 'Unknown';
     // Reconstruct "MM/DD/YY HH:MM:SS" for display regardless of whether the
@@ -694,7 +703,7 @@ app.get('/api/history', (req, res) => {
     // date-only entries (time genuinely unknown) fall through to blank, same
     // as before the ISO migration.
     const timeMatch = line.match(/(?:Booked|Released):\s+(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}\s+\d{1,2}:\d{2}:\d{2})/);
-    const time = timeMatch ? formatShortDateTime(parseBookingDate(timeMatch[1])) : '';
+    const time = timeMatch ? prettyRosterTime(parseBookingDate(timeMatch[1])) : '';
     const chargesMatch = line.match(/Charges:\s+(.+)$/);
     const charges = chargesMatch ? chargesMatch[1].trim() : '';
     const timeServedMatch = line.match(/Time served:\s+([^|(]+)/);
@@ -753,6 +762,7 @@ ${gaHead()}
   ${THEME_HEAD_SCRIPT}
   <style>
     ${BASE_CSS}
+    ${GRAY_LIGHT_CSS}
     .wrapper { max-width: 900px; }
     .lede { padding: 32px 0 8px; display: flex; flex-direction: column; gap: 18px; }
     .lede p { font-size: 24px; line-height: 1.3; letter-spacing: -0.6px; color: var(--ink); }
@@ -797,6 +807,7 @@ ${gaHead()}
     ${renderMasthead({
       dateLeft: '<a href="/api/status">Washington Jail Data</a>',
       dateRight: todayLinePST(),
+      light: true,
       title: 'Mason County',
       titleHref: '/api/history',
       nav: [
@@ -1276,6 +1287,7 @@ ${gaHead()}
   ${THEME_HEAD_SCRIPT}
   <style>
     ${BASE_CSS}
+    ${GRAY_LIGHT_CSS}
     .wrapper { max-width: 900px; }
     .lede { padding: 32px 0 0; }
     .lede p { font-size: 24px; line-height: 1.3; letter-spacing: -0.6px; color: var(--ink); }
@@ -1314,6 +1326,7 @@ ${gaHead()}
     ${renderMasthead({
       dateLeft: '<a href="/api/status">Washington Jail Data</a>',
       dateRight: todayLinePST(),
+      light: true,
       title: 'Mason County',
       titleHref: '/api/history',
       nav: [
