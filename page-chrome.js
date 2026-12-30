@@ -86,10 +86,11 @@ export const THEME_TOGGLE_SCRIPT = `<script>
 
 // The dateline (left and right, HTML) above a masthead with the page title
 // and its nav links ({ href, label, current }), ending with the toggle.
-export function renderMasthead({ dateLeft, dateRight, title, titleHref, nav }) {
+export function renderMasthead({ dateLeft, dateRight, title, titleHref, nav, light = false }) {
   const links = nav.map(n =>
     `<a href="${n.href}"${n.current ? ' aria-current="page"' : ''}>${n.label}</a>`).join('\n          ');
-  return `<header>
+  // light: the light-only gray look (no dark toggle, bar wrapped in .gray-bar).
+  const header = `<header>
       <div class="dateline">
         <span>${dateLeft}</span>
         <span>${dateRight}</span>
@@ -97,11 +98,14 @@ export function renderMasthead({ dateLeft, dateRight, title, titleHref, nav }) {
       <div class="masthead">
         <a class="title serif" href="${titleHref}">${title}</a>
         <nav aria-label="Main">
-          ${links}
-          ${TOGGLE_BUTTON}
+          ${links}${light ? '' : `
+          ${TOGGLE_BUTTON}`}
         </nav>
       </div>
-    </header>
+    </header>`;
+  return light
+    ? `<div class="gray-bar">\n    ${header}\n    </div>`
+    : `${header}
     ${THEME_TOGGLE_SCRIPT}`;
 }
 
@@ -138,4 +142,48 @@ export const GRAY_CSS = `
     .ledger td { font-weight: 900; }
     .monitor-count svg { color: var(--muted); }
     .lede h1 { font-family: 'WJ Body', Lato, Arial, sans-serif !important; text-transform: none; font-weight: 700 !important; letter-spacing: 0 !important; }
+    @media (max-width: 600px) { .gray-bar .masthead .title { font-size: 46px; } }`;
+
+
+// Light-only gray look for the Mason roster, Mason statistics and Contact
+// pages (user's call 2026-12-30: no dark mode, cream page). Add after
+// BASE_CSS, and pass light: true to renderMasthead. The variables use
+// :root:root:root so they win over BASE_CSS's dark-mode rules even if a
+// visitor still has a saved dark choice. Names are Cardo italic in a lighter
+// card, as on the county sites; the double line under the header stays.
+// Text colors pass 4.5:1 on the cream paper and on the white panel.
+export const GRAY_LIGHT_CSS = `
+    :root:root:root {
+      --paper: #F2EFE6; --ink: #3A3B40; --text: #2B2E33; --muted: #5C636D;
+      --rule: #DDD8CA; --rule-strong: #C2BCAA; --row-hover: #E9E5D9;
+      --gold: #B3302A; --gold-light: #DFAE45; --live: #26703A; --warn: #AD2A2E; --bar: #46474C;
+      --err-bg: #FBEAEA; --err-edge: #D08A86; --err-text: #7A2420;
+      --button-hover: #2F3034; --ledger-bg: #FFFFFF; --ledger-edge: #DDD8CA;
+      --name-box: #AFA894; --name-fill: #FBF9F4;
+      color-scheme: light;
+    }
+    @font-face { font-family: 'WJ Head'; src: url('/stays/barlowcond.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'WJ Body'; src: url('/stays/lato400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'WJ Body'; src: url('/stays/lato700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'WJ Body'; src: url('/stays/lato900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+    @font-face { font-family: 'Cardo'; src: url('/fonts/Cardo-Italic-latin.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Cardo'; src: url('/fonts/Cardo-Italic-latin-ext.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    body { font-family: 'WJ Body', Lato, 'Helvetica Neue', Arial, sans-serif; }
+    .serif { font-family: 'WJ Body', Lato, Arial, sans-serif; letter-spacing: 0; }
+    h1, h2, h3, .masthead .title, .date-label { font-family: 'WJ Head', 'Barlow Condensed', 'Arial Narrow', sans-serif !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0.01em !important; }
+    .lede p { font-weight: 700; letter-spacing: 0 !important; }
+    .gray-bar { position: relative; isolation: isolate; color: #FFFFFF; padding-bottom: 16px; }
+    .gray-bar::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #3A3B40; }
+    .gray-bar .dateline, .gray-bar .dateline a { color: #D0D3D8; }
+    .gray-bar .live-dot { background: #86C995; }
+    .gray-bar .masthead { border-top-color: #8A8F97; border-bottom-color: #C3C9D1; }
+    .gray-bar .masthead .title { color: #FFFFFF; font-size: 64px; line-height: 0.95; }
+    .gray-bar .masthead nav a { color: #FFFFFF; border-color: #C3C9D1; }
+    .gray-bar .masthead nav a:hover { border-color: #FFFFFF; background: #46474C; color: #FFFFFF; }
+    .gray-bar .masthead nav a[aria-current="page"] { color: #F0C25B; border-color: #F0C25B; }
+    .ledger td, .day-count, .hbar-value { font-family: 'WJ Body', Lato, Arial, sans-serif; font-weight: 900; }
+    .hbar-value span { font-family: 'WJ Body', Lato, Arial, sans-serif; font-weight: 400; }
+    .inmate-name { display: inline-block; font-family: 'Cardo', 'Times New Roman', Times, serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--ink); background: var(--name-fill); border: 2px solid var(--name-box); border-radius: 4px; padding: 2px 12px 4px; }
+    input, textarea, form button { font-family: 'WJ Body', Lato, Arial, sans-serif !important; }
+    .section-label { font-size: 15px !important; letter-spacing: 0.08em !important; }
     @media (max-width: 600px) { .gray-bar .masthead .title { font-size: 46px; } }`;
