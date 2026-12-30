@@ -1,0 +1,41 @@
+key,jail,since,days_logged,cohort_bookings,median_hours,pct_24h,pct_72h,pct_over_30d,top10_beddays_pct,short_beddays_pct,in_custody_now,in_custody_over_90d,in_custody_over_1y,doc_pct,doc_time_pct,view
+Clallam,Clallam,Sep 13,100,347,50.3,34.6,61.1,16.4,53.1,5.4,79.0,18.0,2.0,7.2,8.2,all
+Clark,Clark,Oct 10,73,857,55.3,19.1,57.1,17.5,48.9,6.7,434.0,169.0,34.0,0.2,0.6,all
+Cowlitz,Cowlitz,Oct 10,73,601,48.1,36.1,59.7,11.6,50.0,6.1,157.0,24.0,1.0,12.6,21.9,all
+Grays Harbor,Grays Harbor,Sep 13,100,320,54.4,25.0,57.2,14.4,55.2,6.6,112.0,41.0,4.0,,,all
+Jefferson,Jefferson,Sep 15,98,140,26.0,45.7,77.9,6.4,71.7,15.7,12.0,3.0,1.0,0.7,0.2,all
+King · DAJD (county jail),King · DAJD (county jail),Sep 14,99,3286,46.7,29.9,59.7,17.0,54.8,5.2,1072.0,,,1.2,1.2,all
+King · Issaquah,King · Issaquah,Oct 2,81,146,46.0,32.2,63.7,6.8,50.5,10.0,26.0,2.0,0.0,,,all
+King · Kent,King · Kent,Sep 13,100,508,46.9,35.6,59.4,14.4,53.0,5.4,87.0,8.0,0.0,,,all
+King · Kirkland,King · Kirkland,Sep 13,100,292,32.2,41.1,75.0,3.4,62.2,16.9,17.0,0.0,0.0,,,all
+King · SCORE,King · SCORE,Sep 13,100,3014,63.0,27.9,55.4,7.1,44.0,7.2,427.0,17.0,2.0,22.8,39.5,all
+Kitsap,Kitsap,Apr 28,238,2858,48.5,36.3,56.9,18.1,57.9,3.1,235.0,70.0,,6.6,12.8,all
+Kittitas,Kittitas,Oct 10,72,182,35.2,37.4,58.2,19.8,43.7,3.4,103.0,38.0,4.0,,,all
+Lewis,Lewis,Oct 10,73,410,50.6,28.8,60.5,9.8,51.4,9.0,134.0,33.0,9.0,4.1,6.4,all
+Mason,Mason,Feb 5,320,683,46.1,33.2,61.9,12.0,65.5,5.4,,,,4.8,7.0,all
+Nisqually,Nisqually,Oct 10,61,855,76.7,17.1,48.9,4.4,35.0,8.0,230.0,7.0,,43.3,66.0,all
+Pacific,Pacific,Oct 10,73,39,109.9,23.1,43.6,17.9,32.3,4.3,14.0,4.0,0.0,7.7,6.3,all
+Pierce,Pierce,May 13,223,8258,42.0,27.2,66.7,9.4,73.3,7.7,624.0,273.0,65.0,6.2,9.9,all
+Skagit,Skagit,Oct 10,73,472,35.3,39.0,67.6,11.0,56.1,8.9,148.0,55.0,11.0,4.9,1.0,all
+Thurston,Thurston,Aug 19,125,815,40.5,31.7,66.9,16.1,62.0,5.9,240.0,121.0,27.0,0.6,0.1,all
+Whatcom,Whatcom,Sep 10,103,967,49.1,32.2,56.6,18.8,49.3,4.3,279.0,89.0,22.0,5.1,4.7,all
+nodoc|Clallam,Clallam,Sep 13,100,322,45.2,36.6,62.7,16.5,55.2,5.4,71.0,15.0,2.0,7.2,8.2,nodoc
+nodoc|Clark,Clark,Oct 10,73,855,55.3,19.2,57.1,17.4,49.0,6.7,430.0,167.0,34.0,0.2,0.6,nodoc
+nodoc|Cowlitz,Cowlitz,Oct 10,73,525,36.2,39.2,63.0,10.7,53.7,6.7,119.0,22.0,1.0,12.6,21.9,nodoc
+nodoc|Grays Harbor,Grays Harbor,Sep 13,100,320,54.4,25.0,57.2,14.4,55.2,6.6,112.0,41.0,4.0,,,nodoc
+nodoc|Jefferson,Jefferson,Sep 15,98,139,26.0,46.0,77.7,6.5,69.3,15.5,12.0,3.0,1.0,0.7,0.2,nodoc
+nodoc|King · DAJD (county jail),King · DAJD (county jail),Sep 14,99,3247,46.0,30.3,60.0,17.2,54.8,5.1,1071.0,,,1.2,1.2,nodoc
+nodoc|King · Issaquah,King · Issaquah,Oct 2,81,146,46.0,32.2,63.7,6.8,50.5,10.0,26.0,2.0,0.0,,,nodoc
+nodoc|King · Kent,King · Kent,Sep 13,100,508,46.9,35.6,59.4,14.4,53.0,5.4,87.0,8.0,0.0,,,nodoc
+nodoc|King · Kirkland,King · Kirkland,Sep 13,100,292,32.2,41.1,75.0,3.4,62.2,16.9,17.0,0.0,0.0,,,nodoc
+nodoc|King · SCORE,King · SCORE,Sep 13,100,2327,38.2,35.2,65.4,7.0,55.9,10.0,238.0,11.0,1.0,22.8,39.5,nodoc
+nodoc|Kitsap,Kitsap,Apr 28,238,2670,41.2,38.6,59.7,16.9,61.1,3.4,203.0,64.0,,6.6,12.8,nodoc
+nodoc|Kittitas,Kittitas,Oct 10,72,182,35.2,37.4,58.2,19.8,43.7,3.4,103.0,38.0,4.0,,,nodoc
+nodoc|Lewis,Lewis,Oct 10,73,393,48.2,30.0,62.3,9.4,51.4,9.4,123.0,28.0,7.0,4.1,6.4,nodoc
+nodoc|Mason,Mason,Feb 5,320,650,43.4,33.8,63.4,11.8,68.0,5.6,,,,4.8,7.0,nodoc
+nodoc|Nisqually,Nisqually,Oct 10,61,485,43.3,27.8,67.0,3.5,51.4,15.7,73.0,7.0,,43.3,66.0,nodoc
+nodoc|Pacific,Pacific,Oct 10,73,36,97.9,22.2,44.4,19.4,34.5,4.4,13.0,4.0,0.0,7.7,6.3,nodoc
+nodoc|Pierce,Pierce,May 13,223,7750,41.3,27.5,67.6,9.0,73.8,8.1,552.0,243.0,58.0,6.2,9.9,nodoc
+nodoc|Skagit,Skagit,Oct 10,73,449,37.8,37.2,66.1,11.6,54.1,8.4,147.0,55.0,11.0,4.9,1.0,nodoc
+nodoc|Thurston,Thurston,Aug 19,125,810,40.8,31.6,66.7,16.2,62.1,5.9,240.0,121.0,27.0,0.6,0.1,nodoc
+nodoc|Whatcom,Whatcom,Sep 10,103,918,50.2,31.7,56.4,19.1,48.9,4.4,263.0,84.0,22.0,5.1,4.7,nodoc

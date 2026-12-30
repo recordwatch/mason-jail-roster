@@ -1,0 +1,630 @@
+key,jail,category,bookings,pct_of_bookings,median_hours,mean_hours,view
+Clallam|Assault / threats,Clallam,Assault / threats,46,13.3,71.8,555.4,all
+"Clallam|Assault / threats, DV",Clallam,"Assault / threats, DV",32,9.2,34.8,239.5,all
+Clallam|Burglary,Clallam,Burglary,7,2.0,872.0,878.4,all
+Clallam|DOC / probation hold,Clallam,DOC / probation hold,26,7.5,239.3,315.2,all
+Clallam|DUI,Clallam,DUI,87,25.1,23.6,90.3,all
+Clallam|Driving (not DUI),Clallam,Driving (not DUI),40,11.5,26.1,170.9,all
+Clallam|Drugs,Clallam,Drugs,29,8.4,48.1,362.5,all
+Clallam|Holds / other warrants,Clallam,Holds / other warrants,29,8.4,66.8,216.8,all
+Clallam|Missed court,Clallam,Missed court,56,16.1,356.8,590.0,all
+Clallam|Obstruction / resisting,Clallam,Obstruction / resisting,27,7.8,344.6,609.7,all
+Clallam|Other,Clallam,Other,28,8.1,56.7,289.7,all
+Clallam|Property damage,Clallam,Property damage,23,6.6,39.5,380.7,all
+Clallam|Protection order violation,Clallam,Protection order violation,10,2.9,757.5,735.2,all
+Clallam|Sex offense,Clallam,Sex offense,9,2.6,808.3,1029.2,all
+Clallam|Theft / fraud,Clallam,Theft / fraud,30,8.6,66.8,403.5,all
+Clallam|Trespass,Clallam,Trespass,19,5.5,96.2,354.5,all
+Clallam|Weapons,Clallam,Weapons,11,3.2,119.2,592.9,all
+Clark|Assault / threats,Clark,Assault / threats,195,22.9,173.6,509.3,all
+"Clark|Assault / threats, DV",Clark,"Assault / threats, DV",223,26.1,59.4,291.5,all
+Clark|Burglary,Clark,Burglary,60,7.0,769.6,717.0,all
+Clark|DUI,Clark,DUI,164,19.2,45.6,250.1,all
+Clark|Driving (not DUI),Clark,Driving (not DUI),128,15.0,82.3,357.8,all
+Clark|Drugs,Clark,Drugs,56,6.6,80.5,318.0,all
+Clark|Holds / other warrants,Clark,Holds / other warrants,47,5.5,362.3,479.0,all
+Clark|Obstruction / resisting,Clark,Obstruction / resisting,116,13.6,73.3,379.2,all
+Clark|Other,Clark,Other,65,7.6,85.7,457.9,all
+Clark|Property damage,Clark,Property damage,101,11.8,69.3,316.1,all
+Clark|Protection order violation,Clark,Protection order violation,111,13.0,125.4,483.9,all
+Clark|Public order / camping,Clark,Public order / camping,60,7.0,33.3,185.9,all
+Clark|Robbery / kidnapping,Clark,Robbery / kidnapping,54,6.3,145.1,561.8,all
+Clark|Sex offense,Clark,Sex offense,35,4.1,933.2,903.2,all
+Clark|Theft / fraud,Clark,Theft / fraud,152,17.8,88.6,322.7,all
+Clark|Trespass,Clark,Trespass,56,6.6,61.2,422.4,all
+Clark|Vehicle theft,Clark,Vehicle theft,27,3.2,366.3,518.5,all
+Clark|Weapons,Clark,Weapons,49,5.7,462.3,582.7,all
+Cowlitz|Assault / threats,Cowlitz,Assault / threats,48,8.0,82.9,344.7,all
+"Cowlitz|Assault / threats, DV",Cowlitz,"Assault / threats, DV",29,4.8,15.8,131.7,all
+Cowlitz|Burglary,Cowlitz,Burglary,18,3.0,730.8,656.1,all
+Cowlitz|DOC / probation hold,Cowlitz,DOC / probation hold,86,14.4,308.7,425.6,all
+Cowlitz|DUI,Cowlitz,DUI,89,14.9,22.8,101.0,all
+Cowlitz|Driving (not DUI),Cowlitz,Driving (not DUI),124,20.7,42.9,247.4,all
+Cowlitz|Drugs,Cowlitz,Drugs,136,22.7,304.0,404.2,all
+Cowlitz|Holds / other warrants,Cowlitz,Holds / other warrants,6,1.0,237.0,450.9,all
+Cowlitz|Obstruction / resisting,Cowlitz,Obstruction / resisting,49,8.2,307.5,427.4,all
+Cowlitz|Other,Cowlitz,Other,103,17.2,65.1,331.2,all
+Cowlitz|Property damage,Cowlitz,Property damage,26,4.3,300.0,382.3,all
+Cowlitz|Protection order violation,Cowlitz,Protection order violation,30,5.0,42.7,226.8,all
+Cowlitz|Public order / camping,Cowlitz,Public order / camping,21,3.5,93.0,214.2,all
+Cowlitz|Sex offense,Cowlitz,Sex offense,13,2.2,949.2,738.4,all
+Cowlitz|Theft / fraud,Cowlitz,Theft / fraud,98,16.4,65.1,322.5,all
+Cowlitz|Trespass,Cowlitz,Trespass,38,6.4,66.9,252.8,all
+Cowlitz|Weapons,Cowlitz,Weapons,12,2.0,438.3,568.5,all
+Grays Harbor|Assault / threats,Grays Harbor,Assault / threats,61,19.1,58.3,321.3,all
+Grays Harbor|Burglary,Grays Harbor,Burglary,11,3.4,194.9,341.5,all
+Grays Harbor|DOC / probation hold,Grays Harbor,DOC / probation hold,22,6.9,73.2,190.1,all
+Grays Harbor|DUI,Grays Harbor,DUI,72,22.5,25.7,98.6,all
+Grays Harbor|Driving (not DUI),Grays Harbor,Driving (not DUI),59,18.4,70.9,274.2,all
+Grays Harbor|Drugs,Grays Harbor,Drugs,39,12.2,118.9,421.2,all
+Grays Harbor|Obstruction / resisting,Grays Harbor,Obstruction / resisting,16,5.0,56.0,192.5,all
+Grays Harbor|Other,Grays Harbor,Other,35,10.9,48.1,335.3,all
+Grays Harbor|Property damage,Grays Harbor,Property damage,17,5.3,58.3,310.3,all
+Grays Harbor|Protection order violation,Grays Harbor,Protection order violation,12,3.8,382.3,525.2,all
+Grays Harbor|Public order / camping,Grays Harbor,Public order / camping,10,3.1,100.4,321.1,all
+Grays Harbor|Sex offense,Grays Harbor,Sex offense,16,5.0,968.0,1077.4,all
+Grays Harbor|Theft / fraud,Grays Harbor,Theft / fraud,56,17.5,183.8,307.3,all
+Grays Harbor|Trespass,Grays Harbor,Trespass,30,9.4,63.5,120.7,all
+Grays Harbor|Vehicle theft,Grays Harbor,Vehicle theft,5,1.6,1043.8,818.4,all
+Grays Harbor|Weapons,Grays Harbor,Weapons,12,3.8,62.5,592.5,all
+Jefferson|Assault / threats,Jefferson,Assault / threats,21,15.0,47.0,307.9,all
+"Jefferson|Assault / threats, DV",Jefferson,"Assault / threats, DV",12,8.6,75.7,353.4,all
+Jefferson|DOC / probation hold,Jefferson,DOC / probation hold,5,3.6,96.9,214.6,all
+Jefferson|DUI,Jefferson,DUI,59,42.1,19.7,58.5,all
+Jefferson|Driving (not DUI),Jefferson,Driving (not DUI),9,6.4,23.0,144.5,all
+Jefferson|Drugs,Jefferson,Drugs,6,4.3,227.5,394.9,all
+Jefferson|Obstruction / resisting,Jefferson,Obstruction / resisting,11,7.9,54.3,345.5,all
+Jefferson|Other,Jefferson,Other,10,7.1,9.5,14.9,all
+Jefferson|Property damage,Jefferson,Property damage,11,7.9,54.3,249.0,all
+Jefferson|Protection order violation,Jefferson,Protection order violation,14,10.0,53.4,467.2,all
+Jefferson|Theft / fraud,Jefferson,Theft / fraud,16,11.4,33.6,239.9,all
+Jefferson|Trespass,Jefferson,Trespass,12,8.6,50.3,128.4,all
+Jefferson|Weapons,Jefferson,Weapons,6,4.3,44.3,287.1,all
+King · DAJD (county jail)|Assault / threats,King · DAJD (county jail),Assault / threats,1110,33.8,48.9,337.2,all
+King · DAJD (county jail)|Burglary,King · DAJD (county jail),Burglary,249,7.6,175.8,605.4,all
+King · DAJD (county jail)|DOC / probation hold,King · DAJD (county jail),DOC / probation hold,79,2.4,270.1,497.2,all
+King · DAJD (county jail)|DUI,King · DAJD (county jail),DUI,612,18.6,27.4,160.8,all
+King · DAJD (county jail)|Driving (not DUI),King · DAJD (county jail),Driving (not DUI),406,12.4,40.7,302.2,all
+King · DAJD (county jail)|Drugs,King · DAJD (county jail),Drugs,180,5.5,60.5,341.2,all
+King · DAJD (county jail)|Holds / other warrants,King · DAJD (county jail),Holds / other warrants,107,3.3,522.2,591.0,all
+King · DAJD (county jail)|Homicide,King · DAJD (county jail),Homicide,20,0.6,1312.3,1250.3,all
+King · DAJD (county jail)|Obstruction / resisting,King · DAJD (county jail),Obstruction / resisting,190,5.8,82.1,448.3,all
+King · DAJD (county jail)|Other,King · DAJD (county jail),Other,211,6.4,129.0,443.3,all
+King · DAJD (county jail)|Property damage,King · DAJD (county jail),Property damage,180,5.5,64.9,409.4,all
+King · DAJD (county jail)|Protection order violation,King · DAJD (county jail),Protection order violation,201,6.1,179.2,509.4,all
+King · DAJD (county jail)|Public order / camping,King · DAJD (county jail),Public order / camping,31,0.9,32.7,178.9,all
+King · DAJD (county jail)|Robbery / kidnapping,King · DAJD (county jail),Robbery / kidnapping,113,3.4,424.3,717.4,all
+King · DAJD (county jail)|Sex offense,King · DAJD (county jail),Sex offense,151,4.6,181.9,649.4,all
+King · DAJD (county jail)|Theft / fraud,King · DAJD (county jail),Theft / fraud,383,11.7,91.2,382.6,all
+King · DAJD (county jail)|Trespass,King · DAJD (county jail),Trespass,150,4.6,62.6,287.8,all
+King · DAJD (county jail)|Vehicle theft,King · DAJD (county jail),Vehicle theft,158,4.8,209.4,630.9,all
+King · DAJD (county jail)|Weapons,King · DAJD (county jail),Weapons,225,6.8,224.2,554.6,all
+King · Issaquah|Assault / threats,King · Issaquah,Assault / threats,22,15.1,38.6,212.4,all
+King · Issaquah|DUI,King · Issaquah,DUI,36,24.7,38.9,165.8,all
+King · Issaquah|Driving (not DUI),King · Issaquah,Driving (not DUI),30,20.5,27.4,115.5,all
+King · Issaquah|Drugs,King · Issaquah,Drugs,6,4.1,40.4,104.4,all
+King · Issaquah|Obstruction / resisting,King · Issaquah,Obstruction / resisting,9,6.2,33.5,223.7,all
+King · Issaquah|Other,King · Issaquah,Other,8,5.5,34.1,92.0,all
+King · Issaquah|Property damage,King · Issaquah,Property damage,6,4.1,264.1,502.8,all
+King · Issaquah|Protection order violation,King · Issaquah,Protection order violation,12,8.2,89.5,269.7,all
+King · Issaquah|Theft / fraud,King · Issaquah,Theft / fraud,40,27.4,163.3,306.5,all
+King · Issaquah|Trespass,King · Issaquah,Trespass,7,4.8,49.8,158.1,all
+King · Kent|Assault / threats,King · Kent,Assault / threats,51,10.0,43.7,288.0,all
+"King · Kent|Assault / threats, DV",King · Kent,"Assault / threats, DV",70,13.8,34.1,154.9,all
+King · Kent|DUI,King · Kent,DUI,103,20.3,60.1,284.9,all
+King · Kent|Driving (not DUI),King · Kent,Driving (not DUI),51,10.0,26.5,295.8,all
+King · Kent|Drugs,King · Kent,Drugs,84,16.5,96.1,333.9,all
+King · Kent|Obstruction / resisting,King · Kent,Obstruction / resisting,56,11.0,187.3,474.7,all
+King · Kent|Other,King · Kent,Other,49,9.6,19.6,159.2,all
+King · Kent|Property damage,King · Kent,Property damage,26,5.1,49.6,323.8,all
+King · Kent|Protection order violation,King · Kent,Protection order violation,92,18.1,174.0,421.1,all
+King · Kent|Public order / camping,King · Kent,Public order / camping,29,5.7,46.9,283.9,all
+King · Kent|Theft / fraud,King · Kent,Theft / fraud,61,12.0,183.0,425.1,all
+King · Kent|Trespass,King · Kent,Trespass,65,12.8,113.6,380.2,all
+King · Kent|Weapons,King · Kent,Weapons,7,1.4,45.5,74.6,all
+King · Kirkland|Assault / threats,King · Kirkland,Assault / threats,22,7.5,69.2,157.4,all
+"King · Kirkland|Assault / threats, DV",King · Kirkland,"Assault / threats, DV",48,16.4,27.6,132.7,all
+King · Kirkland|DUI,King · Kirkland,DUI,81,27.7,37.2,96.4,all
+King · Kirkland|Driving (not DUI),King · Kirkland,Driving (not DUI),71,24.3,16.0,67.1,all
+King · Kirkland|Drugs,King · Kirkland,Drugs,29,9.9,56.8,190.9,all
+King · Kirkland|Obstruction / resisting,King · Kirkland,Obstruction / resisting,23,7.9,46.6,166.2,all
+King · Kirkland|Other,King · Kirkland,Other,13,4.5,30.9,215.4,all
+King · Kirkland|Property damage,King · Kirkland,Property damage,11,3.8,59.1,173.0,all
+King · Kirkland|Protection order violation,King · Kirkland,Protection order violation,16,5.5,36.9,93.8,all
+King · Kirkland|Public order / camping,King · Kirkland,Public order / camping,6,2.1,51.7,98.6,all
+King · Kirkland|Theft / fraud,King · Kirkland,Theft / fraud,40,13.7,92.3,256.0,all
+King · Kirkland|Trespass,King · Kirkland,Trespass,11,3.8,30.7,71.6,all
+King · SCORE|Assault / threats,King · SCORE,Assault / threats,191,6.4,44.2,298.8,all
+"King · SCORE|Assault / threats, DV",King · SCORE,"Assault / threats, DV",343,11.5,37.4,177.8,all
+King · SCORE|Burglary,King · SCORE,Burglary,6,0.2,373.8,548.8,all
+King · SCORE|DOC / probation hold,King · SCORE,DOC / probation hold,687,23.1,381.9,393.9,all
+King · SCORE|DUI,King · SCORE,DUI,314,10.6,30.4,127.4,all
+King · SCORE|Driving (not DUI),King · SCORE,Driving (not DUI),334,11.2,26.0,115.7,all
+King · SCORE|Drugs,King · SCORE,Drugs,238,8.0,64.9,216.8,all
+King · SCORE|Missed court,King · SCORE,Missed court,936,31.5,67.0,245.8,all
+King · SCORE|Obstruction / resisting,King · SCORE,Obstruction / resisting,242,8.1,71.2,264.5,all
+King · SCORE|Other,King · SCORE,Other,87,2.9,39.7,149.6,all
+King · SCORE|Property damage,King · SCORE,Property damage,95,3.2,49.4,257.3,all
+King · SCORE|Protection order violation,King · SCORE,Protection order violation,174,5.8,75.9,335.3,all
+King · SCORE|Public order / camping,King · SCORE,Public order / camping,128,4.3,44.1,204.4,all
+King · SCORE|Sex offense,King · SCORE,Sex offense,9,0.3,410.0,364.5,all
+King · SCORE|Theft / fraud,King · SCORE,Theft / fraud,646,21.7,71.6,252.4,all
+King · SCORE|Trespass,King · SCORE,Trespass,341,11.5,56.5,218.3,all
+King · SCORE|Weapons,King · SCORE,Weapons,31,1.0,115.9,308.5,all
+Kitsap|Assault / threats,Kitsap,Assault / threats,313,11.1,64.9,616.1,all
+"Kitsap|Assault / threats, DV",Kitsap,"Assault / threats, DV",390,13.8,48.5,338.0,all
+Kitsap|Burglary,Kitsap,Burglary,86,3.0,473.0,963.6,all
+Kitsap|DOC / probation hold,Kitsap,DOC / probation hold,189,6.7,599.9,771.8,all
+Kitsap|DUI,Kitsap,DUI,451,16.0,24.6,300.7,all
+Kitsap|Driving (not DUI),Kitsap,Driving (not DUI),373,13.2,33.6,474.2,all
+Kitsap|Drugs,Kitsap,Drugs,250,8.8,188.8,536.2,all
+Kitsap|Holds / other warrants,Kitsap,Holds / other warrants,27,1.0,296.6,764.9,all
+Kitsap|Homicide,Kitsap,Homicide,15,0.5,131.1,1345.8,all
+Kitsap|Missed court,Kitsap,Missed court,1105,39.1,308.7,670.5,all
+Kitsap|Obstruction / resisting,Kitsap,Obstruction / resisting,242,8.6,145.6,614.6,all
+Kitsap|Other,Kitsap,Other,173,6.1,125.2,562.9,all
+Kitsap|Property damage,Kitsap,Property damage,125,4.4,70.3,574.7,all
+Kitsap|Protection order violation,Kitsap,Protection order violation,187,6.6,257.6,691.9,all
+Kitsap|Public order / camping,Kitsap,Public order / camping,42,1.5,3.5,112.7,all
+Kitsap|Robbery / kidnapping,Kitsap,Robbery / kidnapping,56,2.0,142.8,1041.8,all
+Kitsap|Sex offense,Kitsap,Sex offense,62,2.2,154.3,1131.9,all
+Kitsap|Theft / fraud,Kitsap,Theft / fraud,197,7.0,172.0,613.0,all
+Kitsap|Trespass,Kitsap,Trespass,168,5.9,31.4,293.8,all
+Kitsap|Vehicle theft,Kitsap,Vehicle theft,33,1.2,751.8,1299.2,all
+Kitsap|Weapons,Kitsap,Weapons,57,2.0,468.7,868.3,all
+Kittitas|Assault / threats,Kittitas,Assault / threats,24,13.2,62.2,459.0,all
+"Kittitas|Assault / threats, DV",Kittitas,"Assault / threats, DV",9,4.9,24.2,285.3,all
+Kittitas|DUI,Kittitas,DUI,40,22.0,21.9,227.7,all
+Kittitas|Driving (not DUI),Kittitas,Driving (not DUI),39,21.4,24.6,128.0,all
+Kittitas|Drugs,Kittitas,Drugs,11,6.0,98.6,350.8,all
+Kittitas|Holds / other warrants,Kittitas,Holds / other warrants,38,20.9,598.8,697.1,all
+Kittitas|Other,Kittitas,Other,21,11.5,17.0,230.1,all
+Kittitas|Property damage,Kittitas,Property damage,9,4.9,49.0,437.8,all
+Kittitas|Protection order violation,Kittitas,Protection order violation,13,7.1,215.0,503.6,all
+Kittitas|Theft / fraud,Kittitas,Theft / fraud,15,8.2,52.6,439.9,all
+Lewis|Assault / threats,Lewis,Assault / threats,43,10.5,177.1,357.1,all
+"Lewis|Assault / threats, DV",Lewis,"Assault / threats, DV",46,11.2,56.1,285.8,all
+Lewis|Burglary,Lewis,Burglary,13,3.2,890.9,711.6,all
+Lewis|DOC / probation hold,Lewis,DOC / probation hold,18,4.4,131.7,342.2,all
+Lewis|DUI,Lewis,DUI,78,19.0,43.1,150.7,all
+Lewis|Driving (not DUI),Lewis,Driving (not DUI),106,25.9,31.2,160.6,all
+Lewis|Drugs,Lewis,Drugs,80,19.5,80.0,237.0,all
+Lewis|Holds / other warrants,Lewis,Holds / other warrants,24,5.9,133.1,378.9,all
+Lewis|Missed court,Lewis,Missed court,100,24.4,61.0,223.6,all
+Lewis|Obstruction / resisting,Lewis,Obstruction / resisting,27,6.6,130.8,363.0,all
+Lewis|Other,Lewis,Other,35,8.5,174.2,408.7,all
+Lewis|Property damage,Lewis,Property damage,15,3.7,72.2,376.3,all
+Lewis|Protection order violation,Lewis,Protection order violation,25,6.1,61.0,323.9,all
+Lewis|Public order / camping,Lewis,Public order / camping,9,2.2,118.7,254.4,all
+Lewis|Sex offense,Lewis,Sex offense,9,2.2,839.4,733.8,all
+Lewis|Theft / fraud,Lewis,Theft / fraud,40,9.8,169.0,317.9,all
+Lewis|Trespass,Lewis,Trespass,34,8.3,69.2,203.2,all
+Lewis|Weapons,Lewis,Weapons,5,1.2,334.6,700.2,all
+Mason|Assault / threats,Mason,Assault / threats,159,25.8,31.5,226.0,all
+"Mason|Assault / threats, DV",Mason,"Assault / threats, DV",9,1.5,83.1,728.6,all
+Mason|Burglary,Mason,Burglary,30,4.9,96.6,585.6,all
+Mason|DOC / probation hold,Mason,DOC / probation hold,33,5.4,407.8,475.3,all
+Mason|DUI,Mason,DUI,71,11.5,36.5,178.4,all
+Mason|Driving (not DUI),Mason,Driving (not DUI),117,19.0,30.9,359.2,all
+Mason|Drugs,Mason,Drugs,32,5.2,64.6,198.2,all
+Mason|Holds / other warrants,Mason,Holds / other warrants,9,1.5,46.8,838.1,all
+Mason|Missed court,Mason,Missed court,106,17.2,87.6,309.0,all
+Mason|Obstruction / resisting,Mason,Obstruction / resisting,73,11.9,54.4,465.4,all
+Mason|Other,Mason,Other,7,1.1,63.5,466.6,all
+Mason|Property damage,Mason,Property damage,32,5.2,40.4,159.7,all
+Mason|Protection order violation,Mason,Protection order violation,47,7.6,51.7,542.4,all
+Mason|Public order / camping,Mason,Public order / camping,25,4.1,21.5,83.9,all
+Mason|Robbery / kidnapping,Mason,Robbery / kidnapping,18,2.9,29.5,167.3,all
+Mason|Sex offense,Mason,Sex offense,14,2.3,223.5,663.3,all
+Mason|Theft / fraud,Mason,Theft / fraud,57,9.3,66.0,308.5,all
+Mason|Trespass,Mason,Trespass,14,2.3,23.9,193.8,all
+Mason|Vehicle theft,Mason,Vehicle theft,7,1.1,27.8,252.4,all
+Mason|Weapons,Mason,Weapons,27,4.4,69.5,709.9,all
+Nisqually|Assault / threats,Nisqually,Assault / threats,63,7.4,71.7,278.8,all
+"Nisqually|Assault / threats, DV",Nisqually,"Assault / threats, DV",107,12.6,40.7,125.4,all
+Nisqually|DOC / probation hold,Nisqually,DOC / probation hold,371,43.5,329.0,341.0,all
+Nisqually|DUI,Nisqually,DUI,64,7.5,36.3,87.7,all
+Nisqually|Driving (not DUI),Nisqually,Driving (not DUI),45,5.3,44.7,120.3,all
+Nisqually|Drugs,Nisqually,Drugs,65,7.6,134.3,225.5,all
+Nisqually|Obstruction / resisting,Nisqually,Obstruction / resisting,45,5.3,64.2,209.0,all
+Nisqually|Other,Nisqually,Other,41,4.8,100.3,200.9,all
+Nisqually|Property damage,Nisqually,Property damage,34,4.0,68.8,155.2,all
+Nisqually|Protection order violation,Nisqually,Protection order violation,33,3.9,114.0,277.4,all
+Nisqually|Public order / camping,Nisqually,Public order / camping,43,5.0,188.9,254.2,all
+Nisqually|Sex offense,Nisqually,Sex offense,11,1.3,213.0,383.6,all
+Nisqually|Theft / fraud,Nisqually,Theft / fraud,121,14.2,61.7,161.4,all
+Nisqually|Trespass,Nisqually,Trespass,92,10.8,75.0,189.2,all
+Nisqually|Weapons,Nisqually,Weapons,10,1.2,261.2,384.6,all
+Pacific|Assault / threats,Pacific,Assault / threats,9,23.1,62.6,379.8,all
+Pacific|DOC / probation hold,Pacific,DOC / probation hold,7,17.9,351.7,339.1,all
+Pacific|Driving (not DUI),Pacific,Driving (not DUI),12,30.8,150.1,297.0,all
+Pacific|Missed court,Pacific,Missed court,7,17.9,168.4,286.3,all
+Pacific|Other,Pacific,Other,9,23.1,150.6,336.7,all
+Pacific|Theft / fraud,Pacific,Theft / fraud,7,17.9,109.9,223.7,all
+Pierce|Assault / threats,Pierce,Assault / threats,854,10.5,61.3,523.3,all
+"Pierce|Assault / threats, DV",Pierce,"Assault / threats, DV",1511,18.6,46.2,310.8,all
+Pierce|Burglary,Pierce,Burglary,505,6.2,76.3,607.2,all
+Pierce|DOC / probation hold,Pierce,DOC / probation hold,654,8.0,69.4,433.8,all
+Pierce|DUI,Pierce,DUI,1530,18.8,23.1,134.3,all
+Pierce|Driving (not DUI),Pierce,Driving (not DUI),1303,16.0,41.0,259.7,all
+Pierce|Drugs,Pierce,Drugs,896,11.0,70.1,327.2,all
+Pierce|Holds / other warrants,Pierce,Holds / other warrants,91,1.1,233.4,797.9,all
+Pierce|Homicide,Pierce,Homicide,42,0.5,1608.4,1890.7,all
+Pierce|Missed court,Pierce,Missed court,2211,27.2,77.9,375.7,all
+Pierce|Obstruction / resisting,Pierce,Obstruction / resisting,955,11.7,70.0,403.6,all
+Pierce|Other,Pierce,Other,864,10.6,50.7,387.0,all
+Pierce|Property damage,Pierce,Property damage,498,6.1,63.4,415.7,all
+Pierce|Protection order violation,Pierce,Protection order violation,455,5.6,80.2,544.6,all
+Pierce|Public order / camping,Pierce,Public order / camping,156,1.9,40.3,121.6,all
+Pierce|Robbery / kidnapping,Pierce,Robbery / kidnapping,264,3.2,77.5,818.1,all
+Pierce|Sex offense,Pierce,Sex offense,203,2.5,168.8,967.5,all
+Pierce|Theft / fraud,Pierce,Theft / fraud,949,11.7,60.9,427.2,all
+Pierce|Trespass,Pierce,Trespass,756,9.3,53.3,218.1,all
+Pierce|Vehicle theft,Pierce,Vehicle theft,231,2.8,92.7,603.5,all
+Pierce|Weapons,Pierce,Weapons,346,4.3,92.0,702.3,all
+Skagit|Assault / threats,Skagit,Assault / threats,55,11.7,108.7,358.3,all
+"Skagit|Assault / threats, DV",Skagit,"Assault / threats, DV",61,13.0,43.2,223.9,all
+Skagit|Burglary,Skagit,Burglary,17,3.6,49.2,428.5,all
+Skagit|DOC / probation hold,Skagit,DOC / probation hold,23,4.9,22.2,41.7,all
+Skagit|DUI,Skagit,DUI,137,29.1,36.2,208.9,all
+Skagit|Driving (not DUI),Skagit,Driving (not DUI),107,22.8,53.8,281.9,all
+Skagit|Drugs,Skagit,Drugs,86,18.3,43.4,139.9,all
+Skagit|Holds / other warrants,Skagit,Holds / other warrants,45,9.6,73.5,319.6,all
+Skagit|Obstruction / resisting,Skagit,Obstruction / resisting,47,10.0,55.8,307.9,all
+Skagit|Other,Skagit,Other,52,11.1,33.7,216.2,all
+Skagit|Property damage,Skagit,Property damage,10,2.1,359.1,449.9,all
+Skagit|Protection order violation,Skagit,Protection order violation,25,5.3,28.1,178.3,all
+Skagit|Public order / camping,Skagit,Public order / camping,7,1.5,210.2,372.4,all
+Skagit|Robbery / kidnapping,Skagit,Robbery / kidnapping,7,1.5,108.5,282.7,all
+Skagit|Sex offense,Skagit,Sex offense,6,1.3,29.7,180.2,all
+Skagit|Theft / fraud,Skagit,Theft / fraud,90,19.1,36.7,202.2,all
+Skagit|Trespass,Skagit,Trespass,27,5.7,43.0,232.5,all
+Skagit|Vehicle theft,Skagit,Vehicle theft,6,1.3,56.6,415.8,all
+Skagit|Weapons,Skagit,Weapons,12,2.6,43.8,312.9,all
+Thurston|Assault / threats,Thurston,Assault / threats,108,13.6,69.9,525.4,all
+"Thurston|Assault / threats, DV",Thurston,"Assault / threats, DV",133,16.8,41.5,296.5,all
+Thurston|Burglary,Thurston,Burglary,104,13.1,57.0,591.0,all
+Thurston|DOC / probation hold,Thurston,DOC / probation hold,5,0.6,28.0,34.0,all
+Thurston|DUI,Thurston,DUI,149,18.8,25.2,141.8,all
+Thurston|Driving (not DUI),Thurston,Driving (not DUI),115,14.5,31.3,223.8,all
+Thurston|Drugs,Thurston,Drugs,78,9.8,54.6,449.0,all
+Thurston|Obstruction / resisting,Thurston,Obstruction / resisting,68,8.6,60.5,512.8,all
+Thurston|Other,Thurston,Other,52,6.5,29.9,354.7,all
+Thurston|Property damage,Thurston,Property damage,83,10.5,60.0,510.3,all
+Thurston|Protection order violation,Thurston,Protection order violation,92,11.6,49.3,475.0,all
+Thurston|Public order / camping,Thurston,Public order / camping,9,1.1,30.3,270.4,all
+Thurston|Robbery / kidnapping,Thurston,Robbery / kidnapping,31,3.9,341.0,801.0,all
+Thurston|Sex offense,Thurston,Sex offense,31,3.9,57.8,662.0,all
+Thurston|Theft / fraud,Thurston,Theft / fraud,133,16.8,48.1,374.8,all
+Thurston|Trespass,Thurston,Trespass,42,5.3,41.5,227.8,all
+Thurston|Vehicle theft,Thurston,Vehicle theft,37,4.7,54.5,646.7,all
+Thurston|Weapons,Thurston,Weapons,27,3.4,68.9,612.8,all
+Whatcom|Assault / threats,Whatcom,Assault / threats,232,24.0,179.1,577.1,all
+"Whatcom|Assault / threats, DV",Whatcom,"Assault / threats, DV",9,0.9,173.0,442.3,all
+Whatcom|Burglary,Whatcom,Burglary,53,5.5,184.4,499.8,all
+Whatcom|DOC / probation hold,Whatcom,DOC / probation hold,72,7.4,135.9,414.5,all
+Whatcom|DUI,Whatcom,DUI,273,28.2,17.2,258.6,all
+Whatcom|Driving (not DUI),Whatcom,Driving (not DUI),165,17.1,72.6,353.7,all
+Whatcom|Drugs,Whatcom,Drugs,115,11.9,467.5,649.2,all
+Whatcom|Holds / other warrants,Whatcom,Holds / other warrants,10,1.0,1126.7,857.6,all
+Whatcom|Missed court,Whatcom,Missed court,202,20.9,315.9,559.3,all
+Whatcom|Obstruction / resisting,Whatcom,Obstruction / resisting,94,9.7,448.1,621.9,all
+Whatcom|Other,Whatcom,Other,81,8.4,82.3,426.7,all
+Whatcom|Property damage,Whatcom,Property damage,53,5.5,72.2,370.2,all
+Whatcom|Protection order violation,Whatcom,Protection order violation,70,7.2,211.6,503.4,all
+Whatcom|Public order / camping,Whatcom,Public order / camping,25,2.6,410.9,549.6,all
+Whatcom|Robbery / kidnapping,Whatcom,Robbery / kidnapping,24,2.5,322.9,539.9,all
+Whatcom|Sex offense,Whatcom,Sex offense,31,3.2,718.0,788.4,all
+Whatcom|Theft / fraud,Whatcom,Theft / fraud,164,17.0,164.2,515.7,all
+Whatcom|Trespass,Whatcom,Trespass,58,6.0,523.6,607.4,all
+Whatcom|Vehicle theft,Whatcom,Vehicle theft,18,1.9,839.6,833.9,all
+Whatcom|Weapons,Whatcom,Weapons,22,2.3,389.7,695.1,all
+nodoc|Clallam|Assault / threats,Clallam,Assault / threats,45,14.0,66.7,560.0,nodoc
+"nodoc|Clallam|Assault / threats, DV",Clallam,"Assault / threats, DV",32,9.9,34.8,239.5,nodoc
+nodoc|Clallam|Burglary,Clallam,Burglary,7,2.2,872.0,878.4,nodoc
+nodoc|Clallam|DUI,Clallam,DUI,87,27.0,23.6,90.3,nodoc
+nodoc|Clallam|Driving (not DUI),Clallam,Driving (not DUI),40,12.4,26.1,170.9,nodoc
+nodoc|Clallam|Drugs,Clallam,Drugs,27,8.4,36.5,356.7,nodoc
+nodoc|Clallam|Holds / other warrants,Clallam,Holds / other warrants,28,8.7,64.1,196.6,nodoc
+nodoc|Clallam|Missed court,Clallam,Missed court,53,16.5,328.0,584.4,nodoc
+nodoc|Clallam|Obstruction / resisting,Clallam,Obstruction / resisting,25,7.8,342.4,576.5,nodoc
+nodoc|Clallam|Other,Clallam,Other,27,8.4,54.0,291.6,nodoc
+nodoc|Clallam|Property damage,Clallam,Property damage,22,6.8,38.8,341.8,nodoc
+nodoc|Clallam|Protection order violation,Clallam,Protection order violation,9,2.8,723.8,729.0,nodoc
+nodoc|Clallam|Sex offense,Clallam,Sex offense,9,2.8,808.3,1029.2,nodoc
+nodoc|Clallam|Theft / fraud,Clallam,Theft / fraud,29,9.0,67.4,416.2,nodoc
+nodoc|Clallam|Trespass,Clallam,Trespass,19,5.9,96.2,354.5,nodoc
+nodoc|Clallam|Weapons,Clallam,Weapons,11,3.4,119.2,592.9,nodoc
+nodoc|Clark|Assault / threats,Clark,Assault / threats,195,22.9,173.6,509.3,nodoc
+"nodoc|Clark|Assault / threats, DV",Clark,"Assault / threats, DV",223,26.2,59.4,291.5,nodoc
+nodoc|Clark|Burglary,Clark,Burglary,60,7.1,769.6,717.0,nodoc
+nodoc|Clark|DUI,Clark,DUI,164,19.3,45.6,250.1,nodoc
+nodoc|Clark|Driving (not DUI),Clark,Driving (not DUI),128,15.0,82.3,357.8,nodoc
+nodoc|Clark|Drugs,Clark,Drugs,56,6.6,80.5,318.0,nodoc
+nodoc|Clark|Holds / other warrants,Clark,Holds / other warrants,47,5.5,362.3,479.0,nodoc
+nodoc|Clark|Obstruction / resisting,Clark,Obstruction / resisting,116,13.6,73.3,379.2,nodoc
+nodoc|Clark|Other,Clark,Other,65,7.6,85.7,457.9,nodoc
+nodoc|Clark|Property damage,Clark,Property damage,101,11.9,69.3,316.1,nodoc
+nodoc|Clark|Protection order violation,Clark,Protection order violation,111,13.0,125.4,483.9,nodoc
+nodoc|Clark|Public order / camping,Clark,Public order / camping,60,7.1,33.3,185.9,nodoc
+nodoc|Clark|Robbery / kidnapping,Clark,Robbery / kidnapping,54,6.3,145.1,561.8,nodoc
+nodoc|Clark|Sex offense,Clark,Sex offense,35,4.1,933.2,903.2,nodoc
+nodoc|Clark|Theft / fraud,Clark,Theft / fraud,152,17.9,88.6,322.7,nodoc
+nodoc|Clark|Trespass,Clark,Trespass,56,6.6,61.2,422.4,nodoc
+nodoc|Clark|Vehicle theft,Clark,Vehicle theft,27,3.2,366.3,518.5,nodoc
+nodoc|Clark|Weapons,Clark,Weapons,49,5.8,462.3,582.7,nodoc
+nodoc|Cowlitz|Assault / threats,Cowlitz,Assault / threats,46,8.8,62.6,323.3,nodoc
+"nodoc|Cowlitz|Assault / threats, DV",Cowlitz,"Assault / threats, DV",29,5.6,15.8,131.7,nodoc
+nodoc|Cowlitz|Burglary,Cowlitz,Burglary,17,3.3,690.2,622.1,nodoc
+nodoc|Cowlitz|DOC / probation hold,Cowlitz,DOC / probation hold,10,1.9,282.0,556.6,nodoc
+nodoc|Cowlitz|DUI,Cowlitz,DUI,89,17.0,22.8,101.0,nodoc
+nodoc|Cowlitz|Driving (not DUI),Cowlitz,Driving (not DUI),117,22.4,36.9,206.3,nodoc
+nodoc|Cowlitz|Drugs,Cowlitz,Drugs,119,22.8,196.6,352.6,nodoc
+nodoc|Cowlitz|Holds / other warrants,Cowlitz,Holds / other warrants,6,1.1,237.0,450.9,nodoc
+nodoc|Cowlitz|Obstruction / resisting,Cowlitz,Obstruction / resisting,42,8.0,164.3,383.8,nodoc
+nodoc|Cowlitz|Other,Cowlitz,Other,98,18.8,52.4,309.1,nodoc
+nodoc|Cowlitz|Property damage,Cowlitz,Property damage,25,4.8,296.7,348.3,nodoc
+nodoc|Cowlitz|Protection order violation,Cowlitz,Protection order violation,25,4.8,22.2,160.3,nodoc
+nodoc|Cowlitz|Public order / camping,Cowlitz,Public order / camping,21,4.0,93.0,214.2,nodoc
+nodoc|Cowlitz|Sex offense,Cowlitz,Sex offense,10,1.9,786.6,641.7,nodoc
+nodoc|Cowlitz|Theft / fraud,Cowlitz,Theft / fraud,94,18.0,63.1,308.9,nodoc
+nodoc|Cowlitz|Trespass,Cowlitz,Trespass,36,6.9,61.9,237.9,nodoc
+nodoc|Cowlitz|Weapons,Cowlitz,Weapons,10,1.9,359.3,573.5,nodoc
+nodoc|Grays Harbor|Assault / threats,Grays Harbor,Assault / threats,61,19.1,58.3,321.3,nodoc
+nodoc|Grays Harbor|Burglary,Grays Harbor,Burglary,11,3.4,194.9,341.5,nodoc
+nodoc|Grays Harbor|DOC / probation hold,Grays Harbor,DOC / probation hold,22,6.9,73.2,190.1,nodoc
+nodoc|Grays Harbor|DUI,Grays Harbor,DUI,72,22.5,25.7,98.6,nodoc
+nodoc|Grays Harbor|Driving (not DUI),Grays Harbor,Driving (not DUI),59,18.4,70.9,274.2,nodoc
+nodoc|Grays Harbor|Drugs,Grays Harbor,Drugs,39,12.2,118.9,421.2,nodoc
+nodoc|Grays Harbor|Obstruction / resisting,Grays Harbor,Obstruction / resisting,16,5.0,56.0,192.5,nodoc
+nodoc|Grays Harbor|Other,Grays Harbor,Other,35,10.9,48.1,335.3,nodoc
+nodoc|Grays Harbor|Property damage,Grays Harbor,Property damage,17,5.3,58.3,310.3,nodoc
+nodoc|Grays Harbor|Protection order violation,Grays Harbor,Protection order violation,12,3.8,382.3,525.2,nodoc
+nodoc|Grays Harbor|Public order / camping,Grays Harbor,Public order / camping,10,3.1,100.4,321.1,nodoc
+nodoc|Grays Harbor|Sex offense,Grays Harbor,Sex offense,16,5.0,968.0,1077.4,nodoc
+nodoc|Grays Harbor|Theft / fraud,Grays Harbor,Theft / fraud,56,17.5,183.8,307.3,nodoc
+nodoc|Grays Harbor|Trespass,Grays Harbor,Trespass,30,9.4,63.5,120.7,nodoc
+nodoc|Grays Harbor|Vehicle theft,Grays Harbor,Vehicle theft,5,1.6,1043.8,818.4,nodoc
+nodoc|Grays Harbor|Weapons,Grays Harbor,Weapons,12,3.8,62.5,592.5,nodoc
+nodoc|Jefferson|Assault / threats,Jefferson,Assault / threats,21,15.1,47.0,307.9,nodoc
+"nodoc|Jefferson|Assault / threats, DV",Jefferson,"Assault / threats, DV",12,8.6,75.7,353.4,nodoc
+nodoc|Jefferson|DUI,Jefferson,DUI,59,42.4,19.7,58.5,nodoc
+nodoc|Jefferson|Driving (not DUI),Jefferson,Driving (not DUI),9,6.5,23.0,144.5,nodoc
+nodoc|Jefferson|Drugs,Jefferson,Drugs,6,4.3,227.5,394.9,nodoc
+nodoc|Jefferson|Obstruction / resisting,Jefferson,Obstruction / resisting,11,7.9,54.3,345.5,nodoc
+nodoc|Jefferson|Other,Jefferson,Other,10,7.2,9.5,14.9,nodoc
+nodoc|Jefferson|Property damage,Jefferson,Property damage,11,7.9,54.3,249.0,nodoc
+nodoc|Jefferson|Protection order violation,Jefferson,Protection order violation,14,10.1,53.4,467.2,nodoc
+nodoc|Jefferson|Theft / fraud,Jefferson,Theft / fraud,16,11.5,33.6,239.9,nodoc
+nodoc|Jefferson|Trespass,Jefferson,Trespass,12,8.6,50.3,128.4,nodoc
+nodoc|Jefferson|Weapons,Jefferson,Weapons,6,4.3,44.3,287.1,nodoc
+nodoc|King · DAJD (county jail)|Assault / threats,King · DAJD (county jail),Assault / threats,1098,33.8,48.3,336.1,nodoc
+nodoc|King · DAJD (county jail)|Burglary,King · DAJD (county jail),Burglary,245,7.5,177.0,613.8,nodoc
+nodoc|King · DAJD (county jail)|DOC / probation hold,King · DAJD (county jail),DOC / probation hold,40,1.2,499.9,674.0,nodoc
+nodoc|King · DAJD (county jail)|DUI,King · DAJD (county jail),DUI,612,18.9,27.4,160.8,nodoc
+nodoc|King · DAJD (county jail)|Driving (not DUI),King · DAJD (county jail),Driving (not DUI),403,12.4,39.9,302.8,nodoc
+nodoc|King · DAJD (county jail)|Drugs,King · DAJD (county jail),Drugs,176,5.4,57.7,343.2,nodoc
+nodoc|King · DAJD (county jail)|Holds / other warrants,King · DAJD (county jail),Holds / other warrants,107,3.3,522.2,591.0,nodoc
+nodoc|King · DAJD (county jail)|Homicide,King · DAJD (county jail),Homicide,20,0.6,1312.3,1250.3,nodoc
+nodoc|King · DAJD (county jail)|Obstruction / resisting,King · DAJD (county jail),Obstruction / resisting,181,5.6,86.8,454.6,nodoc
+nodoc|King · DAJD (county jail)|Other,King · DAJD (county jail),Other,209,6.4,129.0,446.1,nodoc
+nodoc|King · DAJD (county jail)|Property damage,King · DAJD (county jail),Property damage,178,5.5,64.9,412.6,nodoc
+nodoc|King · DAJD (county jail)|Protection order violation,King · DAJD (county jail),Protection order violation,198,6.1,178.2,512.2,nodoc
+nodoc|King · DAJD (county jail)|Public order / camping,King · DAJD (county jail),Public order / camping,31,1.0,32.7,178.9,nodoc
+nodoc|King · DAJD (county jail)|Robbery / kidnapping,King · DAJD (county jail),Robbery / kidnapping,112,3.5,406.6,718.9,nodoc
+nodoc|King · DAJD (county jail)|Sex offense,King · DAJD (county jail),Sex offense,146,4.5,175.9,652.1,nodoc
+nodoc|King · DAJD (county jail)|Theft / fraud,King · DAJD (county jail),Theft / fraud,377,11.6,90.9,386.7,nodoc
+nodoc|King · DAJD (county jail)|Trespass,King · DAJD (county jail),Trespass,147,4.5,63.0,282.8,nodoc
+nodoc|King · DAJD (county jail)|Vehicle theft,King · DAJD (county jail),Vehicle theft,156,4.8,209.4,637.0,nodoc
+nodoc|King · DAJD (county jail)|Weapons,King · DAJD (county jail),Weapons,220,6.8,218.7,559.2,nodoc
+nodoc|King · Issaquah|Assault / threats,King · Issaquah,Assault / threats,22,15.1,38.6,212.4,nodoc
+nodoc|King · Issaquah|DUI,King · Issaquah,DUI,36,24.7,38.9,165.8,nodoc
+nodoc|King · Issaquah|Driving (not DUI),King · Issaquah,Driving (not DUI),30,20.5,27.4,115.5,nodoc
+nodoc|King · Issaquah|Drugs,King · Issaquah,Drugs,6,4.1,40.4,104.4,nodoc
+nodoc|King · Issaquah|Obstruction / resisting,King · Issaquah,Obstruction / resisting,9,6.2,33.5,223.7,nodoc
+nodoc|King · Issaquah|Other,King · Issaquah,Other,8,5.5,34.1,92.0,nodoc
+nodoc|King · Issaquah|Property damage,King · Issaquah,Property damage,6,4.1,264.1,502.8,nodoc
+nodoc|King · Issaquah|Protection order violation,King · Issaquah,Protection order violation,12,8.2,89.5,269.7,nodoc
+nodoc|King · Issaquah|Theft / fraud,King · Issaquah,Theft / fraud,40,27.4,163.3,306.5,nodoc
+nodoc|King · Issaquah|Trespass,King · Issaquah,Trespass,7,4.8,49.8,158.1,nodoc
+nodoc|King · Kent|Assault / threats,King · Kent,Assault / threats,51,10.0,43.7,288.0,nodoc
+"nodoc|King · Kent|Assault / threats, DV",King · Kent,"Assault / threats, DV",70,13.8,34.1,154.9,nodoc
+nodoc|King · Kent|DUI,King · Kent,DUI,103,20.3,60.1,284.9,nodoc
+nodoc|King · Kent|Driving (not DUI),King · Kent,Driving (not DUI),51,10.0,26.5,295.8,nodoc
+nodoc|King · Kent|Drugs,King · Kent,Drugs,84,16.5,96.1,333.9,nodoc
+nodoc|King · Kent|Obstruction / resisting,King · Kent,Obstruction / resisting,56,11.0,187.3,474.7,nodoc
+nodoc|King · Kent|Other,King · Kent,Other,49,9.6,19.6,159.2,nodoc
+nodoc|King · Kent|Property damage,King · Kent,Property damage,26,5.1,49.6,323.8,nodoc
+nodoc|King · Kent|Protection order violation,King · Kent,Protection order violation,92,18.1,174.0,421.1,nodoc
+nodoc|King · Kent|Public order / camping,King · Kent,Public order / camping,29,5.7,46.9,283.9,nodoc
+nodoc|King · Kent|Theft / fraud,King · Kent,Theft / fraud,61,12.0,183.0,425.1,nodoc
+nodoc|King · Kent|Trespass,King · Kent,Trespass,65,12.8,113.6,380.2,nodoc
+nodoc|King · Kent|Weapons,King · Kent,Weapons,7,1.4,45.5,74.6,nodoc
+nodoc|King · Kirkland|Assault / threats,King · Kirkland,Assault / threats,22,7.5,69.2,157.4,nodoc
+"nodoc|King · Kirkland|Assault / threats, DV",King · Kirkland,"Assault / threats, DV",48,16.4,27.6,132.7,nodoc
+nodoc|King · Kirkland|DUI,King · Kirkland,DUI,81,27.7,37.2,96.4,nodoc
+nodoc|King · Kirkland|Driving (not DUI),King · Kirkland,Driving (not DUI),71,24.3,16.0,67.1,nodoc
+nodoc|King · Kirkland|Drugs,King · Kirkland,Drugs,29,9.9,56.8,190.9,nodoc
+nodoc|King · Kirkland|Obstruction / resisting,King · Kirkland,Obstruction / resisting,23,7.9,46.6,166.2,nodoc
+nodoc|King · Kirkland|Other,King · Kirkland,Other,13,4.5,30.9,215.4,nodoc
+nodoc|King · Kirkland|Property damage,King · Kirkland,Property damage,11,3.8,59.1,173.0,nodoc
+nodoc|King · Kirkland|Protection order violation,King · Kirkland,Protection order violation,16,5.5,36.9,93.8,nodoc
+nodoc|King · Kirkland|Public order / camping,King · Kirkland,Public order / camping,6,2.1,51.7,98.6,nodoc
+nodoc|King · Kirkland|Theft / fraud,King · Kirkland,Theft / fraud,40,13.7,92.3,256.0,nodoc
+nodoc|King · Kirkland|Trespass,King · Kirkland,Trespass,11,3.8,30.7,71.6,nodoc
+nodoc|King · SCORE|Assault / threats,King · SCORE,Assault / threats,186,8.1,43.8,273.5,nodoc
+"nodoc|King · SCORE|Assault / threats, DV",King · SCORE,"Assault / threats, DV",337,14.7,36.8,166.4,nodoc
+nodoc|King · SCORE|Burglary,King · SCORE,Burglary,5,0.2,292.2,553.0,nodoc
+nodoc|King · SCORE|DUI,King · SCORE,DUI,312,13.6,30.1,115.8,nodoc
+nodoc|King · SCORE|Driving (not DUI),King · SCORE,Driving (not DUI),331,14.5,25.6,104.3,nodoc
+nodoc|King · SCORE|Drugs,King · SCORE,Drugs,228,10.0,60.8,204.2,nodoc
+nodoc|King · SCORE|Missed court,King · SCORE,Missed court,901,39.4,61.9,227.2,nodoc
+nodoc|King · SCORE|Obstruction / resisting,King · SCORE,Obstruction / resisting,231,10.1,65.0,240.6,nodoc
+nodoc|King · SCORE|Other,King · SCORE,Other,86,3.8,39.3,146.7,nodoc
+nodoc|King · SCORE|Property damage,King · SCORE,Property damage,93,4.1,47.5,255.0,nodoc
+nodoc|King · SCORE|Protection order violation,King · SCORE,Protection order violation,169,7.4,72.0,305.7,nodoc
+nodoc|King · SCORE|Public order / camping,King · SCORE,Public order / camping,126,5.5,43.1,193.5,nodoc
+nodoc|King · SCORE|Sex offense,King · SCORE,Sex offense,9,0.4,410.0,364.5,nodoc
+nodoc|King · SCORE|Theft / fraud,King · SCORE,Theft / fraud,624,27.3,69.0,238.9,nodoc
+nodoc|King · SCORE|Trespass,King · SCORE,Trespass,333,14.5,53.6,207.3,nodoc
+nodoc|King · SCORE|Weapons,King · SCORE,Weapons,30,1.3,103.8,304.7,nodoc
+nodoc|Kitsap|Assault / threats,Kitsap,Assault / threats,304,11.5,61.3,577.2,nodoc
+"nodoc|Kitsap|Assault / threats, DV",Kitsap,"Assault / threats, DV",385,14.6,47.6,321.1,nodoc
+nodoc|Kitsap|Burglary,Kitsap,Burglary,79,3.0,371.6,892.4,nodoc
+nodoc|Kitsap|DUI,Kitsap,DUI,448,17.0,24.3,289.9,nodoc
+nodoc|Kitsap|Driving (not DUI),Kitsap,Driving (not DUI),361,13.7,30.6,445.0,nodoc
+nodoc|Kitsap|Drugs,Kitsap,Drugs,228,8.6,94.5,499.4,nodoc
+nodoc|Kitsap|Holds / other warrants,Kitsap,Holds / other warrants,27,1.0,296.6,764.9,nodoc
+nodoc|Kitsap|Homicide,Kitsap,Homicide,15,0.6,131.1,1345.8,nodoc
+nodoc|Kitsap|Missed court,Kitsap,Missed court,1036,39.3,236.0,641.8,nodoc
+nodoc|Kitsap|Obstruction / resisting,Kitsap,Obstruction / resisting,210,8.0,77.5,552.6,nodoc
+nodoc|Kitsap|Other,Kitsap,Other,169,6.4,115.6,534.3,nodoc
+nodoc|Kitsap|Property damage,Kitsap,Property damage,120,4.6,66.5,543.4,nodoc
+nodoc|Kitsap|Protection order violation,Kitsap,Protection order violation,170,6.4,179.9,635.1,nodoc
+nodoc|Kitsap|Public order / camping,Kitsap,Public order / camping,39,1.5,3.4,76.6,nodoc
+nodoc|Kitsap|Robbery / kidnapping,Kitsap,Robbery / kidnapping,55,2.1,138.9,1019.6,nodoc
+nodoc|Kitsap|Sex offense,Kitsap,Sex offense,60,2.3,126.5,1096.8,nodoc
+nodoc|Kitsap|Theft / fraud,Kitsap,Theft / fraud,186,7.1,135.8,576.9,nodoc
+nodoc|Kitsap|Trespass,Kitsap,Trespass,160,6.1,28.2,280.2,nodoc
+nodoc|Kitsap|Vehicle theft,Kitsap,Vehicle theft,28,1.1,625.4,1140.5,nodoc
+nodoc|Kitsap|Weapons,Kitsap,Weapons,51,1.9,262.6,820.9,nodoc
+nodoc|Kittitas|Assault / threats,Kittitas,Assault / threats,24,13.2,62.2,459.0,nodoc
+"nodoc|Kittitas|Assault / threats, DV",Kittitas,"Assault / threats, DV",9,4.9,24.2,285.3,nodoc
+nodoc|Kittitas|DUI,Kittitas,DUI,40,22.0,21.9,227.7,nodoc
+nodoc|Kittitas|Driving (not DUI),Kittitas,Driving (not DUI),39,21.4,24.6,128.0,nodoc
+nodoc|Kittitas|Drugs,Kittitas,Drugs,11,6.0,98.6,350.8,nodoc
+nodoc|Kittitas|Holds / other warrants,Kittitas,Holds / other warrants,38,20.9,598.8,697.1,nodoc
+nodoc|Kittitas|Other,Kittitas,Other,21,11.5,17.0,230.1,nodoc
+nodoc|Kittitas|Property damage,Kittitas,Property damage,9,4.9,49.0,437.8,nodoc
+nodoc|Kittitas|Protection order violation,Kittitas,Protection order violation,13,7.1,215.0,503.6,nodoc
+nodoc|Kittitas|Theft / fraud,Kittitas,Theft / fraud,15,8.2,52.6,439.9,nodoc
+nodoc|Lewis|Assault / threats,Lewis,Assault / threats,42,10.7,145.5,336.1,nodoc
+"nodoc|Lewis|Assault / threats, DV",Lewis,"Assault / threats, DV",45,11.5,53.0,264.6,nodoc
+nodoc|Lewis|Burglary,Lewis,Burglary,13,3.3,890.9,711.6,nodoc
+nodoc|Lewis|DUI,Lewis,DUI,78,19.8,43.1,150.7,nodoc
+nodoc|Lewis|Driving (not DUI),Lewis,Driving (not DUI),105,26.7,29.8,150.4,nodoc
+nodoc|Lewis|Drugs,Lewis,Drugs,76,19.3,65.2,233.3,nodoc
+nodoc|Lewis|Holds / other warrants,Lewis,Holds / other warrants,23,5.9,123.0,341.6,nodoc
+nodoc|Lewis|Missed court,Lewis,Missed court,100,25.4,61.0,223.6,nodoc
+nodoc|Lewis|Obstruction / resisting,Lewis,Obstruction / resisting,26,6.6,151.6,375.7,nodoc
+nodoc|Lewis|Other,Lewis,Other,33,8.4,130.8,366.6,nodoc
+nodoc|Lewis|Property damage,Lewis,Property damage,14,3.6,66.0,314.7,nodoc
+nodoc|Lewis|Protection order violation,Lewis,Protection order violation,25,6.4,61.0,323.9,nodoc
+nodoc|Lewis|Public order / camping,Lewis,Public order / camping,9,2.3,118.7,254.4,nodoc
+nodoc|Lewis|Sex offense,Lewis,Sex offense,8,2.0,668.9,686.3,nodoc
+nodoc|Lewis|Theft / fraud,Lewis,Theft / fraud,39,9.9,172.4,323.7,nodoc
+nodoc|Lewis|Trespass,Lewis,Trespass,33,8.4,67.0,194.1,nodoc
+nodoc|Mason|Assault / threats,Mason,Assault / threats,159,27.3,31.5,226.0,nodoc
+"nodoc|Mason|Assault / threats, DV",Mason,"Assault / threats, DV",9,1.5,83.1,728.6,nodoc
+nodoc|Mason|Burglary,Mason,Burglary,30,5.1,96.6,585.6,nodoc
+nodoc|Mason|DUI,Mason,DUI,71,12.2,36.5,178.4,nodoc
+nodoc|Mason|Driving (not DUI),Mason,Driving (not DUI),117,20.1,30.9,359.2,nodoc
+nodoc|Mason|Drugs,Mason,Drugs,32,5.5,64.6,198.2,nodoc
+nodoc|Mason|Holds / other warrants,Mason,Holds / other warrants,9,1.5,46.8,838.1,nodoc
+nodoc|Mason|Missed court,Mason,Missed court,101,17.3,83.9,311.9,nodoc
+nodoc|Mason|Obstruction / resisting,Mason,Obstruction / resisting,71,12.2,47.3,449.6,nodoc
+nodoc|Mason|Other,Mason,Other,7,1.2,63.5,466.6,nodoc
+nodoc|Mason|Property damage,Mason,Property damage,32,5.5,40.4,159.7,nodoc
+nodoc|Mason|Protection order violation,Mason,Protection order violation,47,8.1,51.7,542.4,nodoc
+nodoc|Mason|Public order / camping,Mason,Public order / camping,25,4.3,21.5,83.9,nodoc
+nodoc|Mason|Robbery / kidnapping,Mason,Robbery / kidnapping,18,3.1,29.5,167.3,nodoc
+nodoc|Mason|Sex offense,Mason,Sex offense,14,2.4,223.5,663.3,nodoc
+nodoc|Mason|Theft / fraud,Mason,Theft / fraud,52,8.9,59.8,280.1,nodoc
+nodoc|Mason|Trespass,Mason,Trespass,14,2.4,23.9,193.8,nodoc
+nodoc|Mason|Vehicle theft,Mason,Vehicle theft,6,1.0,26.4,113.9,nodoc
+nodoc|Mason|Weapons,Mason,Weapons,26,4.5,63.8,695.6,nodoc
+nodoc|Nisqually|Assault / threats,Nisqually,Assault / threats,60,12.4,69.5,265.2,nodoc
+"nodoc|Nisqually|Assault / threats, DV",Nisqually,"Assault / threats, DV",106,22.0,39.5,122.7,nodoc
+nodoc|Nisqually|DUI,Nisqually,DUI,64,13.3,36.3,87.7,nodoc
+nodoc|Nisqually|Driving (not DUI),Nisqually,Driving (not DUI),45,9.3,44.7,120.3,nodoc
+nodoc|Nisqually|Drugs,Nisqually,Drugs,61,12.7,85.0,211.1,nodoc
+nodoc|Nisqually|Obstruction / resisting,Nisqually,Obstruction / resisting,42,8.7,58.7,186.7,nodoc
+nodoc|Nisqually|Other,Nisqually,Other,36,7.5,57.3,170.9,nodoc
+nodoc|Nisqually|Property damage,Nisqually,Property damage,33,6.8,68.0,142.1,nodoc
+nodoc|Nisqually|Protection order violation,Nisqually,Protection order violation,31,6.4,106.7,265.3,nodoc
+nodoc|Nisqually|Public order / camping,Nisqually,Public order / camping,39,8.1,188.9,248.7,nodoc
+nodoc|Nisqually|Sex offense,Nisqually,Sex offense,11,2.3,213.0,383.6,nodoc
+nodoc|Nisqually|Theft / fraud,Nisqually,Theft / fraud,111,23.0,46.7,136.4,nodoc
+nodoc|Nisqually|Trespass,Nisqually,Trespass,87,18.0,70.7,184.2,nodoc
+nodoc|Nisqually|Weapons,Nisqually,Weapons,9,1.9,277.7,416.2,nodoc
+nodoc|Pacific|Assault / threats,Pacific,Assault / threats,9,25.0,62.6,379.8,nodoc
+nodoc|Pacific|Driving (not DUI),Pacific,Driving (not DUI),12,33.3,150.1,297.0,nodoc
+nodoc|Pacific|Missed court,Pacific,Missed court,7,19.4,168.4,286.3,nodoc
+nodoc|Pacific|Other,Pacific,Other,9,25.0,150.6,336.7,nodoc
+nodoc|Pacific|Theft / fraud,Pacific,Theft / fraud,7,19.4,109.9,223.7,nodoc
+nodoc|Pierce|Assault / threats,Pierce,Assault / threats,826,10.8,56.7,478.9,nodoc
+"nodoc|Pierce|Assault / threats, DV",Pierce,"Assault / threats, DV",1484,19.4,45.5,291.9,nodoc
+nodoc|Pierce|Burglary,Pierce,Burglary,483,6.3,74.4,605.3,nodoc
+nodoc|Pierce|DOC / probation hold,Pierce,DOC / probation hold,146,1.9,77.9,516.3,nodoc
+nodoc|Pierce|DUI,Pierce,DUI,1514,19.8,22.7,128.9,nodoc
+nodoc|Pierce|Driving (not DUI),Pierce,Driving (not DUI),1268,16.6,39.8,245.4,nodoc
+nodoc|Pierce|Drugs,Pierce,Drugs,821,10.8,64.1,299.6,nodoc
+nodoc|Pierce|Holds / other warrants,Pierce,Holds / other warrants,90,1.2,225.7,761.8,nodoc
+nodoc|Pierce|Homicide,Pierce,Homicide,39,0.5,1539.3,1765.6,nodoc
+nodoc|Pierce|Missed court,Pierce,Missed court,2092,27.4,73.4,358.8,nodoc
+nodoc|Pierce|Obstruction / resisting,Pierce,Obstruction / resisting,861,11.3,63.2,367.1,nodoc
+nodoc|Pierce|Other,Pierce,Other,828,10.8,48.2,361.2,nodoc
+nodoc|Pierce|Property damage,Pierce,Property damage,479,6.3,61.0,380.8,nodoc
+nodoc|Pierce|Protection order violation,Pierce,Protection order violation,428,5.6,74.5,516.3,nodoc
+nodoc|Pierce|Public order / camping,Pierce,Public order / camping,149,2.0,38.3,117.3,nodoc
+nodoc|Pierce|Robbery / kidnapping,Pierce,Robbery / kidnapping,251,3.3,69.2,746.6,nodoc
+nodoc|Pierce|Sex offense,Pierce,Sex offense,181,2.4,143.6,940.1,nodoc
+nodoc|Pierce|Theft / fraud,Pierce,Theft / fraud,897,11.8,56.2,393.1,nodoc
+nodoc|Pierce|Trespass,Pierce,Trespass,727,9.5,51.6,209.3,nodoc
+nodoc|Pierce|Vehicle theft,Pierce,Vehicle theft,213,2.8,90.6,564.3,nodoc
+nodoc|Pierce|Weapons,Pierce,Weapons,322,4.2,80.8,610.7,nodoc
+nodoc|Skagit|Assault / threats,Skagit,Assault / threats,55,12.3,108.7,358.3,nodoc
+"nodoc|Skagit|Assault / threats, DV",Skagit,"Assault / threats, DV",60,13.4,42.2,220.8,nodoc
+nodoc|Skagit|Burglary,Skagit,Burglary,17,3.8,49.2,428.5,nodoc
+nodoc|Skagit|DUI,Skagit,DUI,137,30.6,36.2,208.9,nodoc
+nodoc|Skagit|Driving (not DUI),Skagit,Driving (not DUI),107,23.9,53.8,281.9,nodoc
+nodoc|Skagit|Drugs,Skagit,Drugs,86,19.2,43.4,139.9,nodoc
+nodoc|Skagit|Holds / other warrants,Skagit,Holds / other warrants,45,10.1,73.5,319.6,nodoc
+nodoc|Skagit|Obstruction / resisting,Skagit,Obstruction / resisting,46,10.3,55.1,305.6,nodoc
+nodoc|Skagit|Other,Skagit,Other,52,11.6,33.7,216.2,nodoc
+nodoc|Skagit|Property damage,Skagit,Property damage,10,2.2,359.1,449.9,nodoc
+nodoc|Skagit|Protection order violation,Skagit,Protection order violation,25,5.6,28.1,178.3,nodoc
+nodoc|Skagit|Public order / camping,Skagit,Public order / camping,7,1.6,210.2,372.4,nodoc
+nodoc|Skagit|Robbery / kidnapping,Skagit,Robbery / kidnapping,7,1.6,108.5,282.7,nodoc
+nodoc|Skagit|Sex offense,Skagit,Sex offense,6,1.3,29.7,180.2,nodoc
+nodoc|Skagit|Theft / fraud,Skagit,Theft / fraud,90,20.1,36.7,202.2,nodoc
+nodoc|Skagit|Trespass,Skagit,Trespass,27,6.0,43.0,232.5,nodoc
+nodoc|Skagit|Vehicle theft,Skagit,Vehicle theft,6,1.3,56.6,415.8,nodoc
+nodoc|Skagit|Weapons,Skagit,Weapons,12,2.7,43.8,312.9,nodoc
+nodoc|Thurston|Assault / threats,Thurston,Assault / threats,107,13.6,70.8,530.2,nodoc
+"nodoc|Thurston|Assault / threats, DV",Thurston,"Assault / threats, DV",133,16.9,41.5,296.5,nodoc
+nodoc|Thurston|Burglary,Thurston,Burglary,104,13.2,57.0,591.0,nodoc
+nodoc|Thurston|DUI,Thurston,DUI,149,18.9,25.2,141.8,nodoc
+nodoc|Thurston|Driving (not DUI),Thurston,Driving (not DUI),114,14.4,33.2,225.6,nodoc
+nodoc|Thurston|Drugs,Thurston,Drugs,76,9.6,54.6,459.4,nodoc
+nodoc|Thurston|Obstruction / resisting,Thurston,Obstruction / resisting,67,8.5,60.6,520.1,nodoc
+nodoc|Thurston|Other,Thurston,Other,52,6.6,29.9,354.7,nodoc
+nodoc|Thurston|Property damage,Thurston,Property damage,83,10.5,60.0,510.3,nodoc
+nodoc|Thurston|Protection order violation,Thurston,Protection order violation,92,11.7,49.3,475.0,nodoc
+nodoc|Thurston|Public order / camping,Thurston,Public order / camping,9,1.1,30.3,270.4,nodoc
+nodoc|Thurston|Robbery / kidnapping,Thurston,Robbery / kidnapping,31,3.9,341.0,801.0,nodoc
+nodoc|Thurston|Sex offense,Thurston,Sex offense,31,3.9,57.8,662.0,nodoc
+nodoc|Thurston|Theft / fraud,Thurston,Theft / fraud,132,16.7,48.7,377.5,nodoc
+nodoc|Thurston|Trespass,Thurston,Trespass,42,5.3,41.5,227.8,nodoc
+nodoc|Thurston|Vehicle theft,Thurston,Vehicle theft,36,4.6,55.2,663.9,nodoc
+nodoc|Thurston|Weapons,Thurston,Weapons,25,3.2,93.9,659.6,nodoc
+nodoc|Whatcom|Assault / threats,Whatcom,Assault / threats,228,24.8,167.1,558.1,nodoc
+"nodoc|Whatcom|Assault / threats, DV",Whatcom,"Assault / threats, DV",9,1.0,173.0,442.3,nodoc
+nodoc|Whatcom|Burglary,Whatcom,Burglary,53,5.8,184.4,499.8,nodoc
+nodoc|Whatcom|DOC / probation hold,Whatcom,DOC / probation hold,23,2.5,721.1,625.0,nodoc
+nodoc|Whatcom|DUI,Whatcom,DUI,270,29.4,17.1,254.9,nodoc
+nodoc|Whatcom|Driving (not DUI),Whatcom,Driving (not DUI),159,17.3,66.2,331.3,nodoc
+nodoc|Whatcom|Drugs,Whatcom,Drugs,110,12.0,440.9,640.0,nodoc
+nodoc|Whatcom|Holds / other warrants,Whatcom,Holds / other warrants,10,1.1,1126.7,857.6,nodoc
+nodoc|Whatcom|Missed court,Whatcom,Missed court,199,21.7,297.2,548.7,nodoc
+nodoc|Whatcom|Obstruction / resisting,Whatcom,Obstruction / resisting,92,10.0,448.1,614.7,nodoc
+nodoc|Whatcom|Other,Whatcom,Other,80,8.7,77.5,422.4,nodoc
+nodoc|Whatcom|Property damage,Whatcom,Property damage,53,5.8,72.2,370.2,nodoc
+nodoc|Whatcom|Protection order violation,Whatcom,Protection order violation,68,7.4,189.7,498.7,nodoc
+nodoc|Whatcom|Public order / camping,Whatcom,Public order / camping,25,2.7,410.9,549.6,nodoc
+nodoc|Whatcom|Robbery / kidnapping,Whatcom,Robbery / kidnapping,24,2.6,322.9,539.9,nodoc
+nodoc|Whatcom|Sex offense,Whatcom,Sex offense,29,3.2,613.1,735.4,nodoc
+nodoc|Whatcom|Theft / fraud,Whatcom,Theft / fraud,161,17.5,158.6,494.8,nodoc
+nodoc|Whatcom|Trespass,Whatcom,Trespass,56,6.1,523.6,598.9,nodoc
+nodoc|Whatcom|Vehicle theft,Whatcom,Vehicle theft,16,1.7,543.3,692.4,nodoc
+nodoc|Whatcom|Weapons,Whatcom,Weapons,22,2.4,389.7,695.1,nodoc

@@ -41,23 +41,6 @@
   // ---------- worked-out numbers
   dash.calc('span', {title: 'Range across jails', description: 'Number of jails with stay numbers, how many see most bookings out within 72 hours, and the lowest and highest share of jail time used by the longest 10% of stays.', inputs: ['jails'],
     fn: (every) => { const v = dash.params().doc === 'out' ? 'nodoc' : 'all', jails = every.filter((j) => j.view === v); return [{jails: jails.length, most: jails.filter((j) => Number(j.pct_72h) > 50).length, top10_lo: d3.min(jails, (j) => Number(j.top10_beddays_pct)), top10_hi: d3.max(jails, (j) => Number(j.top10_beddays_pct))}]; }});
-  dash.calc('total', {title: 'Number of stays', description: 'Rows in the stays file, without DOC holds when they are switched off.', inputs: ['bookings'], fn: (bookings) => [{stays: dash.params().doc === 'out' ? bookings.filter((b) => Number(b.doc) !== 1).length : bookings.length}]});
-  dash.calc('odds', {title: 'Odds of still being in', description: 'Share of matching past bookings still in after each length of time, with a 95% range (Wilson), and the same share for every booking in the same place.', inputs: ['bookings'],
-    fn: (bookings) => {
-      const p = dash.params(), jail = p.jail || 'Pierce';
-      const kept = p.doc === 'out' ? bookings.filter((b) => Number(b.doc) !== 1) : bookings, place = p.oScope === 'all' ? kept : kept.filter((b) => b.jail === jail);
-      const oDay = p.oDay ?? '4', like = place.filter((b) => (oDay === 'any' || String(b.day) === oDay) && (!p.oBlock || String(b.block) === p.oBlock) && (!p.oCharge || (p.oCharge === 'Missed court only' ? Number(b.court) === 1 : b.charge === p.oCharge)));
-      const steps = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 42, 48, 60, 72, 84, 96, 120, 144, 168, 216, 264, 336, 408, 480, 600, 720];
-      const sorted = (list) => Float64Array.from(list, (b) => Number(b.hours)).sort();
-      const a = sorted(like), e = sorted(place), over = (list, t) => list.length - d3.bisectRight(list, t), r1 = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
-      return steps.map((t) => {
-        const n = a.length, s = n ? over(a, t) / n : 0, z = 1.96, d = 1 + z * z / (n || 1), c = (s + z * z / (2 * (n || 1))) / d, h = z / d * Math.sqrt(s * (1 - s) / (n || 1) + z * z / (4 * (n || 1) * (n || 1)));
-        return {hours: t, label: t === 1 ? '1 hour' : t < 48 ? t + ' hours' : t % 24 ? Math.floor(t / 24) + ' and a half days' : t === 168 ? 'a week' : t === 336 ? 'two weeks' : t / 24 + ' days', bookings: n, still_in: r1(100 * s), low: r1(100 * Math.max(0, c - h)), high: r1(100 * Math.min(1, c + h)), everyone: r1(100 * (e.length ? over(e, t) / e.length : 0))};
-      });
-    }});
-  dash.calc('tally', {title: 'Real gaps between two jails', description: 'How many of the measures differ by more than chance would explain (99%).', inputs: ['versus'],
-    fn: (versus) => { const p = dash.params(), a = p.jail || 'Pierce', o = p.vs && p.vs !== a ? p.vs : (a === 'King · SCORE' ? 'Pierce' : 'King · SCORE'), v = versus.filter((r) => r.jail === a && r.other === o && r.view === (p.doc === 'out' ? 'nodoc' : 'all')); return [{real: v.filter((r) => r.verdict === 'real').length, all: v.length}]; }});
-
   dash.calc('spread', {title: 'Fastest and slowest jail for one charge', description: 'Among jails with exact booking times and 30 or more matching bookings: the shortest and longest middle stay, and how many times longer. Jails with rough times are left out.', inputs: ['lines'],
     fn: (lines) => {
       const p = dash.params(), c = p.cCharge || 'DUI', w = p.cWin || 'any', m = p.cMix || 'alone', nm = (j) => String(j).replace('King · ', '').replace(' (county jail)', '');
@@ -80,7 +63,7 @@
   all('input[data-doc]').forEach((r) => { r.onchange = () => dash.setParams({doc: r.checked ? 'out' : null}); });
   all('#oAt').forEach((r) => { r.oninput = () => dash.setParams({oAt: r.value}); });
   all('input[data-w]').forEach((r) => { r.oninput = () => dash.setParams(r.dataset.w === 'court' ? {wCourt: r.value} : r.dataset.w === 'bail' ? {wBail: r.value} : {wWeek: r.checked ? '1' : null}); });
-  all('[data-go]').forEach((b) => { b.onclick = () => { all('#' + b.dataset.go + ' details.fold').forEach((d, i) => { if (!i) d.open = true; }); all('#' + b.dataset.go).forEach((e) => e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})); dash.setLink(b.dataset.go); }; });
+  all('[data-go]').forEach((b) => { b.onclick = () => { all('#' + b.dataset.go).forEach((e) => { if (e.tagName === 'DETAILS') e.open = true; }); all('#' + b.dataset.go + ' details.fold').forEach((d, i) => { if (!i) d.open = true; }); all('#' + b.dataset.go).forEach((e) => e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})); dash.setLink(b.dataset.go); }; });
   all('[data-act="twin"]').forEach((b) => { b.onclick = () => { const t = rows('twins').find((r) => r.jail === cur() && num(r.rank) === 1); if (t) { dash.setParams({vs: t.twin}); all('#versus').forEach((e) => e.scrollIntoView({behavior: 'smooth'})); } }; });
   let sort = {k: 'median_hours', d: -1};
   all('#cmpTable th').forEach((h) => { const go = () => { const k = h.dataset.field; sort = {k, d: sort.k === k ? -sort.d : k === 'jail' ? 1 : -1}; dash.draw('cmpBody'); all('#cmpTable th').forEach((x) => x.setAttribute('aria-sort', x.dataset.field === sort.k ? (sort.d > 0 ? 'ascending' : 'descending') : 'none')); }; h.onclick = go; h.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; if (h.dataset.field === sort.k) h.setAttribute('aria-sort', 'descending'); });
@@ -395,6 +378,15 @@
     svg.append('g').selectAll('line').data(tk).join('line').attr('x1', ml).attr('x2', W).attr('y1', y).attr('y2', y).style('stroke', 'var(--grid)'); svg.append('g').selectAll('text').data(tk).join('text').attr('x', ml - 8).attr('y', y).attr('dy', '.35em').attr('text-anchor', 'end').text(fI);
     svg.append('g').selectAll('text').data([0, 3, 7, 14, 21, 30]).join('text').attr('x', (k) => x(k) + x.bandwidth() / 2).attr('y', H - mb + 18).attr('text-anchor', 'middle').text((k) => k); svg.append('text').attr('x', (ml + W) / 2).attr('y', H - 5).attr('text-anchor', 'middle').text('Days in jail. The last bar is 31 or more.');
     const tip = tipper(el); svg.append('g').selectAll('rect').data(d).join('rect').attr('x', (r) => x(num(r.day))).attr('width', x.bandwidth()).attr('y', (r) => y(num(r.holds))).attr('height', (r) => y(0) - y(num(r.holds))).style('fill', (r) => (num(r.day) > 30 ? Q : L)).on('mousemove', (ev, r) => tip.show(ev, num(r.day) > 30 ? '31 days or more' : num(r.day) === 0 ? 'Under half a day' : `About ${r.day} ${num(r.day) === 1 ? 'day' : 'days'}`, [fI(num(r.holds)) + ' DOC holds'])).on('mouseleave', tip.hide);
+  });
+
+  // ---------- booked again
+  dash.draw('ri', (el) => put(el, 'recid', (x) => x.jail === 'All tracked jails', ''));
+  dash.draw('rcBody', (tb) => {
+    tb.replaceChildren(...rows('recid').filter((x) => x.jail !== 'All tracked jails').sort((p, q) => num(q.again_pct) - num(p.again_pct)).map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = x.key; if (x.jail === cur()) tr.className = 'on';
+      [x.jail, fI(num(x.releases)), num(x.again_pct).toFixed(1), num(x.same_pct).toFixed(1), num(x.other_pct).toFixed(1)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); }); return tr;
+    }));
   });
 
   // ---------- what the numbers leave out
