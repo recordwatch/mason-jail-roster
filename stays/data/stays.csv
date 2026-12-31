@@ -1,0 +1,361 @@
+key,jail,stay_length,order,bookings_pct,bed_days_pct,view
+Clallam|<6h,Clallam,<6h,0,17.9,0.1,all
+Clallam|6–12h,Clallam,6–12h,1,2.6,0.1,all
+Clallam|12–24h,Clallam,12–24h,2,14.1,0.9,all
+Clallam|1–2d,Clallam,1–2d,3,14.4,1.7,all
+Clallam|2–3d,Clallam,2–3d,4,12.1,2.6,all
+Clallam|3–7d,Clallam,3–7d,5,10.4,3.8,all
+Clallam|1–2wk,Clallam,1–2wk,6,4.9,4.5,all
+Clallam|2–4wk,Clallam,2–4wk,7,7.2,13.2,all
+Clallam|30d+,Clallam,30d+,8,16.4,72.9,all
+Clark|<6h,Clark,<6h,0,5.1,0.0,all
+Clark|6–12h,Clark,6–12h,1,1.3,0.0,all
+Clark|12–24h,Clark,12–24h,2,12.7,0.9,all
+Clark|1–2d,Clark,1–2d,3,28.4,3.6,all
+Clark|2–3d,Clark,2–3d,4,9.6,2.1,all
+Clark|3–7d,Clark,3–7d,5,14.0,5.2,all
+Clark|1–2wk,Clark,1–2wk,6,5.5,4.5,all
+Clark|2–4wk,Clark,2–4wk,7,6.0,10.7,all
+Clark|30d+,Clark,30d+,8,17.5,72.9,all
+Cowlitz|<6h,Cowlitz,<6h,0,13.6,0.2,all
+Cowlitz|6–12h,Cowlitz,6–12h,1,5.3,0.2,all
+Cowlitz|12–24h,Cowlitz,12–24h,2,17.1,1.3,all
+Cowlitz|1–2d,Cowlitz,1–2d,3,13.8,1.9,all
+Cowlitz|2–3d,Cowlitz,2–3d,4,9.8,2.5,all
+Cowlitz|3–7d,Cowlitz,3–7d,5,8.3,4.1,all
+Cowlitz|1–2wk,Cowlitz,1–2wk,6,7.8,8.5,all
+Cowlitz|2–4wk,Cowlitz,2–4wk,7,12.5,25.9,all
+Cowlitz|30d+,Cowlitz,30d+,8,11.6,55.5,all
+Grays Harbor|<6h,Grays Harbor,<6h,0,0.9,0.0,all
+Grays Harbor|6–12h,Grays Harbor,6–12h,1,5.0,0.2,all
+Grays Harbor|12–24h,Grays Harbor,12–24h,2,19.1,1.3,all
+Grays Harbor|1–2d,Grays Harbor,1–2d,3,21.2,2.7,all
+Grays Harbor|2–3d,Grays Harbor,2–3d,4,10.9,2.4,all
+Grays Harbor|3–7d,Grays Harbor,3–7d,5,12.5,4.9,all
+Grays Harbor|1–2wk,Grays Harbor,1–2wk,6,10.0,8.4,all
+Grays Harbor|2–4wk,Grays Harbor,2–4wk,7,5.9,12.0,all
+Grays Harbor|30d+,Grays Harbor,30d+,8,14.4,68.1,all
+Jefferson|<6h,Jefferson,<6h,0,1.4,0.0,all
+Jefferson|6–12h,Jefferson,6–12h,1,12.1,0.8,all
+Jefferson|12–24h,Jefferson,12–24h,2,32.1,4.5,all
+Jefferson|1–2d,Jefferson,1–2d,3,20.7,5.1,all
+Jefferson|2–3d,Jefferson,2–3d,4,11.4,5.2,all
+Jefferson|3–7d,Jefferson,3–7d,5,9.3,6.1,all
+Jefferson|1–2wk,Jefferson,1–2wk,6,1.4,2.4,all
+Jefferson|2–4wk,Jefferson,2–4wk,7,5.0,19.1,all
+Jefferson|30d+,Jefferson,30d+,8,6.4,56.7,all
+King · DAJD (county jail)|<6h,King · DAJD (county jail),<6h,0,5.8,0.1,all
+King · DAJD (county jail)|6–12h,King · DAJD (county jail),6–12h,1,5.1,0.1,all
+King · DAJD (county jail)|12–24h,King · DAJD (county jail),12–24h,2,19.0,1.1,all
+King · DAJD (county jail)|1–2d,King · DAJD (county jail),1–2d,3,20.8,2.2,all
+King · DAJD (county jail)|2–3d,King · DAJD (county jail),2–3d,4,9.0,1.7,all
+King · DAJD (county jail)|3–7d,King · DAJD (county jail),3–7d,5,9.4,3.3,all
+King · DAJD (county jail)|1–2wk,King · DAJD (county jail),1–2wk,6,7.3,5.2,all
+King · DAJD (county jail)|2–4wk,King · DAJD (county jail),2–4wk,7,6.5,10.2,all
+King · DAJD (county jail)|30d+,King · DAJD (county jail),30d+,8,17.0,76.1,all
+King · Issaquah|<6h,King · Issaquah,<6h,0,2.1,0.0,all
+King · Issaquah|6–12h,King · Issaquah,6–12h,1,5.5,0.3,all
+King · Issaquah|12–24h,King · Issaquah,12–24h,2,24.7,2.3,all
+King · Issaquah|1–2d,King · Issaquah,1–2d,3,19.2,3.5,all
+King · Issaquah|2–3d,King · Issaquah,2–3d,4,12.3,3.9,all
+King · Issaquah|3–7d,King · Issaquah,3–7d,5,10.3,6.3,all
+King · Issaquah|1–2wk,King · Issaquah,1–2wk,6,6.8,9.7,all
+King · Issaquah|2–4wk,King · Issaquah,2–4wk,7,12.3,32.6,all
+King · Issaquah|30d+,King · Issaquah,30d+,8,6.8,41.4,all
+King · Kent|<6h,King · Kent,<6h,0,12.2,0.1,all
+King · Kent|6–12h,King · Kent,6–12h,1,6.7,0.2,all
+King · Kent|12–24h,King · Kent,12–24h,2,16.7,1.1,all
+King · Kent|1–2d,King · Kent,1–2d,3,15.4,2.0,all
+King · Kent|2–3d,King · Kent,2–3d,4,8.5,1.9,all
+King · Kent|3–7d,King · Kent,3–7d,5,11.2,4.9,all
+King · Kent|1–2wk,King · Kent,1–2wk,6,5.7,5.0,all
+King · Kent|2–4wk,King · Kent,2–4wk,7,9.3,18.0,all
+King · Kent|30d+,King · Kent,30d+,8,14.4,66.7,all
+King · Kirkland|<6h,King · Kirkland,<6h,0,9.9,0.3,all
+King · Kirkland|6–12h,King · Kirkland,6–12h,1,10.6,0.8,all
+King · Kirkland|12–24h,King · Kirkland,12–24h,2,20.5,3.2,all
+King · Kirkland|1–2d,King · Kirkland,1–2d,3,25.3,8.0,all
+King · Kirkland|2–3d,King · Kirkland,2–3d,4,8.6,4.6,all
+King · Kirkland|3–7d,King · Kirkland,3–7d,5,9.9,9.8,all
+King · Kirkland|1–2wk,King · Kirkland,1–2wk,6,6.5,15.0,all
+King · Kirkland|2–4wk,King · Kirkland,2–4wk,7,5.1,22.9,all
+King · Kirkland|30d+,King · Kirkland,30d+,8,3.4,35.4,all
+King · SCORE|<6h,King · SCORE,<6h,0,4.0,0.1,all
+King · SCORE|6–12h,King · SCORE,6–12h,1,3.9,0.2,all
+King · SCORE|12–24h,King · SCORE,12–24h,2,20.0,1.6,all
+King · SCORE|1–2d,King · SCORE,1–2d,3,17.3,2.6,all
+King · SCORE|2–3d,King · SCORE,2–3d,4,10.2,2.8,all
+King · SCORE|3–7d,King · SCORE,3–7d,5,8.9,4.4,all
+King · SCORE|1–2wk,King · SCORE,1–2wk,6,9.4,10.3,all
+King · SCORE|2–4wk,King · SCORE,2–4wk,7,19.3,42.8,all
+King · SCORE|30d+,King · SCORE,30d+,8,7.1,35.3,all
+Kitsap|<6h,Kitsap,<6h,0,14.9,0.1,all
+Kitsap|6–12h,Kitsap,6–12h,1,9.3,0.2,all
+Kitsap|12–24h,Kitsap,12–24h,2,12.1,0.6,all
+Kitsap|1–2d,Kitsap,1–2d,3,13.5,1.2,all
+Kitsap|2–3d,Kitsap,2–3d,4,7.1,1.1,all
+Kitsap|3–7d,Kitsap,3–7d,5,8.2,2.2,all
+Kitsap|1–2wk,Kitsap,1–2wk,6,5.7,3.6,all
+Kitsap|2–4wk,Kitsap,2–4wk,7,11.1,14.3,all
+Kitsap|30d+,Kitsap,30d+,8,18.1,76.8,all
+Kittitas|<6h,Kittitas,<6h,0,19.8,0.1,all
+Kittitas|6–12h,Kittitas,6–12h,1,5.5,0.2,all
+Kittitas|12–24h,Kittitas,12–24h,2,12.1,0.7,all
+Kittitas|1–2d,Kittitas,1–2d,3,15.9,1.5,all
+Kittitas|2–3d,Kittitas,2–3d,4,4.9,0.9,all
+Kittitas|3–7d,Kittitas,3–7d,5,5.5,2.3,all
+Kittitas|1–2wk,Kittitas,1–2wk,6,6.0,5.1,all
+Kittitas|2–4wk,Kittitas,2–4wk,7,10.4,17.3,all
+Kittitas|30d+,Kittitas,30d+,8,19.8,71.9,all
+Lewis|<6h,Lewis,<6h,0,5.1,0.1,all
+Lewis|6–12h,Lewis,6–12h,1,4.6,0.2,all
+Lewis|12–24h,Lewis,12–24h,2,19.0,1.8,all
+Lewis|1–2d,Lewis,1–2d,3,19.0,3.2,all
+Lewis|2–3d,Lewis,2–3d,4,12.7,3.7,all
+Lewis|3–7d,Lewis,3–7d,5,12.0,6.6,all
+Lewis|1–2wk,Lewis,1–2wk,6,8.8,10.7,all
+Lewis|2–4wk,Lewis,2–4wk,7,9.0,23.1,all
+Lewis|30d+,Lewis,30d+,8,9.8,50.5,all
+Mason|<6h,Mason,<6h,0,5.7,0.0,all
+Mason|6–12h,Mason,6–12h,1,4.0,0.1,all
+Mason|12–24h,Mason,12–24h,2,23.6,1.3,all
+Mason|1–2d,Mason,1–2d,3,17.3,1.7,all
+Mason|2–3d,Mason,2–3d,4,11.4,2.2,all
+Mason|3–7d,Mason,3–7d,5,9.8,3.2,all
+Mason|1–2wk,Mason,1–2wk,6,5.9,4.5,all
+Mason|2–4wk,Mason,2–4wk,7,10.4,16.6,all
+Mason|30d+,Mason,30d+,8,12.0,70.4,all
+Nisqually|<6h,Nisqually,<6h,0,2.8,0.0,all
+Nisqually|6–12h,Nisqually,6–12h,1,1.8,0.1,all
+Nisqually|12–24h,Nisqually,12–24h,2,12.5,1.1,all
+Nisqually|1–2d,Nisqually,1–2d,3,17.4,2.8,all
+Nisqually|2–3d,Nisqually,2–3d,4,14.4,4.1,all
+Nisqually|3–7d,Nisqually,3–7d,5,7.7,3.7,all
+Nisqually|1–2wk,Nisqually,1–2wk,6,15.9,18.1,all
+Nisqually|2–4wk,Nisqually,2–4wk,7,23.0,51.1,all
+Nisqually|30d+,Nisqually,30d+,8,4.4,19.2,all
+Pacific|<6h,Pacific,<6h,0,5.1,0.0,all
+Pacific|6–12h,Pacific,6–12h,1,0.0,0.0,all
+Pacific|12–24h,Pacific,12–24h,2,17.9,0.9,all
+Pacific|1–2d,Pacific,1–2d,3,5.1,0.7,all
+Pacific|2–3d,Pacific,2–3d,4,15.4,2.7,all
+Pacific|3–7d,Pacific,3–7d,5,12.8,4.2,all
+Pacific|1–2wk,Pacific,1–2wk,6,5.1,3.3,all
+Pacific|2–4wk,Pacific,2–4wk,7,20.5,27.5,all
+Pacific|30d+,Pacific,30d+,8,17.9,60.7,all
+Pierce|<6h,Pierce,<6h,0,8.6,0.1,all
+Pierce|6–12h,Pierce,6–12h,1,4.7,0.2,all
+Pierce|12–24h,Pierce,12–24h,2,14.0,1.0,all
+Pierce|1–2d,Pierce,1–2d,3,28.8,3.9,all
+Pierce|2–3d,Pierce,2–3d,4,10.7,2.5,all
+Pierce|3–7d,Pierce,3–7d,5,13.7,5.3,all
+Pierce|1–2wk,Pierce,1–2wk,6,4.4,4.3,all
+Pierce|2–4wk,Pierce,2–4wk,7,5.7,11.0,all
+Pierce|30d+,Pierce,30d+,8,9.4,71.7,all
+Skagit|<6h,Skagit,<6h,0,5.1,0.1,all
+Skagit|6–12h,Skagit,6–12h,1,8.7,0.4,all
+Skagit|12–24h,Skagit,12–24h,2,25.2,2.3,all
+Skagit|1–2d,Skagit,1–2d,3,19.1,3.3,all
+Skagit|2–3d,Skagit,2–3d,4,9.5,2.8,all
+Skagit|3–7d,Skagit,3–7d,5,8.3,4.2,all
+Skagit|1–2wk,Skagit,1–2wk,6,5.1,6.0,all
+Skagit|2–4wk,Skagit,2–4wk,7,8.1,20.8,all
+Skagit|30d+,Skagit,30d+,8,11.0,60.1,all
+Thurston|<6h,Thurston,<6h,0,6.0,0.1,all
+Thurston|6–12h,Thurston,6–12h,1,5.2,0.1,all
+Thurston|12–24h,Thurston,12–24h,2,20.5,1.2,all
+Thurston|1–2d,Thurston,1–2d,3,24.0,2.6,all
+Thurston|2–3d,Thurston,2–3d,4,11.2,2.0,all
+Thurston|3–7d,Thurston,3–7d,5,8.8,2.7,all
+Thurston|1–2wk,Thurston,1–2wk,6,3.2,2.4,all
+Thurston|2–4wk,Thurston,2–4wk,7,5.0,8.0,all
+Thurston|30d+,Thurston,30d+,8,16.1,81.0,all
+Whatcom|<6h,Whatcom,<6h,0,3.9,0.0,all
+Whatcom|6–12h,Whatcom,6–12h,1,9.8,0.3,all
+Whatcom|12–24h,Whatcom,12–24h,2,18.4,0.9,all
+Whatcom|1–2d,Whatcom,1–2d,3,17.1,1.8,all
+Whatcom|2–3d,Whatcom,2–3d,4,7.3,1.3,all
+Whatcom|3–7d,Whatcom,3–7d,5,9.2,2.9,all
+Whatcom|1–2wk,Whatcom,1–2wk,6,5.4,3.7,all
+Whatcom|2–4wk,Whatcom,2–4wk,7,10.0,15.4,all
+Whatcom|30d+,Whatcom,30d+,8,18.8,73.7,all
+nodoc|Clallam|<6h,Clallam,<6h,0,18.9,0.1,nodoc
+nodoc|Clallam|6–12h,Clallam,6–12h,1,2.5,0.1,nodoc
+nodoc|Clallam|12–24h,Clallam,12–24h,2,15.2,1.0,nodoc
+nodoc|Clallam|1–2d,Clallam,1–2d,3,15.2,1.8,nodoc
+nodoc|Clallam|2–3d,Clallam,2–3d,4,10.9,2.3,nodoc
+nodoc|Clallam|3–7d,Clallam,3–7d,5,10.9,4.1,nodoc
+nodoc|Clallam|1–2wk,Clallam,1–2wk,6,3.7,3.4,nodoc
+nodoc|Clallam|2–4wk,Clallam,2–4wk,7,6.2,11.6,nodoc
+nodoc|Clallam|30d+,Clallam,30d+,8,16.5,75.5,nodoc
+nodoc|Clark|<6h,Clark,<6h,0,5.1,0.0,nodoc
+nodoc|Clark|6–12h,Clark,6–12h,1,1.3,0.0,nodoc
+nodoc|Clark|12–24h,Clark,12–24h,2,12.7,0.9,nodoc
+nodoc|Clark|1–2d,Clark,1–2d,3,28.3,3.6,nodoc
+nodoc|Clark|2–3d,Clark,2–3d,4,9.6,2.1,nodoc
+nodoc|Clark|3–7d,Clark,3–7d,5,14.0,5.2,nodoc
+nodoc|Clark|1–2wk,Clark,1–2wk,6,5.5,4.6,nodoc
+nodoc|Clark|2–4wk,Clark,2–4wk,7,6.0,10.8,nodoc
+nodoc|Clark|30d+,Clark,30d+,8,17.4,72.7,nodoc
+nodoc|Cowlitz|<6h,Cowlitz,<6h,0,15.6,0.2,nodoc
+nodoc|Cowlitz|6–12h,Cowlitz,6–12h,1,6.1,0.3,nodoc
+nodoc|Cowlitz|12–24h,Cowlitz,12–24h,2,17.5,1.5,nodoc
+nodoc|Cowlitz|1–2d,Cowlitz,1–2d,3,15.0,2.3,nodoc
+nodoc|Cowlitz|2–3d,Cowlitz,2–3d,4,8.8,2.4,nodoc
+nodoc|Cowlitz|3–7d,Cowlitz,3–7d,5,8.8,4.8,nodoc
+nodoc|Cowlitz|1–2wk,Cowlitz,1–2wk,6,7.4,8.8,nodoc
+nodoc|Cowlitz|2–4wk,Cowlitz,2–4wk,7,10.1,23.3,nodoc
+nodoc|Cowlitz|30d+,Cowlitz,30d+,8,10.7,56.4,nodoc
+nodoc|Grays Harbor|<6h,Grays Harbor,<6h,0,0.9,0.0,nodoc
+nodoc|Grays Harbor|6–12h,Grays Harbor,6–12h,1,5.0,0.2,nodoc
+nodoc|Grays Harbor|12–24h,Grays Harbor,12–24h,2,19.1,1.3,nodoc
+nodoc|Grays Harbor|1–2d,Grays Harbor,1–2d,3,21.2,2.7,nodoc
+nodoc|Grays Harbor|2–3d,Grays Harbor,2–3d,4,10.9,2.4,nodoc
+nodoc|Grays Harbor|3–7d,Grays Harbor,3–7d,5,12.5,4.9,nodoc
+nodoc|Grays Harbor|1–2wk,Grays Harbor,1–2wk,6,10.0,8.4,nodoc
+nodoc|Grays Harbor|2–4wk,Grays Harbor,2–4wk,7,5.9,12.0,nodoc
+nodoc|Grays Harbor|30d+,Grays Harbor,30d+,8,14.4,68.1,nodoc
+nodoc|Jefferson|<6h,Jefferson,<6h,0,1.4,0.1,nodoc
+nodoc|Jefferson|6–12h,Jefferson,6–12h,1,12.2,0.8,nodoc
+nodoc|Jefferson|12–24h,Jefferson,12–24h,2,32.4,4.5,nodoc
+nodoc|Jefferson|1–2d,Jefferson,1–2d,3,20.1,4.9,nodoc
+nodoc|Jefferson|2–3d,Jefferson,2–3d,4,11.5,5.2,nodoc
+nodoc|Jefferson|3–7d,Jefferson,3–7d,5,9.4,6.1,nodoc
+nodoc|Jefferson|1–2wk,Jefferson,1–2wk,6,1.4,2.4,nodoc
+nodoc|Jefferson|2–4wk,Jefferson,2–4wk,7,5.0,19.2,nodoc
+nodoc|Jefferson|30d+,Jefferson,30d+,8,6.5,56.9,nodoc
+nodoc|King · DAJD (county jail)|<6h,King · DAJD (county jail),<6h,0,5.9,0.1,nodoc
+nodoc|King · DAJD (county jail)|6–12h,King · DAJD (county jail),6–12h,1,5.2,0.1,nodoc
+nodoc|King · DAJD (county jail)|12–24h,King · DAJD (county jail),12–24h,2,19.2,1.1,nodoc
+nodoc|King · DAJD (county jail)|1–2d,King · DAJD (county jail),1–2d,3,20.9,2.2,nodoc
+nodoc|King · DAJD (county jail)|2–3d,King · DAJD (county jail),2–3d,4,8.8,1.6,nodoc
+nodoc|King · DAJD (county jail)|3–7d,King · DAJD (county jail),3–7d,5,9.3,3.3,nodoc
+nodoc|King · DAJD (county jail)|1–2wk,King · DAJD (county jail),1–2wk,6,7.2,5.1,nodoc
+nodoc|King · DAJD (county jail)|2–4wk,King · DAJD (county jail),2–4wk,7,6.4,9.9,nodoc
+nodoc|King · DAJD (county jail)|30d+,King · DAJD (county jail),30d+,8,17.2,76.5,nodoc
+nodoc|King · Issaquah|<6h,King · Issaquah,<6h,0,2.1,0.0,nodoc
+nodoc|King · Issaquah|6–12h,King · Issaquah,6–12h,1,5.5,0.3,nodoc
+nodoc|King · Issaquah|12–24h,King · Issaquah,12–24h,2,24.7,2.3,nodoc
+nodoc|King · Issaquah|1–2d,King · Issaquah,1–2d,3,19.2,3.5,nodoc
+nodoc|King · Issaquah|2–3d,King · Issaquah,2–3d,4,12.3,3.9,nodoc
+nodoc|King · Issaquah|3–7d,King · Issaquah,3–7d,5,10.3,6.3,nodoc
+nodoc|King · Issaquah|1–2wk,King · Issaquah,1–2wk,6,6.8,9.7,nodoc
+nodoc|King · Issaquah|2–4wk,King · Issaquah,2–4wk,7,12.3,32.6,nodoc
+nodoc|King · Issaquah|30d+,King · Issaquah,30d+,8,6.8,41.4,nodoc
+nodoc|King · Kent|<6h,King · Kent,<6h,0,12.2,0.1,nodoc
+nodoc|King · Kent|6–12h,King · Kent,6–12h,1,6.7,0.2,nodoc
+nodoc|King · Kent|12–24h,King · Kent,12–24h,2,16.7,1.1,nodoc
+nodoc|King · Kent|1–2d,King · Kent,1–2d,3,15.4,2.0,nodoc
+nodoc|King · Kent|2–3d,King · Kent,2–3d,4,8.5,1.9,nodoc
+nodoc|King · Kent|3–7d,King · Kent,3–7d,5,11.2,4.9,nodoc
+nodoc|King · Kent|1–2wk,King · Kent,1–2wk,6,5.7,5.0,nodoc
+nodoc|King · Kent|2–4wk,King · Kent,2–4wk,7,9.3,18.0,nodoc
+nodoc|King · Kent|30d+,King · Kent,30d+,8,14.4,66.7,nodoc
+nodoc|King · Kirkland|<6h,King · Kirkland,<6h,0,9.9,0.3,nodoc
+nodoc|King · Kirkland|6–12h,King · Kirkland,6–12h,1,10.6,0.8,nodoc
+nodoc|King · Kirkland|12–24h,King · Kirkland,12–24h,2,20.5,3.2,nodoc
+nodoc|King · Kirkland|1–2d,King · Kirkland,1–2d,3,25.3,8.0,nodoc
+nodoc|King · Kirkland|2–3d,King · Kirkland,2–3d,4,8.6,4.6,nodoc
+nodoc|King · Kirkland|3–7d,King · Kirkland,3–7d,5,9.9,9.8,nodoc
+nodoc|King · Kirkland|1–2wk,King · Kirkland,1–2wk,6,6.5,15.0,nodoc
+nodoc|King · Kirkland|2–4wk,King · Kirkland,2–4wk,7,5.1,22.9,nodoc
+nodoc|King · Kirkland|30d+,King · Kirkland,30d+,8,3.4,35.4,nodoc
+nodoc|King · SCORE|<6h,King · SCORE,<6h,0,5.1,0.1,nodoc
+nodoc|King · SCORE|6–12h,King · SCORE,6–12h,1,5.0,0.3,nodoc
+nodoc|King · SCORE|12–24h,King · SCORE,12–24h,2,25.0,2.5,nodoc
+nodoc|King · SCORE|1–2d,King · SCORE,1–2d,3,20.7,3.9,nodoc
+nodoc|King · SCORE|2–3d,King · SCORE,2–3d,4,9.6,3.2,nodoc
+nodoc|King · SCORE|3–7d,King · SCORE,3–7d,5,10.3,6.3,nodoc
+nodoc|King · SCORE|1–2wk,King · SCORE,1–2wk,6,6.6,9.2,nodoc
+nodoc|King · SCORE|2–4wk,King · SCORE,2–4wk,7,10.7,29.3,nodoc
+nodoc|King · SCORE|30d+,King · SCORE,30d+,8,7.0,45.2,nodoc
+nodoc|Kitsap|<6h,Kitsap,<6h,0,15.8,0.1,nodoc
+nodoc|Kitsap|6–12h,Kitsap,6–12h,1,10.0,0.2,nodoc
+nodoc|Kitsap|12–24h,Kitsap,12–24h,2,12.8,0.6,nodoc
+nodoc|Kitsap|1–2d,Kitsap,1–2d,3,14.2,1.3,nodoc
+nodoc|Kitsap|2–3d,Kitsap,2–3d,4,6.9,1.1,nodoc
+nodoc|Kitsap|3–7d,Kitsap,3–7d,5,8.6,2.4,nodoc
+nodoc|Kitsap|1–2wk,Kitsap,1–2wk,6,5.5,3.7,nodoc
+nodoc|Kitsap|2–4wk,Kitsap,2–4wk,7,9.3,12.6,nodoc
+nodoc|Kitsap|30d+,Kitsap,30d+,8,16.9,77.9,nodoc
+nodoc|Kittitas|<6h,Kittitas,<6h,0,19.8,0.1,nodoc
+nodoc|Kittitas|6–12h,Kittitas,6–12h,1,5.5,0.2,nodoc
+nodoc|Kittitas|12–24h,Kittitas,12–24h,2,12.1,0.7,nodoc
+nodoc|Kittitas|1–2d,Kittitas,1–2d,3,15.9,1.5,nodoc
+nodoc|Kittitas|2–3d,Kittitas,2–3d,4,4.9,0.9,nodoc
+nodoc|Kittitas|3–7d,Kittitas,3–7d,5,5.5,2.3,nodoc
+nodoc|Kittitas|1–2wk,Kittitas,1–2wk,6,6.0,5.1,nodoc
+nodoc|Kittitas|2–4wk,Kittitas,2–4wk,7,10.4,17.3,nodoc
+nodoc|Kittitas|30d+,Kittitas,30d+,8,19.8,71.9,nodoc
+nodoc|Lewis|<6h,Lewis,<6h,0,5.3,0.1,nodoc
+nodoc|Lewis|6–12h,Lewis,6–12h,1,4.8,0.2,nodoc
+nodoc|Lewis|12–24h,Lewis,12–24h,2,19.8,1.9,nodoc
+nodoc|Lewis|1–2d,Lewis,1–2d,3,19.6,3.4,nodoc
+nodoc|Lewis|2–3d,Lewis,2–3d,4,12.7,3.8,nodoc
+nodoc|Lewis|3–7d,Lewis,3–7d,5,10.2,5.6,nodoc
+nodoc|Lewis|1–2wk,Lewis,1–2wk,6,8.9,11.2,nodoc
+nodoc|Lewis|2–4wk,Lewis,2–4wk,7,9.2,24.1,nodoc
+nodoc|Lewis|30d+,Lewis,30d+,8,9.4,49.7,nodoc
+nodoc|Mason|<6h,Mason,<6h,0,5.4,0.0,nodoc
+nodoc|Mason|6–12h,Mason,6–12h,1,4.0,0.1,nodoc
+nodoc|Mason|12–24h,Mason,12–24h,2,24.5,1.4,nodoc
+nodoc|Mason|1–2d,Mason,1–2d,3,18.0,1.8,nodoc
+nodoc|Mason|2–3d,Mason,2–3d,4,11.5,2.2,nodoc
+nodoc|Mason|3–7d,Mason,3–7d,5,10.2,3.4,nodoc
+nodoc|Mason|1–2wk,Mason,1–2wk,6,5.5,4.3,nodoc
+nodoc|Mason|2–4wk,Mason,2–4wk,7,9.1,14.3,nodoc
+nodoc|Mason|30d+,Mason,30d+,8,11.8,72.5,nodoc
+nodoc|Nisqually|<6h,Nisqually,<6h,0,4.3,0.1,nodoc
+nodoc|Nisqually|6–12h,Nisqually,6–12h,1,3.1,0.2,nodoc
+nodoc|Nisqually|12–24h,Nisqually,12–24h,2,20.4,2.9,nodoc
+nodoc|Nisqually|1–2d,Nisqually,1–2d,3,27.2,7.0,nodoc
+nodoc|Nisqually|2–3d,Nisqually,2–3d,4,12.0,5.4,nodoc
+nodoc|Nisqually|3–7d,Nisqually,3–7d,5,11.3,8.6,nodoc
+nodoc|Nisqually|1–2wk,Nisqually,1–2wk,6,9.5,18.0,nodoc
+nodoc|Nisqually|2–4wk,Nisqually,2–4wk,7,8.7,31.2,nodoc
+nodoc|Nisqually|30d+,Nisqually,30d+,8,3.5,26.5,nodoc
+nodoc|Pacific|<6h,Pacific,<6h,0,5.6,0.0,nodoc
+nodoc|Pacific|6–12h,Pacific,6–12h,1,0.0,0.0,nodoc
+nodoc|Pacific|12–24h,Pacific,12–24h,2,16.7,0.8,nodoc
+nodoc|Pacific|1–2d,Pacific,1–2d,3,5.6,0.7,nodoc
+nodoc|Pacific|2–3d,Pacific,2–3d,4,16.7,2.9,nodoc
+nodoc|Pacific|3–7d,Pacific,3–7d,5,13.9,4.5,nodoc
+nodoc|Pacific|1–2wk,Pacific,1–2wk,6,5.6,3.5,nodoc
+nodoc|Pacific|2–4wk,Pacific,2–4wk,7,16.7,22.8,nodoc
+nodoc|Pacific|30d+,Pacific,30d+,8,19.4,64.7,nodoc
+nodoc|Pierce|<6h,Pierce,<6h,0,9.1,0.1,nodoc
+nodoc|Pierce|6–12h,Pierce,6–12h,1,4.7,0.2,nodoc
+nodoc|Pierce|12–24h,Pierce,12–24h,2,13.7,1.1,nodoc
+nodoc|Pierce|1–2d,Pierce,1–2d,3,29.5,4.2,nodoc
+nodoc|Pierce|2–3d,Pierce,2–3d,4,10.6,2.6,nodoc
+nodoc|Pierce|3–7d,Pierce,3–7d,5,13.5,5.4,nodoc
+nodoc|Pierce|1–2wk,Pierce,1–2wk,6,4.4,4.4,nodoc
+nodoc|Pierce|2–4wk,Pierce,2–4wk,7,5.5,11.0,nodoc
+nodoc|Pierce|30d+,Pierce,30d+,8,9.0,71.1,nodoc
+nodoc|Skagit|<6h,Skagit,<6h,0,5.3,0.1,nodoc
+nodoc|Skagit|6–12h,Skagit,6–12h,1,9.1,0.4,nodoc
+nodoc|Skagit|12–24h,Skagit,12–24h,2,22.7,2.0,nodoc
+nodoc|Skagit|1–2d,Skagit,1–2d,3,19.4,3.3,nodoc
+nodoc|Skagit|2–3d,Skagit,2–3d,4,9.6,2.7,nodoc
+nodoc|Skagit|3–7d,Skagit,3–7d,5,8.7,4.2,nodoc
+nodoc|Skagit|1–2wk,Skagit,1–2wk,6,5.3,6.0,nodoc
+nodoc|Skagit|2–4wk,Skagit,2–4wk,7,8.2,20.6,nodoc
+nodoc|Skagit|30d+,Skagit,30d+,8,11.6,60.7,nodoc
+nodoc|Thurston|<6h,Thurston,<6h,0,5.9,0.1,nodoc
+nodoc|Thurston|6–12h,Thurston,6–12h,1,5.2,0.1,nodoc
+nodoc|Thurston|12–24h,Thurston,12–24h,2,20.5,1.2,nodoc
+nodoc|Thurston|1–2d,Thurston,1–2d,3,24.0,2.5,nodoc
+nodoc|Thurston|2–3d,Thurston,2–3d,4,11.1,2.0,nodoc
+nodoc|Thurston|3–7d,Thurston,3–7d,5,8.9,2.7,nodoc
+nodoc|Thurston|1–2wk,Thurston,1–2wk,6,3.2,2.4,nodoc
+nodoc|Thurston|2–4wk,Thurston,2–4wk,7,5.1,8.0,nodoc
+nodoc|Thurston|30d+,Thurston,30d+,8,16.2,81.0,nodoc
+nodoc|Whatcom|<6h,Whatcom,<6h,0,3.9,0.0,nodoc
+nodoc|Whatcom|6–12h,Whatcom,6–12h,1,9.2,0.3,nodoc
+nodoc|Whatcom|12–24h,Whatcom,12–24h,2,18.6,0.9,nodoc
+nodoc|Whatcom|1–2d,Whatcom,1–2d,3,17.2,1.8,nodoc
+nodoc|Whatcom|2–3d,Whatcom,2–3d,4,7.5,1.4,nodoc
+nodoc|Whatcom|3–7d,Whatcom,3–7d,5,9.0,2.8,nodoc
+nodoc|Whatcom|1–2wk,Whatcom,1–2wk,6,5.4,3.8,nodoc
+nodoc|Whatcom|2–4wk,Whatcom,2–4wk,7,10.0,15.2,nodoc
+nodoc|Whatcom|30d+,Whatcom,30d+,8,19.1,73.8,nodoc

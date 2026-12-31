@@ -1,0 +1,31 @@
+key,jail,view,releases,again,again_pct,same_pct,other_pct
+Clallam,Clallam,all,157,24,15.3,14.6,0.6
+Clark,Clark,all,521,40,7.7,6.0,1.7
+Cowlitz,Cowlitz,all,426,62,14.6,13.1,1.4
+King · DAJD (county jail),King · DAJD (county jail),all,1227,124,10.1,7.5,2.6
+King · Kent,King · Kent,all,189,22,11.6,6.9,4.8
+King · Kirkland,King · Kirkland,all,136,8,5.9,2.9,2.9
+King · SCORE,King · SCORE,all,1283,217,16.9,10.4,6.5
+Kitsap,Kitsap,all,466,48,10.3,9.7,0.6
+Lewis,Lewis,all,299,34,11.4,9.4,2.0
+Nisqually,Nisqually,all,511,102,20.0,11.7,8.2
+Pierce,Pierce,all,1433,122,8.5,6.2,2.3
+Skagit,Skagit,all,321,30,9.3,8.1,1.2
+Thurston,Thurston,all,289,35,12.1,4.5,7.6
+Whatcom,Whatcom,all,396,32,8.1,7.3,0.8
+All tracked jails,All tracked jails,all,7930,920,11.6,8.3,3.3
+nodoc|Clallam,Clallam,nodoc,143,19,13.3,12.6,0.7
+nodoc|Clark,Clark,nodoc,521,40,7.7,6.0,1.7
+nodoc|Cowlitz,Cowlitz,nodoc,385,47,12.2,10.6,1.6
+nodoc|King · DAJD (county jail),King · DAJD (county jail),nodoc,1224,123,10.0,7.4,2.6
+nodoc|King · Kent,King · Kent,nodoc,189,22,11.6,6.9,4.8
+nodoc|King · Kirkland,King · Kirkland,nodoc,136,8,5.9,2.9,2.9
+nodoc|King · SCORE,King · SCORE,nodoc,959,125,13.0,8.0,5.0
+nodoc|Kitsap,Kitsap,nodoc,416,37,8.9,8.4,0.5
+nodoc|Lewis,Lewis,nodoc,294,32,10.9,9.2,1.7
+nodoc|Nisqually,Nisqually,nodoc,348,45,12.9,8.3,4.6
+nodoc|Pierce,Pierce,nodoc,1405,118,8.4,6.1,2.3
+nodoc|Skagit,Skagit,nodoc,307,24,7.8,6.5,1.3
+nodoc|Thurston,Thurston,nodoc,286,33,11.5,4.5,7.0
+nodoc|Whatcom,Whatcom,nodoc,377,30,8.0,7.2,0.8
+nodoc|All tracked jails,All tracked jails,nodoc,7259,723,10.0,7.2,2.7

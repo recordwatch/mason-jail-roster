@@ -1,0 +1,51 @@
+key,from,to,people
+Pierce|Nisqually,Pierce,Nisqually,222
+King · SCORE|King · DAJD (county jail),King · SCORE,King · DAJD (county jail),142
+King · DAJD (county jail)|King · SCORE,King · DAJD (county jail),King · SCORE,128
+Pierce|King · SCORE,Pierce,King · SCORE,100
+Pierce|King · DAJD (county jail),Pierce,King · DAJD (county jail),71
+King · DAJD (county jail)|Pierce,King · DAJD (county jail),Pierce,70
+Thurston|Nisqually,Thurston,Nisqually,34
+Pierce|Thurston,Pierce,Thurston,28
+King · SCORE|King · Kent,King · SCORE,King · Kent,27
+King · Kent|King · SCORE,King · Kent,King · SCORE,26
+King · DAJD (county jail)|Thurston,King · DAJD (county jail),Thurston,23
+King · DAJD (county jail)|Kittitas,King · DAJD (county jail),Kittitas,23
+Nisqually|Thurston,Nisqually,Thurston,22
+Clark|Nisqually,Clark,Nisqually,22
+King · DAJD (county jail)|Kitsap,King · DAJD (county jail),Kitsap,21
+Pierce|Kitsap,Pierce,Kitsap,21
+Whatcom|Skagit,Whatcom,Skagit,20
+King · DAJD (county jail)|Skagit,King · DAJD (county jail),Skagit,16
+King · DAJD (county jail)|Whatcom,King · DAJD (county jail),Whatcom,15
+Nisqually|Pierce,Nisqually,Pierce,14
+Lewis|Nisqually,Lewis,Nisqually,14
+King · SCORE|King · Issaquah,King · SCORE,King · Issaquah,13
+Whatcom|King · DAJD (county jail),Whatcom,King · DAJD (county jail),12
+Nisqually|Clark,Nisqually,Clark,11
+Cowlitz|Nisqually,Cowlitz,Nisqually,11
+Thurston|King · DAJD (county jail),Thurston,King · DAJD (county jail),11
+Kitsap|Pierce,Kitsap,Pierce,11
+King · Kirkland|King · DAJD (county jail),King · Kirkland,King · DAJD (county jail),10
+Lewis|Thurston,Lewis,Thurston,10
+Whatcom|King · SCORE,Whatcom,King · SCORE,10
+King · DAJD (county jail)|King · Kent,King · DAJD (county jail),King · Kent,10
+Clallam|King · DAJD (county jail),Clallam,King · DAJD (county jail),8
+Skagit|Whatcom,Skagit,Whatcom,8
+King · Kirkland|King · SCORE,King · Kirkland,King · SCORE,7
+King · DAJD (county jail)|Clallam,King · DAJD (county jail),Clallam,6
+Nisqually|Lewis,Nisqually,Lewis,6
+Clallam|Jefferson,Clallam,Jefferson,6
+King · DAJD (county jail)|Cowlitz,King · DAJD (county jail),Cowlitz,5
+King · DAJD (county jail)|King · Issaquah,King · DAJD (county jail),King · Issaquah,5
+Clallam|Kitsap,Clallam,Kitsap,5
+Lewis|King · DAJD (county jail),Lewis,King · DAJD (county jail),5
+Skagit|King · DAJD (county jail),Skagit,King · DAJD (county jail),5
+King · DAJD (county jail)|Lewis,King · DAJD (county jail),Lewis,5
+Kitsap|King · DAJD (county jail),Kitsap,King · DAJD (county jail),5
+King · SCORE|King · Kirkland,King · SCORE,King · Kirkland,5
+King · Issaquah|King · SCORE,King · Issaquah,King · SCORE,5
+King · SCORE|Pierce,King · SCORE,Pierce,5
+Skagit|King · SCORE,Skagit,King · SCORE,5
+Lewis|Cowlitz,Lewis,Cowlitz,5
+Thurston|Pierce,Thurston,Pierce,5
